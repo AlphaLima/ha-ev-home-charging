@@ -1,0 +1,35 @@
+# Beispiel-Dashboard (Standardkarten). Entity-IDs ggf. an die Namen in der eigenen HA anpassen.
+title: EV Home Charging
+views:
+  - title: Live
+    path: live
+    cards:
+      - type: gauge
+        entity: sensor.ev_home_charging_ladeleistung
+        name: Ladeleistung
+        min: 0
+        max: 11000
+      - type: entities
+        title: Woher kommt der Strom?
+        entities:
+          - sensor.ev_home_charging_ladeleistung_aus_pv
+          - sensor.ev_home_charging_ladeleistung_aus_akku
+          - sensor.ev_home_charging_ladeleistung_aus_netz
+          - sensor.ev_home_charging_mischpreis
+      - type: entities
+        title: Laufende / letzte Sitzung
+        entities:
+          - sensor.ev_home_charging_sitzung
+          - sensor.ev_home_charging_sitzung_energie
+          - sensor.ev_home_charging_sitzung_kosten
+          - sensor.ev_home_charging_sitzung_sonnenanteil
+          - sensor.ev_home_charging_sitzung_o_preis
+      - type: markdown
+        title: Sitzungen
+        content: >
+          {% set l = state_attr('sensor.ev_home_charging_sitzungen','sessions') or [] %}
+          | Start | kWh | PV % | Kosten |
+          |---|---|---|---|
+          {% for s in l[:10] -%}
+          | {{ s.start | int | timestamp_custom('%d.%m. %H:%M') }} | {{ s.energy_kwh }} | {{ (s.sun_share*100) | round(0) }} | {{ '%.2f' % s.cost_eur }} € |
+          {% endfor %}

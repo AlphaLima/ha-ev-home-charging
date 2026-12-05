@@ -1,0 +1,151 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "EV Home Charging",
+        "description": "Alle Quellen sind frei wählbare Entitäten.",
+        "data": {
+          "charger_power_entity": "Ladeleistung der Wallbox (W/kW)",
+          "charger_meter_entity": "Gesamtzähler der Wallbox (steigend, kWh/Wh)",
+          "charger_status_entity": "Anschluss-Status der Wallbox (optional)",
+          "end_states": "Status-Werte, die eine Sitzung beenden (kommagetrennt)",
+          "grid_power_entity": "Netzleistung am Hausanschluss",
+          "grid_positive": "Vorzeichen Netzleistung",
+          "battery_power_entity": "Akku-Leistung (optional)",
+          "battery_positive": "Vorzeichen Akku-Leistung",
+          "pv_power_entity": "PV-Leistung (optional, nur Anzeige)",
+          "grid_price_entity": "Netzpreis-Entität (EUR/kWh oder ct/kWh)",
+          "grid_price_fixed": "Netzpreis fest (EUR/kWh), falls keine Entität",
+          "feedin_price_entity": "Einspeisepreis-Entität",
+          "feedin_price_fixed": "Einspeisepreis fest (EUR/kWh), falls keine Entität",
+          "battery_price_entity": "Akku-Bewertung-Entität (optional, sonst = Einspeisepreis)",
+          "battery_price_fixed": "Akku-Bewertung fest (EUR/kWh, optional)",
+          "min_charge_w": "Mindest-Ladeleistung für 'lädt' (W)",
+          "idle_timeout_min": "Leerlauf-Timeout bis Sitzungsende (min)",
+          "battery_soc_entity": "Akku-Ladestand (%) – aktiviert den Überschussregler (nur beobachten)",
+          "car_connected_states": "Status-Werte „Auto angesteckt“ (kommagetrennt)",
+          "p14a_entity": "§14a-Sperre als binary_sensor (optional, on = gesperrt)",
+          "reference_amps_entity": "Referenz-Ladelimit in A (optional, z. B. von Node-RED gesetzt)"
+        }
+      }
+    },
+    "error": {
+      "grid_price_missing": "Netzpreis fehlt (Entität oder fester Wert).",
+      "feedin_price_missing": "Einspeisepreis fehlt (Entität oder fester Wert)."
+    },
+    "abort": {
+      "already_configured": "Bereits eingerichtet."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "EV Home Charging",
+        "description": "Alle Quellen sind frei wählbare Entitäten.",
+        "data": {
+          "charger_power_entity": "Ladeleistung der Wallbox (W/kW)",
+          "charger_meter_entity": "Gesamtzähler der Wallbox (steigend, kWh/Wh)",
+          "charger_status_entity": "Anschluss-Status der Wallbox (optional)",
+          "end_states": "Status-Werte, die eine Sitzung beenden (kommagetrennt)",
+          "grid_power_entity": "Netzleistung am Hausanschluss",
+          "grid_positive": "Vorzeichen Netzleistung",
+          "battery_power_entity": "Akku-Leistung (optional)",
+          "battery_positive": "Vorzeichen Akku-Leistung",
+          "pv_power_entity": "PV-Leistung (optional, nur Anzeige)",
+          "grid_price_entity": "Netzpreis-Entität (EUR/kWh oder ct/kWh)",
+          "grid_price_fixed": "Netzpreis fest (EUR/kWh), falls keine Entität",
+          "feedin_price_entity": "Einspeisepreis-Entität",
+          "feedin_price_fixed": "Einspeisepreis fest (EUR/kWh), falls keine Entität",
+          "battery_price_entity": "Akku-Bewertung-Entität (optional, sonst = Einspeisepreis)",
+          "battery_price_fixed": "Akku-Bewertung fest (EUR/kWh, optional)",
+          "min_charge_w": "Mindest-Ladeleistung für 'lädt' (W)",
+          "idle_timeout_min": "Leerlauf-Timeout bis Sitzungsende (min)",
+          "battery_soc_entity": "Akku-Ladestand (%) – aktiviert den Überschussregler (nur beobachten)",
+          "car_connected_states": "Status-Werte „Auto angesteckt“ (kommagetrennt)",
+          "p14a_entity": "§14a-Sperre als binary_sensor (optional, on = gesperrt)",
+          "reference_amps_entity": "Referenz-Ladelimit in A (optional, z. B. von Node-RED gesetzt)"
+        }
+      }
+    },
+    "error": {
+      "grid_price_missing": "Netzpreis fehlt.",
+      "feedin_price_missing": "Einspeisepreis fehlt."
+    }
+  },
+  "selector": {
+    "grid_positive": {
+      "options": {
+        "import": "+ = Netzbezug",
+        "export": "+ = Einspeisung"
+      }
+    },
+    "battery_positive": {
+      "options": {
+        "discharge": "+ = Akku entlädt",
+        "charge": "+ = Akku lädt"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "charge_power": {
+        "name": "Ladeleistung"
+      },
+      "grid_share_power": {
+        "name": "Ladeleistung aus Netz"
+      },
+      "battery_share_power": {
+        "name": "Ladeleistung aus Akku"
+      },
+      "pv_share_power": {
+        "name": "Ladeleistung aus PV"
+      },
+      "mix_price": {
+        "name": "Mischpreis"
+      },
+      "session_energy": {
+        "name": "Sitzung Energie"
+      },
+      "session_cost": {
+        "name": "Sitzung Kosten"
+      },
+      "session_sun_share": {
+        "name": "Sitzung Sonnenanteil"
+      },
+      "session_avg_price": {
+        "name": "Sitzung Ø-Preis"
+      },
+      "session_state": {
+        "name": "Sitzung",
+        "state": {
+          "idle": "Leerlauf",
+          "charging": "Lädt"
+        }
+      },
+      "session_count": {
+        "name": "Sitzungen"
+      },
+      "total_pv": {
+        "name": "Energie aus PV gesamt"
+      },
+      "total_akku": {
+        "name": "Energie aus Akku gesamt"
+      },
+      "total_netz": {
+        "name": "Energie aus Netz gesamt"
+      },
+      "controller_amps": {
+        "name": "Regler-Strom (nur beobachten)"
+      },
+      "controller_mode": {
+        "name": "Regler-Modus"
+      },
+      "controller_surplus": {
+        "name": "Berechneter Überschuss"
+      },
+      "controller_deviation": {
+        "name": "Regler-Abweichung zur Referenz"
+      }
+    }
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "EV Home Charging",
+        "description": "All sources are freely selectable entities.",
+        "data": {
+          "charger_power_entity": "Charger power (W/kW)",
+          "charger_meter_entity": "Charger total energy meter (increasing, kWh/Wh)",
+          "charger_status_entity": "Charger connector status (optional)",
+          "end_states": "Status values that end a session (comma separated)",
+          "grid_power_entity": "Grid power at the house connection",
+          "grid_positive": "Grid power sign",
+          "battery_power_entity": "Battery power (optional)",
+          "battery_positive": "Battery power sign",
+          "pv_power_entity": "PV power (optional, display only)",
+          "grid_price_entity": "Grid price entity (EUR/kWh or ct/kWh)",
+          "grid_price_fixed": "Fixed grid price (EUR/kWh) if no entity",
+          "feedin_price_entity": "Feed-in price entity",
+          "feedin_price_fixed": "Fixed feed-in price (EUR/kWh) if no entity",
+          "battery_price_entity": "Battery valuation entity (optional, default = feed-in price)",
+          "battery_price_fixed": "Fixed battery valuation (EUR/kWh, optional)",
+          "min_charge_w": "Minimum charging power to count as charging (W)",
+          "idle_timeout_min": "Idle timeout before a session ends (min)",
+          "battery_soc_entity": "Battery state of charge (%) – enables the surplus controller (observe only)",
+          "car_connected_states": "Status values meaning \"car plugged in\" (comma separated)",
+          "p14a_entity": "§14a lock binary sensor (optional, on = locked)",
+          "reference_amps_entity": "Reference charge limit in A (optional, e.g. set by another system)"
+        }
+      }
+    },
+    "error": {
+      "grid_price_missing": "Grid price missing (entity or fixed value).",
+      "feedin_price_missing": "Feed-in price missing (entity or fixed value)."
+    },
+    "abort": {
+      "already_configured": "Already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "EV Home Charging",
+        "description": "All sources are freely selectable entities.",
+        "data": {
+          "charger_power_entity": "Charger power (W/kW)",
+          "charger_meter_entity": "Charger total energy meter (increasing, kWh/Wh)",
+          "charger_status_entity": "Charger connector status (optional)",
+          "end_states": "Status values that end a session (comma separated)",
+          "grid_power_entity": "Grid power at the house connection",
+          "grid_positive": "Grid power sign",
+          "battery_power_entity": "Battery power (optional)",
+          "battery_positive": "Battery power sign",
+          "pv_power_entity": "PV power (optional, display only)",
+          "grid_price_entity": "Grid price entity (EUR/kWh or ct/kWh)",
+          "grid_price_fixed": "Fixed grid price (EUR/kWh) if no entity",
+          "feedin_price_entity": "Feed-in price entity",
+          "feedin_price_fixed": "Fixed feed-in price (EUR/kWh) if no entity",
+          "battery_price_entity": "Battery valuation entity (optional, default = feed-in price)",
+          "battery_price_fixed": "Fixed battery valuation (EUR/kWh, optional)",
+          "min_charge_w": "Minimum charging power to count as charging (W)",
+          "idle_timeout_min": "Idle timeout before a session ends (min)",
+          "battery_soc_entity": "Battery state of charge (%) – enables the surplus controller (observe only)",
+          "car_connected_states": "Status values meaning \"car plugged in\" (comma separated)",
+          "p14a_entity": "§14a lock binary sensor (optional, on = locked)",
+          "reference_amps_entity": "Reference charge limit in A (optional, e.g. set by another system)"
+        }
+      }
+    },
+    "error": {
+      "grid_price_missing": "Grid price missing.",
+      "feedin_price_missing": "Feed-in price missing."
+    }
+  },
+  "selector": {
+    "grid_positive": {
+      "options": {
+        "import": "+ = import",
+        "export": "+ = export"
+      }
+    },
+    "battery_positive": {
+      "options": {
+        "discharge": "+ = discharging",
+        "charge": "+ = charging"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "charge_power": {
+        "name": "Charging power"
+      },
+      "grid_share_power": {
+        "name": "Charging power from grid"
+      },
+      "battery_share_power": {
+        "name": "Charging power from battery"
+      },
+      "pv_share_power": {
+        "name": "Charging power from PV"
+      },
+      "mix_price": {
+        "name": "Mixed price"
+      },
+      "session_energy": {
+        "name": "Session energy"
+      },
+      "session_cost": {
+        "name": "Session cost"
+      },
+      "session_sun_share": {
+        "name": "Session solar share"
+      },
+      "session_avg_price": {
+        "name": "Session average price"
+      },
+      "session_state": {
+        "name": "Session",
+        "state": {
+          "idle": "Idle",
+          "charging": "Charging"
+        }
+      },
+      "session_count": {
+        "name": "Sessions"
+      },
+      "total_pv": {
+        "name": "Total energy from PV"
+      },
+      "total_akku": {
+        "name": "Total energy from battery"
+      },
+      "total_netz": {
+        "name": "Total energy from grid"
+      },
+      "controller_amps": {
+        "name": "Controller current (observe only)"
+      },
+      "controller_mode": {
+        "name": "Controller mode"
+      },
+      "controller_surplus": {
+        "name": "Calculated surplus"
+      },
+      "controller_deviation": {
+        "name": "Controller deviation from reference"
+      }
+    }
+  }
+}

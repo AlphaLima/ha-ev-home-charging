@@ -1,0 +1,153 @@
+"""Konfigurationsfluss: alle Quellen sind frei wählbare Entitäten."""
+from __future__ import annotations
+
+from typing import Any
+
+import voluptuous as vol
+
+from homeassistant.config_entries import ConfigFlow, ConfigFlowResult, OptionsFlow
+from homeassistant.helpers import selector
+
+from .const import (
+    CONF_BATT_POSITIVE,
+    CONF_BATT_POWER,
+    CONF_BATT_PRICE_ENTITY,
+    CONF_BATT_PRICE_FIXED,
+    CONF_BATT_SOC,
+    CONF_CAR_CONNECTED_STATES,
+    CONF_P14A_ENTITY,
+    CONF_REFERENCE_AMPS,
+    DEFAULT_CAR_CONNECTED_STATES,
+    CONF_CHARGER_METER,
+    CONF_CHARGER_POWER,
+    CONF_CHARGER_STATUS,
+    CONF_END_STATES,
+    CONF_FEEDIN_PRICE_ENTITY,
+    CONF_FEEDIN_PRICE_FIXED,
+    CONF_GRID_POSITIVE,
+    CONF_GRID_POWER,
+    CONF_GRID_PRICE_ENTITY,
+    CONF_GRID_PRICE_FIXED,
+    CONF_IDLE_TIMEOUT_MIN,
+    CONF_MIN_CHARGE_W,
+    CONF_PV_POWER,
+    DEFAULT_END_STATES,
+    DEFAULT_FEEDIN_PRICE,
+    DEFAULT_GRID_PRICE,
+    DEFAULT_IDLE_TIMEOUT_MIN,
+    DEFAULT_MIN_CHARGE_W,
+    DOMAIN,
+)
+
+_SENSOR = selector.EntitySelector(selector.EntitySelectorConfig(domain=["sensor", "input_number", "number"]))
+_STATUS = selector.EntitySelector(selector.EntitySelectorConfig(domain=["sensor", "input_text", "select"]))
+
+
+def _choice(options: list[str], key: str) -> selector.SelectSelector:
+    return selector.SelectSelector(
+        selector.SelectSelectorConfig(
+            options=options, translation_key=key, mode=selector.SelectSelectorMode.DROPDOWN
+        )
+    )
+
+
+def _price(default: float | None) -> selector.NumberSelector:
+    return selector.NumberSelector(
+        selector.NumberSelectorConfig(min=-1, max=5, step=0.0001, mode=selector.NumberSelectorMode.BOX,
+                                      unit_of_measurement="EUR/kWh")
+    )
+
+
+def _schema(d: dict[str, Any]) -> vol.Schema:
+    """Ein Schema für Einrichtung und Optionen; d liefert die Vorgabewerte."""
+
+    def opt(key: str, sel, default=None):
+        if d.get(key) is not None:
+            return vol.Optional(key, default=d[key]), sel
+        if default is not None:
+            return vol.Optional(key, default=default), sel
+        return vol.Optional(key), sel
+
+    def req(key: str, sel):
+        return (vol.Required(key, default=d[key]) if d.get(key) is not None else vol.Required(key)), sel
+
+    fields = [
+        req(CONF_CHARGER_POWER, _SENSOR),
+        req(CONF_CHARGER_METER, _SENSOR),
+        opt(CONF_CHARGER_STATUS, _STATUS),
+        opt(CONF_END_STATES, selector.TextSelector(), DEFAULT_END_STATES),
+        req(CONF_GRID_POWER, _SENSOR),
+        opt(CONF_GRID_POSITIVE, _choice(["import", "export"], "grid_positive"), "import"),
+        opt(CONF_BATT_POWER, _SENSOR),
+        opt(CONF_BATT_POSITIVE, _choice(["discharge", "charge"], "battery_positive"), "discharge"),
+        opt(CONF_PV_POWER, _SENSOR),
+        opt(CONF_GRID_PRICE_ENTITY, _SENSOR),
+        opt(CONF_GRID_PRICE_FIXED, _price(DEFAULT_GRID_PRICE), DEFAULT_GRID_PRICE),
+        opt(CONF_FEEDIN_PRICE_ENTITY, _SENSOR),
+        opt(CONF_FEEDIN_PRICE_FIXED, _price(DEFAULT_FEEDIN_PRICE), DEFAULT_FEEDIN_PRICE),
+        opt(CONF_BATT_PRICE_ENTITY, _SENSOR),
+        opt(CONF_BATT_PRICE_FIXED, _price(None)),
+        opt(CONF_BATT_SOC, _SENSOR),
+        opt(CONF_CAR_CONNECTED_STATES, selector.TextSelector(), DEFAULT_CAR_CONNECTED_STATES),
+        opt(CONF_P14A_ENTITY, selector.EntitySelector(selector.EntitySelectorConfig(domain=["binary_sensor"]))),
+        opt(CONF_REFERENCE_AMPS, _SENSOR),
+        opt(CONF_MIN_CHARGE_W, selector.NumberSelector(
+            selector.NumberSelectorConfig(min=0, max=2000, step=10, unit_of_measurement="W")),
+            DEFAULT_MIN_CHARGE_W),
+        opt(CONF_IDLE_TIMEOUT_MIN, selector.NumberSelector(
+            selector.NumberSelectorConfig(min=1, max=720, step=1, unit_of_measurement="min")),
+            DEFAULT_IDLE_TIMEOUT_MIN),
+    ]
+    return vol.Schema({k: s for k, s in fields})
+
+
+def _clean(user_input: dict[str, Any]) -> dict[str, Any]:
+    """Leere Felder weglassen, Zahlen als float."""
+    out = {k: v for k, v in user_input.items() if v not in (None, "")}
+    for k in (CONF_MIN_CHARGE_W, CONF_IDLE_TIMEOUT_MIN):
+        if k in out:
+            out[k] = float(out[k])
+    return out
+
+
+def _validate(user_input: dict[str, Any]) -> dict[str, str]:
+    errors: dict[str, str] = {}
+    if not user_input.get(CONF_GRID_PRICE_ENTITY) and user_input.get(CONF_GRID_PRICE_FIXED) is None:
+        errors["base"] = "grid_price_missing"
+    elif not user_input.get(CONF_FEEDIN_PRICE_ENTITY) and user_input.get(CONF_FEEDIN_PRICE_FIXED) is None:
+        errors["base"] = "feedin_price_missing"
+    return errors
+
+
+class EV Home ChargingConfigFlow(ConfigFlow, domain=DOMAIN):
+    VERSION = 1
+
+    async def async_step_user(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
+        await self.async_set_unique_id(DOMAIN)
+        self._abort_if_unique_id_configured()
+        errors: dict[str, str] = {}
+        if user_input is not None:
+            user_input = _clean(user_input)
+            errors = _validate(user_input)
+            if not errors:
+                return self.async_create_entry(title="EV Home Charging", data=user_input)
+        return self.async_show_form(
+            step_id="user", data_schema=_schema(user_input or {}), errors=errors
+        )
+
+    @staticmethod
+    def async_get_options_flow(config_entry) -> OptionsFlow:
+        return EV Home ChargingOptionsFlow()
+
+
+class EV Home ChargingOptionsFlow(OptionsFlow):
+    async def async_step_init(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
+        errors: dict[str, str] = {}
+        current = {**self.config_entry.data, **self.config_entry.options}
+        if user_input is not None:
+            user_input = _clean(user_input)
+            errors = _validate(user_input)
+            if not errors:
+                return self.async_create_entry(title="", data=user_input)
+            current = user_input
+        return self.async_show_form(step_id="init", data_schema=_schema(current), errors=errors)

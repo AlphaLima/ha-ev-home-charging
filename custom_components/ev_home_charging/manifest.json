@@ -1,0 +1,12 @@
+{
+  "domain": "ev_home_charging",
+  "name": "EV Home Charging",
+  "version": "0.1.0",
+  "documentation": "https://github.com/AlphaLima/ha-ev-home-charging",
+  "issue_tracker": "https://github.com/AlphaLima/ha-ev-home-charging/issues",
+  "codeowners": [],
+  "config_flow": true,
+  "dependencies": [],
+  "requirements": [],
+  "iot_class": "calculated"
+}
