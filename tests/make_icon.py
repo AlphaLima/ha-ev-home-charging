@@ -34,27 +34,63 @@ bolt = [(0.36, 0.14), (0.22, 0.38), (0.31, 0.38), (0.26, 0.56), (0.45, 0.30), (0
 pts = [(x * S, y * S) for x, y in bolt]
 # (großer Blitz entfällt: der Ladeblitz sitzt auf dem Auto)
 
-# Auto (Seitenansicht, weiß) unten, mit Ladekabel-Anschluss
+# Auto: moderne Fließheck-Silhouette (E-SUV-Coupé), Front rechts
 def P(x, y):
     return (x * S, y * S)
 
+
+def bez(p0, p1, p2, p3, n=40):
+    out = []
+    for i in range(n + 1):
+        t = i / n
+        u = 1 - t
+        out.append((u**3 * p0[0] + 3 * u * u * t * p1[0] + 3 * u * t * t * p2[0] + t**3 * p3[0],
+                    u**3 * p0[1] + 3 * u * u * t * p1[1] + 3 * u * t * t * p2[1] + t**3 * p3[1]))
+    return out
+
+
 W = (255, 255, 255, 255)
-BG = (16, 92, 128, 255)   # Fensterfarbe ~ Kachel
-body = [P(.08, .84), P(.08, .70), P(.14, .64), P(.28, .60), P(.36, .48), P(.50, .44), P(.66, .44),
-        P(.76, .54), P(.86, .60), P(.92, .68), P(.92, .84)]
-d.polygon(body, fill=W)
-d.rounded_rectangle([0.08 * S, 0.70 * S, 0.92 * S, 0.86 * S], radius=int(S * 0.04), fill=W)
-# Fenster
-d.polygon([P(.39, .55), P(.45, .48), P(.52, .48), P(.52, .59), P(.39, .59)], fill=BG)
-d.polygon([P(.56, .48), P(.65, .48), P(.72, .56), P(.72, .59), P(.56, .59)], fill=BG)
-# Räder
-for wx in (0.27, 0.74):
-    rr = S * 0.075
-    d.ellipse([wx * S - rr * 1.25, 0.86 * S - rr * 1.25, wx * S + rr * 1.25, 0.86 * S + rr * 1.25], fill=BG)
-    d.ellipse([wx * S - rr, 0.86 * S - rr, wx * S + rr, 0.86 * S + rr], fill=(40, 48, 64, 255))
-    d.ellipse([wx * S - rr * 0.45, 0.86 * S - rr * 0.45, wx * S + rr * 0.45, 0.86 * S + rr * 0.45], fill=W)
-# Ladeblitz auf der Tür
-bolt2 = [(0.60, 0.64), (0.55, 0.74), (0.585, 0.74), (0.57, 0.82), (0.63, 0.71), (0.60, 0.71), (0.62, 0.64)]
+GLASS = (12, 70, 104, 255)
+TYRE = (20, 28, 44, 255)
+body = [(.07, .79)]
+body += bez((.07, .79), (.05, .70), (.06, .64), (.12, .62))        # Heck
+body += bez((.12, .62), (.24, .59), (.31, .45), (.45, .43))         # flaches Dach / Fließheck
+body += bez((.45, .43), (.58, .42), (.66, .43), (.74, .50))         # Dach -> Windschutzscheibe
+body += bez((.74, .50), (.80, .56), (.88, .57), (.93, .64))         # Motorhaube
+body += bez((.93, .64), (.96, .69), (.95, .75), (.94, .79))         # Front
+body += [(.94, .79), (.07, .79)]
+d.polygon([P(*q) for q in body], fill=W)
+
+# Seitenfenster: ein durchgehendes Glasband
+glass = [(.27, .585)]
+glass += bez((.27, .585), (.33, .52), (.38, .465), (.47, .455))
+glass += bez((.47, .455), (.58, .45), (.64, .455), (.70, .51))
+glass += [(.70, .585), (.27, .585)]
+d.polygon([P(*q) for q in glass], fill=GLASS)
+d.line([P(.49, .46), P(.49, .585)], fill=W, width=int(S * 0.012))      # B-Säule
+
+# Lichtband vorn und hinten, Türlinie
+d.line([P(.925, .655), P(.945, .70)], fill=(120, 235, 255, 255), width=int(S * 0.016))
+d.line([P(.075, .66), P(.07, .70)], fill=(255, 90, 90, 255), width=int(S * 0.016))
+d.line([P(.20, .70), P(.82, .70)], fill=(190, 205, 215, 255), width=int(S * 0.006))
+
+# Räder mit Radkästen
+for wx in (0.26, 0.76):
+    cyw, rw = 0.79, 0.095
+    d.ellipse([P(wx - rw * 1.18, cyw - rw * 1.18 * 1.0)[0], (cyw - rw * 1.18) * S,
+               (wx + rw * 1.18) * S, (cyw + rw * 1.18) * S], fill=(14, 52, 86, 255))
+    d.ellipse([(wx - rw) * S, (cyw - rw) * S, (wx + rw) * S, (cyw + rw) * S], fill=TYRE)
+    d.ellipse([(wx - rw * 0.62) * S, (cyw - rw * 0.62) * S, (wx + rw * 0.62) * S, (cyw + rw * 0.62) * S],
+              fill=(215, 225, 235, 255))
+    for k in range(5):  # Aero-Speichen
+        a = math.radians(k * 72 + 90)
+        d.line([wx * S, cyw * S, (wx + rw * 0.62 * math.cos(a)) * S, (cyw + rw * 0.62 * math.sin(a)) * S],
+               fill=TYRE, width=int(S * 0.008))
+    d.ellipse([(wx - rw * 0.14) * S, (cyw - rw * 0.14) * S, (wx + rw * 0.14) * S, (cyw + rw * 0.14) * S],
+              fill=TYRE)
+
+# Ladeblitz auf der Flanke
+bolt2 = [(0.50, 0.615), (0.465, 0.675), (0.49, 0.675), (0.475, 0.74), (0.535, 0.655), (0.508, 0.655), (0.525, 0.615)]
 d.polygon([P(x, y) for x, y in bolt2], fill=(255, 190, 30, 255))
 
 for size, name in ((256, "icon.png"), (512, "icon@2x.png")):
