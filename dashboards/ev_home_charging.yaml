@@ -33,3 +33,12 @@ views:
           {% for s in l[:10] -%}
           | {{ s.start | int | timestamp_custom('%d.%m. %H:%M') }} | {{ s.energy_kwh }} | {{ (s.sun_share*100) | round(0) }} | {{ '%.2f' % s.cost_eur }} € |
           {% endfor %}
+  - title: Logbuch
+    path: logbuch
+    cards:
+      - type: logbook
+        title: Logbuch (72 h)
+        hours_to_show: 72
+        target:
+          entity_id:
+            - sensor.ev_home_charging_sitzung

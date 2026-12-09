@@ -22,10 +22,16 @@
           "battery_price_fixed": "Fixed battery valuation (EUR/kWh, optional)",
           "min_charge_w": "Minimum charging power to count as charging (W)",
           "idle_timeout_min": "Idle timeout before a session ends (min)",
-          "battery_soc_entity": "Battery state of charge (%) – enables the surplus controller (observe only)",
-          "car_connected_states": "Status values meaning \"car plugged in\" (comma separated)",
-          "p14a_entity": "§14a lock binary sensor (optional, on = locked)",
-          "reference_amps_entity": "Reference charge limit in A (optional, e.g. set by another system)"
+          "battery_soc_entity": "Battery state of charge (%) – enables the controller",
+          "car_connected_states": "Status values meaning “car plugged in”",
+          "p14a_entity": "§14a lock (binary_sensor, optional)",
+          "reference_amps_entity": "Reference limit set by another system (optional)",
+          "limit_entity": "Current limit entity (number, A) – required for control",
+          "charge_switch_entity": "Charge release switch (start charging)",
+          "power_switch_entity": "Wallbox power switch (optional, e.g. Shelly)",
+          "car_soc_entity": "Car state of charge (%) – for Direct up to target",
+          "target_soc": "Target state of charge (%)",
+          "scan_interval_s": "Advanced: measurement and control interval (s)"
         }
       }
     },
@@ -60,10 +66,16 @@
           "battery_price_fixed": "Fixed battery valuation (EUR/kWh, optional)",
           "min_charge_w": "Minimum charging power to count as charging (W)",
           "idle_timeout_min": "Idle timeout before a session ends (min)",
-          "battery_soc_entity": "Battery state of charge (%) – enables the surplus controller (observe only)",
-          "car_connected_states": "Status values meaning \"car plugged in\" (comma separated)",
-          "p14a_entity": "§14a lock binary sensor (optional, on = locked)",
-          "reference_amps_entity": "Reference charge limit in A (optional, e.g. set by another system)"
+          "battery_soc_entity": "Battery state of charge (%) – enables the controller",
+          "car_connected_states": "Status values meaning “car plugged in”",
+          "p14a_entity": "§14a lock (binary_sensor, optional)",
+          "reference_amps_entity": "Reference limit set by another system (optional)",
+          "limit_entity": "Current limit entity (number, A) – required for control",
+          "charge_switch_entity": "Charge release switch (start charging)",
+          "power_switch_entity": "Wallbox power switch (optional, e.g. Shelly)",
+          "car_soc_entity": "Car state of charge (%) – for Direct up to target",
+          "target_soc": "Target state of charge (%)",
+          "scan_interval_s": "Advanced: measurement and control interval (s)"
         }
       }
     },
@@ -145,6 +157,32 @@
       },
       "controller_deviation": {
         "name": "Controller deviation from reference"
+      },
+      "last_entry": {
+        "name": "Last logbook entry"
+      },
+      "entry_count": {
+        "name": "Logbook entries"
+      }
+    },
+    "switch": {
+      "control_active": {
+        "name": "Charge control active"
+      }
+    },
+    "number": {
+      "direct_amps": {
+        "name": "Direct charging current"
+      }
+    },
+    "select": {
+      "charge_mode": {
+        "name": "Charge mode",
+        "state": {
+          "off": "Off",
+          "solar": "Solar (surplus)",
+          "direct": "Direct"
+        }
       }
     }
   }

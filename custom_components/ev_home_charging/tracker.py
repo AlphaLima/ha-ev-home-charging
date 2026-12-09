@@ -132,7 +132,9 @@ class SessionTracker:
         idle_timeout_s: float = 30 * 60,
         end_states: tuple[str, ...] = ("available", "unavailable", "faulted", "finishing"),
         max_sessions: int = 200,
+        max_dt_s: float = MAX_DT_S,
     ) -> None:
+        self.max_dt_s = max_dt_s
         self.min_charge_w = min_charge_w
         self.idle_timeout_s = idle_timeout_s
         self.end_states = tuple(s.strip().lower() for s in end_states if s.strip())
@@ -153,7 +155,7 @@ class SessionTracker:
         closed: Session | None = None
         power = s.power_w if s.power_w is not None and s.power_w > 0 else 0.0
         charging = power >= self.min_charge_w
-        dt = 0.0 if self._last_ts is None else min(MAX_DT_S, max(0.0, s.ts - self._last_ts))
+        dt = 0.0 if self._last_ts is None else min(self.max_dt_s, max(0.0, s.ts - self._last_ts))
 
         # Preise merken (letzter bekannter Wert, falls eine Preis-Entität kurz ausfällt)
         if s.grid_price is not None and s.feedin_price is not None:

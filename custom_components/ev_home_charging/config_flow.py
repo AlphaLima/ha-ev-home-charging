@@ -30,6 +30,16 @@ from .const import (
     CONF_GRID_PRICE_FIXED,
     CONF_IDLE_TIMEOUT_MIN,
     CONF_MIN_CHARGE_W,
+    CONF_SCAN_INTERVAL,
+    MAX_SCAN_INTERVAL_S,
+    MIN_SCAN_INTERVAL_S,
+    SCAN_INTERVAL_S,
+    CONF_LIMIT_ENTITY,
+    CONF_CHARGE_SWITCH,
+    CONF_POWER_SWITCH,
+    CONF_CAR_SOC,
+    CONF_TARGET_SOC,
+    DEFAULT_TARGET_SOC,
     CONF_PV_POWER,
     DEFAULT_END_STATES,
     DEFAULT_FEEDIN_PRICE,
@@ -91,12 +101,22 @@ def _schema(d: dict[str, Any]) -> vol.Schema:
         opt(CONF_CAR_CONNECTED_STATES, selector.TextSelector(), DEFAULT_CAR_CONNECTED_STATES),
         opt(CONF_P14A_ENTITY, selector.EntitySelector(selector.EntitySelectorConfig(domain=["binary_sensor"]))),
         opt(CONF_REFERENCE_AMPS, _SENSOR),
+        opt(CONF_LIMIT_ENTITY, selector.EntitySelector(selector.EntitySelectorConfig(domain=["number", "input_number"]))),
+        opt(CONF_CHARGE_SWITCH, selector.EntitySelector(selector.EntitySelectorConfig(domain=["switch", "input_boolean"]))),
+        opt(CONF_POWER_SWITCH, selector.EntitySelector(selector.EntitySelectorConfig(domain=["switch", "input_boolean"]))),
+        opt(CONF_CAR_SOC, _SENSOR),
+        opt(CONF_TARGET_SOC, selector.NumberSelector(
+            selector.NumberSelectorConfig(min=10, max=100, step=1, unit_of_measurement="%")), DEFAULT_TARGET_SOC),
         opt(CONF_MIN_CHARGE_W, selector.NumberSelector(
             selector.NumberSelectorConfig(min=0, max=2000, step=10, unit_of_measurement="W")),
             DEFAULT_MIN_CHARGE_W),
         opt(CONF_IDLE_TIMEOUT_MIN, selector.NumberSelector(
             selector.NumberSelectorConfig(min=1, max=720, step=1, unit_of_measurement="min")),
             DEFAULT_IDLE_TIMEOUT_MIN),
+        # Erweitert: Takt der Messung und Regelung
+        opt(CONF_SCAN_INTERVAL, selector.NumberSelector(selector.NumberSelectorConfig(
+            min=MIN_SCAN_INTERVAL_S, max=MAX_SCAN_INTERVAL_S, step=1, mode=selector.NumberSelectorMode.SLIDER,
+            unit_of_measurement="s")), SCAN_INTERVAL_S),
     ]
     return vol.Schema({k: s for k, s in fields})
 
@@ -104,7 +124,7 @@ def _schema(d: dict[str, Any]) -> vol.Schema:
 def _clean(user_input: dict[str, Any]) -> dict[str, Any]:
     """Leere Felder weglassen, Zahlen als float."""
     out = {k: v for k, v in user_input.items() if v not in (None, "")}
-    for k in (CONF_MIN_CHARGE_W, CONF_IDLE_TIMEOUT_MIN):
+    for k in (CONF_MIN_CHARGE_W, CONF_IDLE_TIMEOUT_MIN, CONF_TARGET_SOC, CONF_SCAN_INTERVAL):
         if k in out:
             out[k] = float(out[k])
     return out
@@ -119,7 +139,7 @@ def _validate(user_input: dict[str, Any]) -> dict[str, str]:
     return errors
 
 
-class EV Home ChargingConfigFlow(ConfigFlow, domain=DOMAIN):
+class EvHomeChargingConfigFlow(ConfigFlow, domain=DOMAIN):
     VERSION = 1
 
     async def async_step_user(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
@@ -137,10 +157,10 @@ class EV Home ChargingConfigFlow(ConfigFlow, domain=DOMAIN):
 
     @staticmethod
     def async_get_options_flow(config_entry) -> OptionsFlow:
-        return EV Home ChargingOptionsFlow()
+        return EvHomeChargingOptionsFlow()
 
 
-class EV Home ChargingOptionsFlow(OptionsFlow):
+class EvHomeChargingOptionsFlow(OptionsFlow):
     async def async_step_init(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         errors: dict[str, str] = {}
         current = {**self.config_entry.data, **self.config_entry.options}

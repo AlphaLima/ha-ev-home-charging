@@ -9,10 +9,14 @@ from .calc import (
 )
 
 DOMAIN = "ev_home_charging"
-PLATFORMS = ["sensor"]
+PLATFORMS = ["sensor", "switch", "select", "number"]
 STORAGE_VERSION = 1
-SCAN_INTERVAL_S = 10
+SCAN_INTERVAL_S = 10           # Vorgabe, einstellbar (erweiterte Option)
+MIN_SCAN_INTERVAL_S = 2
+MAX_SCAN_INTERVAL_S = 300
+CONF_SCAN_INTERVAL = "scan_interval_s"   # Regel-/Messtakt in Sekunden (erweitert)
 SAVE_INTERVAL_S = 60
+JOURNAL_MAX_ENTRIES = 500   # Logbuch: so viele Einträge bleiben im eigenen Speicher
 EVENT_SESSION_FINISHED = "ev_home_charging_session_finished"
 
 # Wallbox (alles über Entitäten, keine feste Marke)
@@ -42,12 +46,22 @@ CONF_CAR_CONNECTED_STATES = "car_connected_states"  # Status-Werte „Auto anges
 CONF_P14A_ENTITY = "p14a_entity"                 # optional: binary_sensor, on = §14a-Sperre
 CONF_REFERENCE_AMPS = "reference_amps_entity"    # optional: Ladelimit, das ein anderes System setzt
 
+# Aktive Ladesteuerung (alles optional, Vorgabe: nur beobachten)
+CONF_LIMIT_ENTITY = "limit_entity"               # number: Ladestrom in A (z. B. OCPP „Maximum current“)
+CONF_CHARGE_SWITCH = "charge_switch_entity"      # switch: Ladevorgang freigeben (OCPP „Charge control“)
+CONF_POWER_SWITCH = "power_switch_entity"        # switch: Netzschalter der Wallbox (z. B. Shelly), optional
+CONF_CAR_SOC = "car_soc_entity"                  # Ladestand des Autos in %, für „Direkt“ bis Ziel
+CONF_TARGET_SOC = "target_soc"                   # Ziel in %
+
 # Sitzung
 CONF_MIN_CHARGE_W = "min_charge_w"
 CONF_IDLE_TIMEOUT_MIN = "idle_timeout_min"
 
 DEFAULT_END_STATES = "available,unavailable,faulted,finishing"
 DEFAULT_CAR_CONNECTED_STATES = "preparing,charging,suspendedev,suspendedevse,finishing"
+DEFAULT_TARGET_SOC = 80
+DEFAULT_DIRECT_AMPS = 16
+MODES = ["off", "solar", "direct"]
 DEFAULT_MIN_CHARGE_W = 50
 DEFAULT_IDLE_TIMEOUT_MIN = 30
 DEFAULT_GRID_PRICE = 0.32

@@ -22,10 +22,16 @@
           "battery_price_fixed": "Akku-Bewertung fest (EUR/kWh, optional)",
           "min_charge_w": "Mindest-Ladeleistung für 'lädt' (W)",
           "idle_timeout_min": "Leerlauf-Timeout bis Sitzungsende (min)",
-          "battery_soc_entity": "Akku-Ladestand (%) – aktiviert den Überschussregler (nur beobachten)",
-          "car_connected_states": "Status-Werte „Auto angesteckt“ (kommagetrennt)",
-          "p14a_entity": "§14a-Sperre als binary_sensor (optional, on = gesperrt)",
-          "reference_amps_entity": "Referenz-Ladelimit in A (optional, z. B. von Node-RED gesetzt)"
+          "battery_soc_entity": "Akku-Ladestand (%) – aktiviert den Regler",
+          "car_connected_states": "Status-Werte „Auto angesteckt“",
+          "p14a_entity": "§14a-Sperre (binary_sensor, optional)",
+          "reference_amps_entity": "Referenz-Ladelimit eines anderen Systems (optional)",
+          "limit_entity": "Ladestrom-Entität (number, A) – für die Steuerung",
+          "charge_switch_entity": "Freigabe-Schalter (Ladevorgang starten)",
+          "power_switch_entity": "Netzschalter der Wallbox (optional, z. B. Shelly)",
+          "car_soc_entity": "Ladestand des Autos (%) – für Direkt bis Ziel",
+          "target_soc": "Ziel-Ladestand (%)",
+          "scan_interval_s": "Erweitert: Takt von Messung und Regelung (s)"
         }
       }
     },
@@ -60,10 +66,16 @@
           "battery_price_fixed": "Akku-Bewertung fest (EUR/kWh, optional)",
           "min_charge_w": "Mindest-Ladeleistung für 'lädt' (W)",
           "idle_timeout_min": "Leerlauf-Timeout bis Sitzungsende (min)",
-          "battery_soc_entity": "Akku-Ladestand (%) – aktiviert den Überschussregler (nur beobachten)",
-          "car_connected_states": "Status-Werte „Auto angesteckt“ (kommagetrennt)",
-          "p14a_entity": "§14a-Sperre als binary_sensor (optional, on = gesperrt)",
-          "reference_amps_entity": "Referenz-Ladelimit in A (optional, z. B. von Node-RED gesetzt)"
+          "battery_soc_entity": "Akku-Ladestand (%) – aktiviert den Regler",
+          "car_connected_states": "Status-Werte „Auto angesteckt“",
+          "p14a_entity": "§14a-Sperre (binary_sensor, optional)",
+          "reference_amps_entity": "Referenz-Ladelimit eines anderen Systems (optional)",
+          "limit_entity": "Ladestrom-Entität (number, A) – für die Steuerung",
+          "charge_switch_entity": "Freigabe-Schalter (Ladevorgang starten)",
+          "power_switch_entity": "Netzschalter der Wallbox (optional, z. B. Shelly)",
+          "car_soc_entity": "Ladestand des Autos (%) – für Direkt bis Ziel",
+          "target_soc": "Ziel-Ladestand (%)",
+          "scan_interval_s": "Erweitert: Takt von Messung und Regelung (s)"
         }
       }
     },
@@ -145,6 +157,32 @@
       },
       "controller_deviation": {
         "name": "Regler-Abweichung zur Referenz"
+      },
+      "last_entry": {
+        "name": "Letzter Logbuch-Eintrag"
+      },
+      "entry_count": {
+        "name": "Logbuch-Einträge"
+      }
+    },
+    "switch": {
+      "control_active": {
+        "name": "Ladesteuerung aktiv"
+      }
+    },
+    "number": {
+      "direct_amps": {
+        "name": "Direkt-Ladestrom"
+      }
+    },
+    "select": {
+      "charge_mode": {
+        "name": "Lademodus",
+        "state": {
+          "off": "Aus",
+          "solar": "Solar (Überschuss)",
+          "direct": "Direkt"
+        }
       }
     }
   }

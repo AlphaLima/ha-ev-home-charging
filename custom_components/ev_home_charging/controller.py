@@ -169,9 +169,19 @@ def _solar(cfg: Config, i: Inputs, st: State) -> tuple[str, str, int, str, State
     return CHARGE, "solar", new_a, f"Überschuss {s:.0f}W", st, False
 
 
-def step(cfg: Config, i: Inputs, st: State) -> tuple[Decision, State]:
-    """Ein Takt: ③b (Überschuss) + ④ (Zustandsautomat off/on/delay_off)."""
-    action, mode, amps, reason, st, reset = _solar(cfg, i, st)
+def step(
+    cfg: Config, i: Inputs, st: State, forced: tuple[str, str, int, str] | None = None
+) -> tuple[Decision, State]:
+    """Ein Takt: ③b (Überschuss) + ④ (Zustandsautomat off/on/delay_off).
+
+    forced = (action, mode, amps, reason) ersetzt ③b, z. B. für Direktladen oder
+    „Aus“ (③a/③d im Node-RED-Flow). Der Solar-Zustand wird dann weich zurückgesetzt.
+    """
+    if forced is None:
+        action, mode, amps, reason, st, reset = _solar(cfg, i, st)
+    else:
+        action, mode, amps, reason = forced
+        reset = True
 
     if reset:  # Solar-Zustand zurücksetzen (batt_protect bleibt)
         guard = reset == "guard" or mode == "pv_off_timer"

@@ -108,6 +108,16 @@ PV kostet den entgangenen Einspeisepreis (Opportunitätskosten), Netz den Bezugs
 
 Event `ev_home_charging_session_finished` mit dem Sitzungs-Dictionary nach jedem Sitzungsende. Persistenz über `.storage/ev_home_charging.<entry_id>` (alle 60 s und bei Sitzungsende), höchstens 200 Sitzungen.
 
+## Logbuch
+
+Die Integration führt das Logbuch selbst, ohne Zusatzintegration: Einträge gehen ins HA-Logbuch (Dienst `logbook.log`, verknüpft mit der Entität „Sitzung“, Dashboard-Karte `logbook` mit 72 h im Dashboard-Beispiel) und zusätzlich in einen eigenen Speicher. Texte stehen deutsch und mit Begründung da, nach dem Muster der Steuerungs-Einträge im Haus („WW-Ladung gestartet: … Speicher 32,5 °C …“):
+
+- **Sitzung gestartet:** Leistung, Zählerstand.
+- **Sitzung beendet:** kWh, Dauer, Kosten, Ø-Preis, Anteile Sonne/Akku/Netz, Endgrund, Hinweis bei unbekannter Aufteilung.
+- **Überschussregler (nur beobachtet):** Modus-Wechsel mit Begründung und Messwerten (PV, Netz, Akku-SoC), Stromänderungen höchstens alle 5 min, Wallbox-AUS, Ausfall und Rückkehr der Messwerte, Abweichung zur Referenz (Node-RED) ab 2 A über 5 min.
+
+Nicht jeder 10-s-Takt wird protokolliert, nur Wechsel. Die Texte erzeugt `journal.py` (rein, getestet); der Koordinator schreibt sie. Der eigene Speicher (letzte 500 Einträge, `entries.py`) lebt unabhängig vom Recorder. Sensoren: „Letzter Logbuch-Eintrag“ (Attribut `entries` mit den letzten 30) und „Logbuch-Einträge“.
+
 ## 6. Panel / Dashboard
 
 Gerüst: ein Dashboard aus Standardkarten (`dashboards/ev_home_charging.yaml`) mit Live-Leistung, Aufteilung, Mischpreis, laufender Sitzung und Sitzungsliste. Ein eigenes Panel als Frontend-Modul (Sitzungstabelle mit Sortierung, Balken Netz/Akku/PV) ist der nächste Ausbau von Stufe 1, nach der ersten Live-Beobachtung.

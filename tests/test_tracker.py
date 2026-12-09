@@ -137,3 +137,11 @@ def test_totals_accumulate():
     meter, ts, _ = run(tr, [(0, 0, 0)])
     run(tr, [(3600, 0, 0)] * 30, start=ts, meter0=meter)
     assert tr.totals_wh["pv"] > 0 and tr.totals_wh["netz"] == 0
+
+
+def test_max_dt_is_configurable_for_slow_intervals():
+    tr = SessionTracker(idle_timeout_s=3600, max_dt_s=180)
+    run(tr, [(3600, 0, 0)])
+    tr.update(Sample(ts=T0 + 120, power_w=3600, meter_kwh=1001.0, grid_import_w=0,
+                     batt_discharge_w=0, **PRICES))
+    assert tr.current.int_wh == pytest.approx(3600 * 120 / 3600)    # 120 s voll gewertet, nicht auf 60 s gekappt

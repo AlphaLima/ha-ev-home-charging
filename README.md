@@ -1,18 +1,292 @@
-# EV Home Charging (Arbeitstitel)
+# EV Home Charging
 
-Home-Assistant-Integration „virtuelle Heimtankstelle“: wertet eine Wallbox herstellerneutral aus (Sitzungsenergie aus dem Gesamtzähler, Aufteilung Netz/Akku/PV, Mischpreis, Kosten je Sitzung). Kein evcc, kein Sponsor-Token.
+**English** · [Deutsch](#deutsch)
 
-- Konzept: [docs/KONZEPT.md](docs/KONZEPT.md)
-- Schnittstelle zu Drive Energy Doc: [docs/DED_SCHNITTSTELLE.md](docs/DED_SCHNITTSTELLE.md)
-- Dashboard-Beispiel: [dashboards/ev_home_charging.yaml](dashboards/ev_home_charging.yaml)
+Home Assistant integration for a "virtual home fuel station": it evaluates any wallbox (tested design: OCPP via `lbbrhzn/ocpp`) and can optionally control solar surplus charging. No evcc, no sponsor token, no brand-specific entity names.
 
-## Stand
+> **Status:** early draft. The pure logic (`calc`, `tracker`, `controller`, `actuator`, `journal`, `entries`) is covered by pytest. The Home Assistant layer (config flow, coordinator, entities, panel) has not run in a real Home Assistant yet. Nothing is released. **Active control is off by default.**
 
-Stufe 1 (nur lesend) als Gerüst. Die Rechenlogik (`calc.py`, `tracker.py`) ist mit pytest getestet, die HA-Schicht (Config-Flow, Koordinator, Sensoren) ist noch in keiner Home Assistant gelaufen.
+## Contents
+1. [Features](#features)
+2. [Installation](#installation)
+3. [Configuration](#configuration)
+4. [Entities](#entities)
+5. [Rules](#rules)
+6. [Logbook](#logbook)
+7. [Panel](#panel)
+8. [Switching over from another controller (e.g. Node-RED)](#switching-over)
+9. [Limits](#limits)
+10. [Development](#development)
 
-```powershell
+## Features
+- **Measure (read-only):** session energy from the wallbox's total meter, charging power split into grid / battery / PV, mixed price, cost per session, session list, lifetime totals.
+- **Control (optional):** surplus controller (port of a proven Node-RED flow) with modes *Off*, *Solar*, *Direct*. Sets the current limit, releases charging, switches an optional power switch. Starts in observe-only mode.
+- **Logbook:** readable German entries with reasons in the Home Assistant logbook plus an own store.
+- **Panel:** own sidebar panel "Wallbox" with live data, mode buttons, sessions and logbook.
+
+## Installation
+Manual: copy `custom_components/ev_home_charging` into your Home Assistant `config/custom_components/`, restart Home Assistant, then *Settings → Devices & services → Add integration → EV Home Charging*. (A HACS listing does not exist yet.)
+
+## Configuration
+Everything is selected from existing entities. Nothing is bound to a brand. The same form is available later under *Configure*.
+
+| Field | Required | Entity type | Meaning |
+|---|---|---|---|
+| Charger power | yes | sensor | Charging power. W or kW, the unit is read. |
+| Charger meter | yes | sensor | Rising total energy counter of the wallbox, kWh or Wh. The session energy is the difference of this counter, **not** the OCPP session value (which spans several timed charges). |
+| Connector status | no | sensor | Status text, e.g. OCPP `Charging`, `Finishing`. Ends a session immediately and tells the controller whether a car is plugged in. |
+| End states | no | text | Comma list of status values that end a session. Default `available,unavailable,faulted,finishing`. |
+| Grid power | yes | sensor | Power at the house connection. Sign selectable: `+ = import` or `+ = export`. |
+| Battery power | no | sensor | Home battery power. Sign selectable: `+ = discharging` or `+ = charging`. Without a battery, 0 W is used. |
+| PV power | no | sensor | PV production (display and controller). Needed by the controller. |
+| Grid price | yes* | sensor or fixed | EUR/kWh (ct/kWh is converted). *Entity or fixed value.* |
+| Feed-in price | yes* | sensor or fixed | EUR/kWh. Value of PV energy used for the car (opportunity cost). |
+| Battery valuation | no | sensor or fixed | EUR/kWh for battery energy. Default: feed-in price. |
+| Battery state of charge | no | sensor | %. **Enables the controller.** |
+| Car connected states | no | text | Status values meaning "car plugged in". Default `preparing,charging,suspendedev,suspendedevse,finishing`. |
+| §14a lock | no | binary_sensor | `on` = grid operator lock: wallbox off, limit 6 A. |
+| Reference limit | no | sensor | Limit set by another system, for the comparison in the logbook. |
+| **Current limit entity** | for control | number | Charging current in A (OCPP: *Maximum current*). Without it the integration never controls. |
+| Charge release switch | no | switch | Releases charging (OCPP: *Charge control*). Used for the start command. |
+| Wallbox power switch | no | switch | Optional mains switch of the wallbox (e.g. Shelly). Switched on/off on the controller's decision. |
+| Car state of charge | no | sensor | % for mode *Direct* up to the target. |
+| Target state of charge | no | number | % (default 80). |
+| Minimum charging power | no | number | W, counts as "charging" (default 50). |
+| Idle timeout | no | number | Minutes below that power until a session ends (default 30). |
+| **Advanced: interval** | no | slider | Measurement and control interval in seconds, 2–300 (default 10). The controller's confirmations ("two identical steps in a row", startup cycles) count in ticks, so a longer interval makes it slower. |
+
+## Entities
+Device "EV Home Charging". Entity IDs depend on your language (examples are German).
+
+| Entity | Type | Content |
+|---|---|---|
+| Ladeleistung / Charging power | sensor, W | Wallbox power |
+| Ladeleistung aus Netz / Akku / PV | sensor, W | Live split |
+| Mischpreis / Mixed price | sensor, EUR/kWh | Price of the current tick |
+| Sitzung Energie / Kosten / Sonnenanteil / Ø-Preis | sensor | Running session, otherwise the last one |
+| Sitzung / Session | sensor, enum | `idle` / `charging`, attribute `session` |
+| Sitzungen / Sessions | sensor | Count, attribute `sessions` (last 20) |
+| Energie aus PV / Akku / Netz gesamt | sensor, kWh | `total_increasing`, for the Energy dashboard |
+| Letzter Logbuch-Eintrag / Logbook entries | sensor | Last text, attribute `entries` (last 30), and count |
+| Regler-Strom (nur beobachten) | sensor, A | Decision of the controller, attributes with mode, reason, surplus |
+| Regler-Modus, Berechneter Überschuss, Regler-Abweichung | sensor | Controller details (disabled by default) |
+| **Ladesteuerung aktiv / Charge control active** | switch | **Off = observe only (default).** On = the integration sets limit and start. Always starts **off** after a Home Assistant restart. |
+| **Lademodus / Charge mode** | select | `off`, `solar`, `direct` |
+| Direkt-Ladestrom / Direct charging current | number, A | 6–20, used in mode `direct` |
+
+Event: `ev_home_charging_session_finished` after every session (id, start/end as Unix time, energy, shares, cost).
+
+## Rules
+
+### Session
+- **Start:** charging power ≥ minimum charging power and the status is not an end state. Start meter = last meter value before the first charging tick.
+- **End:** the status switches to an end state, **or** power stays below the minimum for the idle timeout (end time = last charging tick), **or** the meter value drops (reset).
+- **Energy = meter difference.** The 10-second integration only provides the shares; shares and cost are scaled to the meter energy.
+- Pauses shorter than the idle timeout (cloud, timed charging) do not split a session. Sessions below 0.01 kWh are dropped. Gaps longer than 3× the interval (minimum 60 s) are not integrated. An open session survives a restart.
+
+### Split of the charging power (car as the last consumer)
+```
+grid    = min(P, import)
+battery = min(P − grid, discharge)
+PV      = P − grid − battery
+```
+If the grid or battery value is missing, the whole tick counts as *unknown*, is priced like grid power and reported separately. It never silently counts as PV.
+
+### Price
+`price = (grid·grid_price + battery·battery_valuation + PV·feed_in_price) / P`. PV costs the lost feed-in revenue. Negative prices are allowed. If a price entity drops out, the last known price is used.
+
+### Surplus controller (mode *Solar*)
+Surplus `S` = feed-in − grid draw + battery charging above the reserve − reserve shortfall − battery discharge above 200 W. Reserve = 20 % of PV power; the shortfall only applies while the battery is below 80 %.
+
+| Rule | Value |
+|---|---|
+| Current range | 6–20 A, steps of 1 A |
+| Dead band | ±500 W |
+| Anti-flutter | a step only after two identical directions in a row |
+| Start | PV ≥ 1500 W |
+| Stop | PV < 500 W for 60 min (then a 5 min restart guard; skipped if battery ≥ 90 % and PV > 2250 W) |
+| Startup | 2 ticks hold at 6 A before regulating |
+| Battery protection | block below 50 %, release at 55 % |
+| Bridge | below 6 A the battery may bridge down to 90 %; below that pause until 95 % |
+| No car plugged in | no regulation, 6 A reserved |
+| Wallbox state machine | `off` → `on` (charging) → `delay_off` (hold, 60 min) → `off`; 5 min guard after switching off |
+| §14a lock | wallbox off, limit 6 A, never starts |
+
+### Modes
+- **Off:** nothing is charged; goes through `delay_off` (60 min) to switched off.
+- **Solar:** surplus controller as above.
+- **Direct:** fixed current (*Direct charging current*) until the target state of charge is reached (if a car SoC entity is set). The §14a lock still wins.
+- Timed charging (time window) from the old flow is **not** ported.
+
+### Actuator (only when *Charge control active* is on)
+| Command | Rule |
+|---|---|
+| Power switch | switched on/off only on an edge, from the real switch state |
+| Current limit | sent on connection, on every change, repeated at most once a minute if the wallbox did not accept it, and once more a minute after connecting. 0 A = pause (the session stays open). |
+| Start | if the car waits in `preparing` and the release switch is off: 5 attempts a minute apart, then every 10 minutes |
+| Stuck profile | if the status stays `suspendedevse` for 60 s although the limit is ≥ 6 A, a logbook warning is written (clearing charging profiles is manufacturer-specific and not done) |
+| Safety | measurements missing, switch unavailable, no current limit entity → nothing is set. A failed service call is logged and retried. There is **no** stop command. |
+
+## Logbook
+Entries go to the Home Assistant logbook (`logbook.log`, linked to the *Session* entity) and to an own store (last 500). Logged: session start/end with energy, duration, cost and shares; controller mode changes with reason and live values; current changes (at most every 5 min); wallbox off; measurements lost/restored; deviation from the reference system (≥ 2 A for 5 min); control switched on/off, mode changes, every command sent.
+
+## Panel
+The integration registers a sidebar panel **Wallbox** (live power and split, mode buttons, control switch with a confirmation, direct current ±1 A, controller, sessions, logbook). An example standard dashboard is in `dashboards/ev_home_charging.yaml`.
+
+## Switching over
+Two controllers on one wallbox fight each other. Order: 1) set up with *Charge control active* off, 2) compare the logbook (reference limit) with the old system for several days, 3) stop the old controller **first**, 4) then switch *Charge control active* on. Keep the old flow as a fallback. Nothing in this integration switches the old system off.
+
+## Limits
+- Not tested in a real Home Assistant yet.
+- Grid import is attributed to the car first, even if other loads run at the same time (documented convention).
+- The newer rule draft with base level, daily target and forecast (`docs/REGELN.md`) is **not** implemented; the controller is the port of the existing flow.
+- No manufacturer-specific healing (profile clearing), no timed charging.
+
+## Development
+```
 python -m pip install pytest
 python -m pytest
 ```
+Docs: `docs/KONZEPT.md` (concept), `docs/DED_SCHNITTSTELLE.md` (planned interface to Drive Energy Doc), `docs/REGELN.md` (rule draft).
 
-Nicht veröffentlicht, nicht getaggt, nicht in der Live-HA installiert.
+---
+
+<a id="deutsch"></a>
+# EV Home Charging (Deutsch)
+
+[English](#ev-home-charging) · **Deutsch**
+
+Home-Assistant-Integration „virtuelle Heimtankstelle“: wertet jede Wallbox aus (Entwurf für OCPP über `lbbrhzn/ocpp`) und kann optional das Überschussladen regeln. Kein evcc, kein Sponsor-Token, keine markenfesten Entitätsnamen.
+
+> **Stand:** früher Entwurf. Die reine Logik (`calc`, `tracker`, `controller`, `actuator`, `journal`, `entries`) ist mit pytest getestet. Die HA-Schicht (Config-Flow, Koordinator, Entitäten, Panel) ist noch in keiner echten Home Assistant gelaufen. Nichts ist veröffentlicht. **Die aktive Steuerung ist standardmäßig aus.**
+
+## Funktionen
+- **Messen (nur lesend):** Sitzungsenergie aus dem Wallbox-Zähler, Aufteilung der Ladeleistung in Netz / Akku / PV, Mischpreis, Kosten je Sitzung, Sitzungsliste, Summen.
+- **Steuern (optional):** Überschussregler (Port eines bewährten Node-RED-Flows) mit den Modi *Aus*, *Solar*, *Direkt*. Setzt Ladestrom, gibt das Laden frei, schaltet einen optionalen Netzschalter. Startet im Nur-beobachten-Modus.
+- **Logbuch:** lesbare Einträge mit Begründung im HA-Logbuch plus eigener Speicher.
+- **Panel:** eigenes Seitenleisten-Panel „Wallbox“ mit Live-Daten, Modus-Tasten, Sitzungen und Logbuch.
+
+## Installation
+Manuell: Ordner `custom_components/ev_home_charging` nach `config/custom_components/` kopieren, Home Assistant neu starten, dann *Einstellungen → Geräte & Dienste → Integration hinzufügen → EV Home Charging*. (Einen HACS-Eintrag gibt es noch nicht.)
+
+## Konfiguration
+Alles wird aus vorhandenen Entitäten gewählt, nichts ist an eine Marke gebunden. Dasselbe Formular gibt es später unter *Konfigurieren*.
+
+| Feld | Pflicht | Entitätstyp | Bedeutung |
+|---|---|---|---|
+| Ladeleistung | ja | sensor | Ladeleistung, W oder kW (Einheit wird gelesen). |
+| Gesamtzähler | ja | sensor | Steigender Energiezähler der Wallbox, kWh oder Wh. Die Sitzungsenergie ist die Differenz dieses Zählers, **nicht** die OCPP-Sitzungsgröße (die mehrere Zeitladungen zusammenfasst). |
+| Anschluss-Status | nein | sensor | Statustext, z. B. OCPP `Charging`, `Finishing`. Beendet Sitzungen sofort und sagt dem Regler, ob ein Auto steckt. |
+| Status-Endwerte | nein | Text | Komma-Liste der Werte, die eine Sitzung beenden. Vorgabe `available,unavailable,faulted,finishing`. |
+| Netzleistung | ja | sensor | Leistung am Hausanschluss. Vorzeichen wählbar: `+ = Bezug` oder `+ = Einspeisung`. |
+| Akku-Leistung | nein | sensor | Leistung des Hausakkus. Vorzeichen wählbar: `+ = entlädt` oder `+ = lädt`. Ohne Akku gilt 0 W. |
+| PV-Leistung | nein | sensor | PV-Erzeugung (Anzeige und Regler). Der Regler braucht sie. |
+| Netzpreis | ja* | sensor oder fest | EUR/kWh (ct/kWh wird umgerechnet). *Entität oder fester Wert.* |
+| Einspeisepreis | ja* | sensor oder fest | EUR/kWh. Wert der PV-Energie fürs Auto (entgangene Einspeisung). |
+| Akku-Bewertung | nein | sensor oder fest | EUR/kWh für Akku-Energie. Vorgabe: Einspeisepreis. |
+| Akku-Ladestand | nein | sensor | %. **Schaltet den Regler ein.** |
+| Status „Auto angesteckt“ | nein | Text | Status-Werte, die „Auto steckt“ bedeuten. Vorgabe `preparing,charging,suspendedev,suspendedevse,finishing`. |
+| §14a-Sperre | nein | binary_sensor | `on` = Sperre des Netzbetreibers: Wallbox aus, Limit 6 A. |
+| Referenz-Limit | nein | sensor | Limit eines anderen Systems, für den Vergleich im Logbuch. |
+| **Ladestrom-Entität** | für Steuerung | number | Ladestrom in A (OCPP: *Maximum current*). Ohne sie steuert die Integration nie. |
+| Freigabe-Schalter | nein | switch | Gibt das Laden frei (OCPP: *Charge control*). Dient dem Startbefehl. |
+| Netzschalter der Wallbox | nein | switch | Optionaler Netzschalter (z. B. Shelly). Wird nach Entscheidung des Reglers ein- und ausgeschaltet. |
+| Ladestand des Autos | nein | sensor | % für den Modus *Direkt* bis Ziel. |
+| Ziel-Ladestand | nein | Zahl | % (Vorgabe 80). |
+| Mindest-Ladeleistung | nein | Zahl | W, ab hier gilt „lädt“ (Vorgabe 50). |
+| Leerlauf-Timeout | nein | Zahl | Minuten unter dieser Leistung bis zum Sitzungsende (Vorgabe 30). |
+| **Erweitert: Takt** | nein | Schieberegler | Takt von Messung und Regelung in Sekunden, 2–300 (Vorgabe 10). Die Bestätigungen des Reglers („zweimal gleiche Richtung“, Startup-Takte) zählen in Takten, ein längerer Takt macht ihn also langsamer. |
+
+## Entitäten
+Gerät „EV Home Charging“. Entity-IDs hängen von der Sprache ab.
+
+| Entität | Typ | Inhalt |
+|---|---|---|
+| Ladeleistung | sensor, W | Wallbox-Leistung |
+| Ladeleistung aus Netz / Akku / PV | sensor, W | Live-Aufteilung |
+| Mischpreis | sensor, EUR/kWh | Preis des aktuellen Takts |
+| Sitzung Energie / Kosten / Sonnenanteil / Ø-Preis | sensor | laufende Sitzung, sonst die letzte |
+| Sitzung | sensor, enum | `idle` / `charging`, Attribut `session` |
+| Sitzungen | sensor | Anzahl, Attribut `sessions` (letzte 20) |
+| Energie aus PV / Akku / Netz gesamt | sensor, kWh | `total_increasing`, fürs Energie-Dashboard |
+| Letzter Logbuch-Eintrag / Logbuch-Einträge | sensor | letzter Text, Attribut `entries` (letzte 30), und Anzahl |
+| Regler-Strom (nur beobachten) | sensor, A | Entscheidung des Reglers, Attribute mit Modus, Begründung, Überschuss |
+| Regler-Modus, Berechneter Überschuss, Regler-Abweichung | sensor | Reglerdetails (standardmäßig deaktiviert) |
+| **Ladesteuerung aktiv** | switch | **Aus = nur beobachten (Vorgabe).** Ein = die Integration setzt Limit und Start. Startet nach jedem HA-Neustart **aus**. |
+| **Lademodus** | select | `off`, `solar`, `direct` |
+| Direkt-Ladestrom | number, A | 6–20, gilt im Modus `direct` |
+
+Ereignis: `ev_home_charging_session_finished` nach jeder Sitzung (id, Start/Ende als Unixzeit, Energie, Anteile, Kosten).
+
+## Regeln
+
+### Sitzung
+- **Start:** Ladeleistung ≥ Mindest-Ladeleistung und Status kein Endwert. Start-Zähler = letzter Zählerstand vor dem ersten Ladetakt.
+- **Ende:** Status wechselt auf einen Endwert, **oder** die Leistung bleibt für das Leerlauf-Timeout unter dem Minimum (Endzeit = letzter Ladetakt), **oder** der Zählerstand fällt (Reset).
+- **Energie = Zählerdifferenz.** Die Integration über die Takte liefert nur die Anteile; Anteile und Kosten werden auf die Zählerenergie skaliert.
+- Pausen kürzer als das Leerlauf-Timeout (Wolke, Zeitladung) teilen die Sitzung nicht. Sitzungen unter 0,01 kWh werden verworfen. Lücken über dem Dreifachen des Takts (mindestens 60 s) werden nicht integriert. Eine offene Sitzung übersteht einen Neustart.
+
+### Aufteilung der Ladeleistung (Auto als letzter Verbraucher)
+```
+Netz  = min(P, Bezug)
+Akku  = min(P − Netz, Entladung)
+PV    = P − Netz − Akku
+```
+Fehlt der Netz- oder Akku-Wert, gilt der ganze Takt als *unbekannt*, wird wie Netz bepreist und getrennt ausgewiesen. Er zählt nie still als PV.
+
+### Preis
+`Preis = (Netz·Netzpreis + Akku·Akku-Bewertung + PV·Einspeisepreis) / P`. PV kostet die entgangene Einspeisevergütung. Negative Preise sind erlaubt. Fällt eine Preis-Entität aus, gilt der letzte bekannte Preis.
+
+### Überschussregler (Modus *Solar*)
+Überschuss `S` = Einspeisung − Netzbezug + Akku-Mehrladung über der Reserve − Reservedefizit − Akku-Entladung über 200 W. Reserve = 20 % der PV-Leistung; das Defizit zählt nur, solange der Akku unter 80 % liegt.
+
+| Regel | Wert |
+|---|---|
+| Strombereich | 6–20 A, Schritte von 1 A |
+| Totband | ±500 W |
+| Anti-Flattern | ein Schritt erst nach zweimal gleicher Richtung hintereinander |
+| Start | PV ≥ 1500 W |
+| Stopp | PV < 500 W für 60 min (danach 5 min Wiedereinschaltsperre; entfällt bei Akku ≥ 90 % und PV > 2250 W) |
+| Startup | 2 Takte bei 6 A halten, dann regeln |
+| Akku-Schutz | sperren unter 50 %, freigeben ab 55 % |
+| Bridge | unter 6 A darf der Akku bis 90 % überbrücken; darunter Pause bis 95 % |
+| Kein Auto angesteckt | keine Regelung, 6 A vorgemerkt |
+| Zustandsautomat Wallbox | `off` → `on` (lädt) → `delay_off` (halten, 60 min) → `off`; 5 min Sperre nach dem Ausschalten |
+| §14a-Sperre | Wallbox aus, Limit 6 A, startet nie |
+
+### Modi
+- **Aus:** es wird nicht geladen; geht über `delay_off` (60 min) auf ausgeschaltet.
+- **Solar:** Überschussregler wie oben.
+- **Direkt:** fester Strom (*Direkt-Ladestrom*) bis zum Ziel-Ladestand (wenn eine Auto-SoC-Entität gesetzt ist). Die §14a-Sperre geht vor.
+- Zeitladen (Zeitfenster) aus dem alten Flow ist **nicht** übernommen.
+
+### Stellglied (nur bei eingeschalteter *Ladesteuerung aktiv*)
+| Befehl | Regel |
+|---|---|
+| Netzschalter | nur bei Flanke ein/aus, aus dem echten Schalterzustand |
+| Ladestrom | beim Verbinden, bei jeder Änderung, höchstens 1×/min wiederholt, wenn die Wallbox ihn nicht übernommen hat, und einmal eine Minute nach dem Verbinden. 0 A = pausieren (Sitzung bleibt offen). |
+| Start | wartet das Auto in `preparing` und ist der Freigabe-Schalter aus: 5 Versuche im Minutentakt, danach alle 10 min |
+| Hängendes Profil | bleibt der Status 60 s in `suspendedevse`, obwohl das Limit ≥ 6 A ist, steht eine Warnung im Logbuch (Ladeprofile löschen ist herstellerspezifisch und wird nicht gemacht) |
+| Sicherheit | fehlende Messwerte, nicht erreichbarer Schalter, keine Ladestrom-Entität → es wird nichts gesetzt. Ein fehlgeschlagener Dienstaufruf wird protokolliert und neu versucht. Es gibt **keinen** Stopbefehl. |
+
+## Logbuch
+Einträge gehen ins HA-Logbuch (`logbook.log`, verknüpft mit der Entität „Sitzung“) und in einen eigenen Speicher (letzte 500). Protokolliert werden: Sitzungsstart/-ende mit Energie, Dauer, Kosten und Anteilen; Moduswechsel des Reglers mit Begründung und Messwerten; Stromänderungen (höchstens alle 5 min); Wallbox aus; Messwerte weg/wieder da; Abweichung zum Referenzsystem (≥ 2 A über 5 min); Steuerung ein/aus, Moduswechsel und jeder gesendete Befehl.
+
+## Panel
+Die Integration registriert ein Seitenleisten-Panel **Wallbox** (Live-Leistung und Aufteilung, Modus-Tasten, Steuer-Schalter mit Rückfrage, Direktstrom ±1 A, Regler, Sitzungen, Logbuch). Ein Beispiel mit Standardkarten liegt in `dashboards/ev_home_charging.yaml`.
+
+## Umstieg von einem anderen Regler (z. B. Node-RED)
+Zwei Regler an einer Wallbox arbeiten gegeneinander. Reihenfolge: 1) einrichten mit *Ladesteuerung aktiv* aus, 2) mehrere Tage das Logbuch (Referenz-Limit) mit dem alten System vergleichen, 3) den alten Regler **zuerst** stoppen, 4) dann *Ladesteuerung aktiv* einschalten. Den alten Flow als Rückfallebene behalten. Die Integration schaltet das alte System nicht ab.
+
+## Grenzen
+- Noch nicht in einer echten Home Assistant getestet.
+- Netzbezug wird zuerst dem Auto zugerechnet, auch wenn gleichzeitig andere Verbraucher laufen (dokumentierte Konvention).
+- Der neuere Regelwerk-Entwurf mit Sockel, Tagesziel und Prognose (`docs/REGELN.md`) ist **nicht** umgesetzt; der Regler ist der Port des bestehenden Flows.
+- Keine herstellerspezifische Selbstheilung (Profile löschen), kein Zeitladen.
+
+## Entwicklung
+```
+python -m pip install pytest
+python -m pytest
+```
+Doku: `docs/KONZEPT.md` (Konzept), `docs/DED_SCHNITTSTELLE.md` (geplante Schnittstelle zu Drive Energy Doc), `docs/REGELN.md` (Regelwerk-Entwurf).

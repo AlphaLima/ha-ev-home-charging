@@ -1,6 +1,7 @@
 """Koordinator: liest alle 10 s die gewählten Entitäten und füttert den Tracker."""
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import timedelta
 import logging
 import time
@@ -8,6 +9,8 @@ from typing import Any
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
+from homeassistant.exceptions import HomeAssistantError
+from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.storage import Store
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
 
@@ -34,17 +37,31 @@ from .const import (
     CONF_GRID_PRICE_FIXED,
     CONF_IDLE_TIMEOUT_MIN,
     CONF_MIN_CHARGE_W,
+    CONF_SCAN_INTERVAL,
+    MAX_SCAN_INTERVAL_S,
+    MIN_SCAN_INTERVAL_S,
+    CONF_LIMIT_ENTITY,
+    CONF_CHARGE_SWITCH,
+    CONF_POWER_SWITCH,
+    CONF_CAR_SOC,
+    CONF_TARGET_SOC,
+    DEFAULT_TARGET_SOC,
+    DEFAULT_DIRECT_AMPS,
     CONF_PV_POWER,
     DEFAULT_END_STATES,
     DEFAULT_IDLE_TIMEOUT_MIN,
     DEFAULT_MIN_CHARGE_W,
     DOMAIN,
     EVENT_SESSION_FINISHED,
+    JOURNAL_MAX_ENTRIES,
     SAVE_INTERVAL_S,
     SCAN_INTERVAL_S,
     STORAGE_VERSION,
 )
-from .controller import Config as CtlConfig, Inputs as CtlInputs, State as CtlState, step as ctl_step, surplus_w
+from .actuator import ActConfig, ActState, Observed, Plan, act
+from .controller import CHARGE, HOLD, Config as CtlConfig, Inputs as CtlInputs, State as CtlState, step as ctl_step, surplus_w
+from .entries import EntryLog
+from .journal import SOURCE_CONTROL, ControllerJournal, Entry, MODE_NAMES, session_finished, session_started
 from .tracker import Sample, SessionTracker
 
 _LOGGER = logging.getLogger(__name__)
@@ -54,25 +71,39 @@ _POWER_FACTOR = {"w": 1.0, "kw": 1000.0, "mw": 1_000_000.0}
 _ENERGY_FACTOR = {"wh": 0.001, "kwh": 1.0, "mwh": 1000.0}
 
 
-class EV Home ChargingCoordinator(DataUpdateCoordinator[dict[str, Any]]):
+class EvHomeChargingCoordinator(DataUpdateCoordinator[dict[str, Any]]):
     def __init__(self, hass: HomeAssistant, entry: ConfigEntry) -> None:
-        super().__init__(
-            hass, _LOGGER, name=DOMAIN, update_interval=timedelta(seconds=SCAN_INTERVAL_S)
-        )
-        self.entry = entry
         self.cfg: dict[str, Any] = {**entry.data, **entry.options}
+        interval = min(MAX_SCAN_INTERVAL_S, max(MIN_SCAN_INTERVAL_S,
+                       float(self.cfg.get(CONF_SCAN_INTERVAL, SCAN_INTERVAL_S))))
+        super().__init__(hass, _LOGGER, name=DOMAIN, update_interval=timedelta(seconds=interval))
+        self.entry = entry
         end_states = str(self.cfg.get(CONF_END_STATES, DEFAULT_END_STATES)).split(",")
         self.tracker = SessionTracker(
             min_charge_w=float(self.cfg.get(CONF_MIN_CHARGE_W, DEFAULT_MIN_CHARGE_W)),
             idle_timeout_s=60.0 * float(self.cfg.get(CONF_IDLE_TIMEOUT_MIN, DEFAULT_IDLE_TIMEOUT_MIN)),
             end_states=tuple(end_states),
+            max_dt_s=max(60.0, 3 * interval),
         )
         self._ctl_cfg = CtlConfig()
         self._ctl_state = CtlState()
+        self._act_cfg = ActConfig()
+        self._act_state = ActState()
+        # Bedienung (Entitäten schreiben hierher, RestoreEntity stellt den Wert wieder her)
+        self.control_active = False      # False = nur beobachten
+        self.mode = "solar"              # off | solar | direct
+        self.direct_amps = float(DEFAULT_DIRECT_AMPS)
+        self._warned_not_ready = False
+        self._journal = ControllerJournal()
+        self._entries = EntryLog(JOURNAL_MAX_ENTRIES)
+        self._journal_store: Store = Store(hass, STORAGE_VERSION, f"{DOMAIN}.{entry.entry_id}.journal")
         self._store: Store = Store(hass, STORAGE_VERSION, f"{DOMAIN}.{entry.entry_id}")
         self._last_save = 0.0
 
     async def async_load(self) -> None:
+        jdata = await self._journal_store.async_load()
+        if jdata:
+            self._entries.load_dict(jdata)
         data = await self._store.async_load()
         if data:
             try:
@@ -82,6 +113,7 @@ class EV Home ChargingCoordinator(DataUpdateCoordinator[dict[str, Any]]):
 
     async def async_save(self) -> None:
         await self._store.async_save(self.tracker.to_dict())
+        await self._journal_store.async_save(self._entries.to_dict())
         self._last_save = time.monotonic()
 
     # ── Entitäten lesen ──
@@ -146,14 +178,45 @@ class EV Home ChargingCoordinator(DataUpdateCoordinator[dict[str, Any]]):
 
     async def _async_update_data(self) -> dict[str, Any]:
         sample = self._sample()
+        was_open = self.tracker.current is not None
         closed = self.tracker.update(sample)
+        entries: list[Entry] = []
+        if not was_open and self.tracker.current is not None:
+            entries.append(session_started(sample.meter_kwh, sample.power_w))
         if closed is not None:
-            self.hass.bus.async_fire(EVENT_SESSION_FINISHED, closed.summary())
+            summary = closed.summary()
+            self.hass.bus.async_fire(EVENT_SESSION_FINISHED, summary)
+            entries.append(session_finished(summary))
         if closed is not None or time.monotonic() - self._last_save >= SAVE_INTERVAL_S:
             await self.async_save()
         snap = self._snapshot(sample)
         snap["controller"] = self._observe(sample)
+        entries += self._journal.observe(time.time(), snap["controller"])
+        entries += await self._async_control(snap["controller"], sample)
+        snap["control"] = {
+            "active": self.control_active, "mode": self.mode, "direct_amps": self.direct_amps,
+            "ready": self.control_ready,
+        }
+        await self._async_log(entries)
         return snap
+
+    async def _async_log(self, entries: list[Entry]) -> None:
+        """Einträge ins HA-Logbuch (logbook.log) schreiben und im eigenen Speicher behalten."""
+        if not entries:
+            return
+        entity_id = er.async_get(self.hass).async_get_entity_id(
+            "sensor", DOMAIN, f"{self.entry.entry_id}_session_state"
+        )
+        for e in entries:
+            self._entries.add(time.time(), e.name, e.message, entity_id)
+            data = {"name": e.name, "message": e.message, "domain": DOMAIN}
+            if entity_id:
+                data["entity_id"] = entity_id
+            try:
+                await self.hass.services.async_call("logbook", "log", data, blocking=False)
+            except HomeAssistantError:  # Logbuch-Komponente nicht geladen
+                _LOGGER.debug("Logbuch nicht verfügbar: %s", e.message)
+        self._journal_store.async_delay_save(self._entries.to_dict, 30)
 
     def _observe(self, sample: Sample) -> dict[str, Any] | None:
         """Überschussregler im Nur-beobachten-Modus: rechnet mit, setzt nichts."""
@@ -182,7 +245,18 @@ class EV Home ChargingCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             car_connected=status in connected,
             p14a=p14a_state is not None and p14a_state.state == "on",
         )
-        decision, self._ctl_state = ctl_step(self._ctl_cfg, inp, self._ctl_state)
+        forced = None
+        if self.mode == "off":
+            forced = (HOLD, "off", 0, "Modus Aus")
+        elif self.mode == "direct":
+            car = self._number(c.get(CONF_CAR_SOC))
+            target = float(c.get(CONF_TARGET_SOC, DEFAULT_TARGET_SOC))
+            if car is not None and car >= target:
+                forced = (HOLD, "off", 0, f"Ziel {target:.0f}% erreicht | Auto: {car:.0f}%")
+            else:
+                a = int(self.direct_amps)
+                forced = (CHARGE, "direkt", a, f"Direkt {a}A")
+        decision, self._ctl_state = ctl_step(self._ctl_cfg, inp, self._ctl_state, forced)
         ref = self._number(c.get(CONF_REFERENCE_AMPS))
         return {
             "available": True,
@@ -191,6 +265,7 @@ class EV Home ChargingCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             "reference_a": ref,
             "deviation_a": None if ref is None else decision.amps - ref,
             "wb_state": self._ctl_state.wb_state,
+            "inputs": {"pv_w": pv, "grid_w": grid, "batt_w": batt, "batt_soc": soc},
         }
 
     def _snapshot(self, sample: Sample) -> dict[str, Any]:
@@ -211,4 +286,87 @@ class EV Home ChargingCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             "last": last,
             "sessions": t.sessions,
             "totals_kwh": {k: v / 1000.0 for k, v in t.totals_wh.items()},
+            "journal": self._entries,
         }
+
+    # ── Aktive Ladesteuerung ──
+    @property
+    def control_ready(self) -> bool:
+        """Zum Regeln braucht es mindestens die Limit-Entität."""
+        return bool(self.cfg.get(CONF_LIMIT_ENTITY))
+
+    async def async_set_control(self, *, active: bool | None = None, mode: str | None = None,
+                                direct_amps: float | None = None) -> None:
+        """Von den Bedien-Entitäten aufgerufen; schreibt eine Zeile ins Logbuch."""
+        entries: list[Entry] = []
+        if active is not None and active != self.control_active:
+            self.control_active = active
+            self._act_state = ActState()    # nach dem Einschalten alles frisch senden
+            entries.append(Entry(SOURCE_CONTROL, "Ladesteuerung AKTIV: Limit und Start werden gesetzt"
+                                 if active else "Ladesteuerung AUS: nur beobachten, es wird nichts mehr gesetzt"))
+        if mode is not None and mode != self.mode:
+            self.mode = mode
+            entries.append(Entry(SOURCE_CONTROL, f"Lademodus: {MODE_NAMES.get(mode, mode)}"))
+        if direct_amps is not None:
+            self.direct_amps = float(direct_amps)
+        await self._async_log(entries)
+        await self.async_request_refresh()
+
+    def _switch_state(self, entity_id: str | None) -> tuple[bool | None, bool]:
+        """(an?, verfügbar). Nicht konfiguriert: (None, True)."""
+        if not entity_id:
+            return None, True
+        st = self._state(entity_id)
+        if st is None or st.state in _BAD:
+            return None, False
+        return st.state == "on", True
+
+    async def _async_control(self, obs_block: dict[str, Any] | None, sample: Sample) -> list[Entry]:
+        """Setzt die Entscheidung des Reglers um, aber nur bei eingeschalteter Ladesteuerung."""
+        if not self.control_active:
+            return []
+        c = self.cfg
+        if not self.control_ready:
+            if not self._warned_not_ready:
+                self._warned_not_ready = True
+                return [Entry(SOURCE_CONTROL, "Kann nicht regeln: keine Limit-Entität konfiguriert")]
+            return []
+        self._warned_not_ready = False
+        if not obs_block or not obs_block.get("available"):
+            return []        # Messwert fehlt: nichts setzen
+        d = obs_block["decision"]
+        p_on, p_ok = self._switch_state(c.get(CONF_POWER_SWITCH))
+        c_on, c_ok = self._switch_state(c.get(CONF_CHARGE_SWITCH))
+        if not (p_ok and c_ok):
+            return []        # Schalter nicht erreichbar: nichts raten
+        p14a = d.mode == "p14a"
+        plan = Plan(amps=d.amps if (d.action == CHARGE or p14a) else 0, wallbox_on=d.wallbox_on,
+                    wallbox_off=d.wallbox_off, mode=d.mode, allow_start=not p14a)
+        status = (sample.status or "").lower()
+        obs = Observed(
+            now_s=time.time(), online=bool(status), status=status,
+            limit_a=self._number(c.get(CONF_LIMIT_ENTITY)), power_switch_on=p_on, charge_switch_on=c_on,
+        )
+        cmds, self._act_state = act(self._act_cfg, plan, obs, self._act_state)
+        out: list[Entry] = []
+        for cmd in cmds:
+            try:
+                if cmd.kind == "power":
+                    await self.hass.services.async_call(
+                        "homeassistant", f"turn_{cmd.value}", {"entity_id": c[CONF_POWER_SWITCH]}, blocking=True)
+                elif cmd.kind == "limit":
+                    eid = c[CONF_LIMIT_ENTITY]
+                    await self.hass.services.async_call(
+                        eid.split(".")[0], "set_value", {"entity_id": eid, "value": cmd.value}, blocking=True)
+                elif cmd.kind == "start":
+                    if not c.get(CONF_CHARGE_SWITCH):
+                        continue
+                    await self.hass.services.async_call(
+                        "homeassistant", "turn_on", {"entity_id": c[CONF_CHARGE_SWITCH]}, blocking=True)
+            except HomeAssistantError as err:
+                self._act_state = replace(self._act_state, last_sent=None)    # nächsten Takt erneut versuchen
+                out.append(Entry(SOURCE_CONTROL, f"Befehl fehlgeschlagen ({cmd.note}): {err}"))
+                continue
+            if cmd.kind != "limit" or "Sollwert geändert" not in cmd.note:
+                out.append(Entry(SOURCE_CONTROL, cmd.note))
+        return out

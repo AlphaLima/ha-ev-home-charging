@@ -111,3 +111,21 @@ def test_p14a_blocks_everything():
     d, st = step(C, inp(p14a=True), running())
     assert (d.mode, d.amps, d.wallbox_on) == ("p14a", 6, False)
     assert st.wb_state == "off"
+
+
+def test_forced_direct_charges_with_given_amps():
+    d, st = step(C, inp(pv_w=0), State(), forced=(CHARGE, "direkt", 16, "Direkt 16A"))
+    assert (d.action, d.mode, d.amps, d.wallbox_on) == (CHARGE, "direkt", 16, True)
+    assert st.wb_state == "on" and not st.solar_on
+
+
+def test_forced_stop_goes_through_delay_off():
+    d, st = step(C, inp(now_s=1000), running(), forced=(HOLD, "off", 0, "Kein Modus"))
+    assert d.action == HOLD and st.wb_state == "delay_off"
+    d, st = step(C, inp(now_s=1000 + C.delay_off_s), st, forced=(HOLD, "off", 0, "Kein Modus"))
+    assert d.wallbox_off and st.wb_state == "off"
+
+
+def test_p14a_beats_forced_direct():
+    d, _ = step(C, inp(p14a=True), State(), forced=(CHARGE, "direkt", 16, "Direkt"))
+    assert d.mode == "p14a" and d.amps == C.p14a_max_a and not d.wallbox_on
