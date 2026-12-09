@@ -31,7 +31,19 @@
           "power_switch_entity": "Wallbox power switch (optional, e.g. Shelly)",
           "car_soc_entity": "Car state of charge (%) – for Direct up to target",
           "target_soc": "Target state of charge (%)",
-          "scan_interval_s": "Advanced: measurement and control interval (s)"
+          "scan_interval_s": "Advanced: measurement and control interval (s)",
+          "pv_forecast_entity": "PV forecast: remaining yield today (kWh)",
+          "forecast_min_kwh": "Start only if forecast remaining today is at least (kWh)",
+          "plan_enabled": "Forecast plan (base level, daily target, forecast) instead of classic thresholds",
+          "base_soc": "Battery base level (%) – below it only the battery charges",
+          "day_target_soc": "Battery daily target by end of solar time (%)",
+          "house_kwh": "Expected house consumption until evening (kWh)",
+          "batt_kwh": "Usable battery capacity (kWh)",
+          "solar_end_hour": "End of solar time (hour of day)",
+          "window_start": "Time window start (grid charging)",
+          "window_end": "Time window end",
+          "window_amps": "Charge current in the time window (A)",
+          "priority_entities": "Priority consumers (on = car waits before starting)"
         }
       }
     },
@@ -75,7 +87,19 @@
           "power_switch_entity": "Wallbox power switch (optional, e.g. Shelly)",
           "car_soc_entity": "Car state of charge (%) – for Direct up to target",
           "target_soc": "Target state of charge (%)",
-          "scan_interval_s": "Advanced: measurement and control interval (s)"
+          "scan_interval_s": "Advanced: measurement and control interval (s)",
+          "pv_forecast_entity": "PV forecast: remaining yield today (kWh)",
+          "forecast_min_kwh": "Start only if forecast remaining today is at least (kWh)",
+          "plan_enabled": "Forecast plan (base level, daily target, forecast) instead of classic thresholds",
+          "base_soc": "Battery base level (%) – below it only the battery charges",
+          "day_target_soc": "Battery daily target by end of solar time (%)",
+          "house_kwh": "Expected house consumption until evening (kWh)",
+          "batt_kwh": "Usable battery capacity (kWh)",
+          "solar_end_hour": "End of solar time (hour of day)",
+          "window_start": "Time window start (grid charging)",
+          "window_end": "Time window end",
+          "window_amps": "Charge current in the time window (A)",
+          "priority_entities": "Priority consumers (on = car waits before starting)"
         }
       }
     },
@@ -163,6 +187,9 @@
       },
       "entry_count": {
         "name": "Logbook entries"
+      },
+      "status": {
+        "name": "Status"
       }
     },
     "switch": {

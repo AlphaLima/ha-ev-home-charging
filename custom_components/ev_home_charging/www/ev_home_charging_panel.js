@@ -5,6 +5,8 @@ const MODE_TEXT = {
   solar: 'Laden mit Überschuss', solar_bridge: 'Laden, Akku überbrückt', batt_protect: 'Pause: Akku-Schutz',
   solar_wait: 'Warten auf Sonne', solar_batt_wait: 'Pause: Akku füllt sich', restart_guard: 'Einschaltsperre',
   pv_off_timer: 'PV zu schwach', p14a: '§14a-Sperre', off: 'Wallbox aus', direkt: 'Direkt',
+  forecast_low: 'Warten: Prognose zu schwach', plan_soc_wait: 'Warten: Akku füllen',
+  priority_wait: 'Warten: Verbraucher mit Vorrang', timed: 'Laden im Zeitfenster',
 };
 
 const fmt = (v, d = 0) => (v == null || v === '' || isNaN(Number(v)) ? '–'
@@ -62,6 +64,7 @@ class EvHomeChargingPanel extends HTMLElement {
     sr.innerHTML = `<style>${CSS}</style>
     <div class="wrap">
       <h1>Wallbox</h1>
+      <div class="status">${esc(this._v('status') || '–')}</div>
       <div class="card ctrl ${active ? 'on' : ''}">
         <div class="row">
           <div><b>Ladesteuerung</b><div class="sub">${active
@@ -125,6 +128,7 @@ const CSS = `
 button{font:inherit;border:1px solid var(--divider-color);background:var(--secondary-background-color);color:inherit;border-radius:8px;padding:6px 14px;cursor:pointer}
 button.sel{background:var(--primary-color);color:var(--text-primary-color,#fff);border-color:var(--primary-color)}
 button.sw{min-width:84px;font-weight:600}button.sw.on{background:#c62828;color:#fff;border-color:#c62828}
+.status{font-size:18px;font-weight:500;padding:12px 16px;margin-bottom:12px;border-radius:12px;background:var(--card-background-color);box-shadow:var(--ha-card-box-shadow,0 1px 3px rgba(0,0,0,.15))}
 .ctrl.on{outline:2px solid #c62828}.amps{display:flex;align-items:center;gap:8px}.amps.dim{opacity:.4}.amps button{padding:2px 10px}
 .bar{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--divider-color);margin:10px 0 6px}.bar span{display:block}
 .legend{font-size:12px;color:var(--secondary-text-color)}.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 4px 0 8px}.legend i:first-child{margin-left:0}

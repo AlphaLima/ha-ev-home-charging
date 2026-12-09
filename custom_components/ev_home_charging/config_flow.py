@@ -38,8 +38,15 @@ from .const import (
     CONF_CHARGE_SWITCH,
     CONF_POWER_SWITCH,
     CONF_CAR_SOC,
+    CONF_PV_FORECAST,
+    CONF_FORECAST_MIN_KWH,
+    DEFAULT_FORECAST_MIN_KWH,
     CONF_TARGET_SOC,
     DEFAULT_TARGET_SOC,
+    CONF_PLAN, CONF_BASE_SOC, CONF_DAY_TARGET_SOC, CONF_HOUSE_KWH, CONF_BATT_KWH, CONF_SOLAR_END_HOUR,
+    CONF_WINDOW_START, CONF_WINDOW_END, CONF_WINDOW_AMPS, CONF_PRIORITY_ENTITIES,
+    DEFAULT_BASE_SOC, DEFAULT_DAY_TARGET_SOC, DEFAULT_HOUSE_KWH, DEFAULT_BATT_KWH,
+    DEFAULT_SOLAR_END_HOUR, DEFAULT_WINDOW_AMPS,
     CONF_PV_POWER,
     DEFAULT_END_STATES,
     DEFAULT_FEEDIN_PRICE,
@@ -59,6 +66,11 @@ def _choice(options: list[str], key: str) -> selector.SelectSelector:
             options=options, translation_key=key, mode=selector.SelectSelectorMode.DROPDOWN
         )
     )
+
+
+def _num(lo: float, hi: float, step: float, unit: str) -> selector.NumberSelector:
+    return selector.NumberSelector(
+        selector.NumberSelectorConfig(min=lo, max=hi, step=step, unit_of_measurement=unit))
 
 
 def _price(default: float | None) -> selector.NumberSelector:
@@ -105,6 +117,21 @@ def _schema(d: dict[str, Any]) -> vol.Schema:
         opt(CONF_CHARGE_SWITCH, selector.EntitySelector(selector.EntitySelectorConfig(domain=["switch", "input_boolean"]))),
         opt(CONF_POWER_SWITCH, selector.EntitySelector(selector.EntitySelectorConfig(domain=["switch", "input_boolean"]))),
         opt(CONF_CAR_SOC, _SENSOR),
+        opt(CONF_PV_FORECAST, _SENSOR),
+        opt(CONF_FORECAST_MIN_KWH, selector.NumberSelector(
+            selector.NumberSelectorConfig(min=0, max=100, step=0.5, unit_of_measurement="kWh")),
+            DEFAULT_FORECAST_MIN_KWH),
+        opt(CONF_PLAN, selector.BooleanSelector(), True),
+        opt(CONF_BASE_SOC, _num(0, 90, 1, "%"), DEFAULT_BASE_SOC),
+        opt(CONF_DAY_TARGET_SOC, _num(50, 100, 1, "%"), DEFAULT_DAY_TARGET_SOC),
+        opt(CONF_HOUSE_KWH, _num(0, 50, 0.5, "kWh"), DEFAULT_HOUSE_KWH),
+        opt(CONF_BATT_KWH, _num(1, 100, 0.01, "kWh"), DEFAULT_BATT_KWH),
+        opt(CONF_SOLAR_END_HOUR, _num(12, 23, 1, "h"), DEFAULT_SOLAR_END_HOUR),
+        opt(CONF_WINDOW_START, selector.TimeSelector()),
+        opt(CONF_WINDOW_END, selector.TimeSelector()),
+        opt(CONF_WINDOW_AMPS, _num(6, 20, 1, "A"), DEFAULT_WINDOW_AMPS),
+        opt(CONF_PRIORITY_ENTITIES, selector.EntitySelector(selector.EntitySelectorConfig(
+            domain=["binary_sensor", "switch", "input_boolean"], multiple=True))),
         opt(CONF_TARGET_SOC, selector.NumberSelector(
             selector.NumberSelectorConfig(min=10, max=100, step=1, unit_of_measurement="%")), DEFAULT_TARGET_SOC),
         opt(CONF_MIN_CHARGE_W, selector.NumberSelector(
@@ -124,7 +151,9 @@ def _schema(d: dict[str, Any]) -> vol.Schema:
 def _clean(user_input: dict[str, Any]) -> dict[str, Any]:
     """Leere Felder weglassen, Zahlen als float."""
     out = {k: v for k, v in user_input.items() if v not in (None, "")}
-    for k in (CONF_MIN_CHARGE_W, CONF_IDLE_TIMEOUT_MIN, CONF_TARGET_SOC, CONF_SCAN_INTERVAL):
+    for k in (CONF_MIN_CHARGE_W, CONF_IDLE_TIMEOUT_MIN, CONF_TARGET_SOC, CONF_SCAN_INTERVAL, CONF_FORECAST_MIN_KWH,
+              CONF_BASE_SOC, CONF_DAY_TARGET_SOC, CONF_HOUSE_KWH, CONF_BATT_KWH, CONF_SOLAR_END_HOUR,
+              CONF_WINDOW_AMPS):
         if k in out:
             out[k] = float(out[k])
     return out

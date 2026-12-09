@@ -31,7 +31,19 @@
           "power_switch_entity": "Netzschalter der Wallbox (optional, z. B. Shelly)",
           "car_soc_entity": "Ladestand des Autos (%) – für Direkt bis Ziel",
           "target_soc": "Ziel-Ladestand (%)",
-          "scan_interval_s": "Erweitert: Takt von Messung und Regelung (s)"
+          "scan_interval_s": "Erweitert: Takt von Messung und Regelung (s)",
+          "pv_forecast_entity": "PV-Prognose: Restertrag heute (kWh)",
+          "forecast_min_kwh": "Start nur, wenn Prognose-Rest heute mindestens (kWh)",
+          "plan_enabled": "Prognose-Plan (Sockel, Tagesziel, Prognose) statt klassischer Schwellen",
+          "base_soc": "Akku-Sockel (%) – darunter lädt nur der Akku",
+          "day_target_soc": "Akku-Tagesziel bis Ende der Solarzeit (%)",
+          "house_kwh": "Erwarteter Hausverbrauch bis Abend (kWh)",
+          "batt_kwh": "Nutzbare Akku-Kapazität (kWh)",
+          "solar_end_hour": "Ende der Solarzeit (Uhr, volle Stunde)",
+          "window_start": "Zeitfenster Beginn (Zeitladen aus dem Netz)",
+          "window_end": "Zeitfenster Ende",
+          "window_amps": "Ladestrom im Zeitfenster (A)",
+          "priority_entities": "Verbraucher mit Vorrang (an = Auto wartet mit dem Start)"
         }
       }
     },
@@ -75,7 +87,19 @@
           "power_switch_entity": "Netzschalter der Wallbox (optional, z. B. Shelly)",
           "car_soc_entity": "Ladestand des Autos (%) – für Direkt bis Ziel",
           "target_soc": "Ziel-Ladestand (%)",
-          "scan_interval_s": "Erweitert: Takt von Messung und Regelung (s)"
+          "scan_interval_s": "Erweitert: Takt von Messung und Regelung (s)",
+          "pv_forecast_entity": "PV-Prognose: Restertrag heute (kWh)",
+          "forecast_min_kwh": "Start nur, wenn Prognose-Rest heute mindestens (kWh)",
+          "plan_enabled": "Prognose-Plan (Sockel, Tagesziel, Prognose) statt klassischer Schwellen",
+          "base_soc": "Akku-Sockel (%) – darunter lädt nur der Akku",
+          "day_target_soc": "Akku-Tagesziel bis Ende der Solarzeit (%)",
+          "house_kwh": "Erwarteter Hausverbrauch bis Abend (kWh)",
+          "batt_kwh": "Nutzbare Akku-Kapazität (kWh)",
+          "solar_end_hour": "Ende der Solarzeit (Uhr, volle Stunde)",
+          "window_start": "Zeitfenster Beginn (Zeitladen aus dem Netz)",
+          "window_end": "Zeitfenster Ende",
+          "window_amps": "Ladestrom im Zeitfenster (A)",
+          "priority_entities": "Verbraucher mit Vorrang (an = Auto wartet mit dem Start)"
         }
       }
     },
@@ -163,6 +187,9 @@
       },
       "entry_count": {
         "name": "Logbuch-Einträge"
+      },
+      "status": {
+        "name": "Status"
       }
     },
     "switch": {

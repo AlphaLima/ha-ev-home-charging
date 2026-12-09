@@ -6,6 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- Forecast plan (default on, `docs/REGELN.md`): battery base level, daily target, forecast-based minimum charge for the car start, battery target power (car and battery charge in parallel), 5 min start and 10 min pause timers, battery support during clouds.
+- Timed charging: optional time window (also over midnight) and current; mode *Solar* charges from the grid when solar delivers nothing.
+- Priority consumers: while one of the chosen entities is on, the car does not start.
+- Release workflow, HACS and hassfest validation; `hacs.json` uses a zip release, so HACS shows the install counter once a release exists.
+- PV forecast: new config fields *PV forecast* (remaining yield today, kWh) and *Forecast minimum* (default 8 kWh). Surplus charging only starts when enough PV is expected today; the status shows e.g. *Lädt erst, wenn heute genug PV zu erwarten ist (Prognose Rest 3,2 kWh, nötig 8 kWh)*. An unknown forecast never blocks, a running charge is never stopped by it.
+- Plain-language status sensor *Status* with current values (PV, battery %, amps), shown as a banner in the panel and in the example dashboard. Covers observe-only, off, no car, §14a lock, waiting for surplus, charging from surplus, bridging clouds, waiting for a fuller battery, direct charging and target reached.
 - **Active charging control (optional, off by default):** switch *Charge control active*, select *Charge mode* (Off / Solar / Direct), number *Direct charging current*. New `actuator.py` (port of the Node-RED output block): sets the current limit, start command, optional power switch; warns about a stuck charging profile; never sends a stop command. Nothing is set when measurements or switches are unavailable or no current-limit entity is configured. Control always starts off after a Home Assistant restart.
 - New config fields: current limit entity, charge release switch, wallbox power switch, car state of charge, target state of charge.
 - **Advanced option:** measurement/control interval (slider, 2–300 s, default 10).
@@ -19,6 +25,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - "Logbook (72 h)" tab in the example dashboard.
 
 ### Fixed
+- Direct mode did not run without a battery state-of-charge entity; it now works without it (only the surplus mode needs it).
 - Class names broken by the rename (`class EV Home ChargingCoordinator` and similar) were invalid Python and would have prevented the integration from loading. They are now `EvHomeCharging…`.
 
 ## [0.1.0] - 2026-12-05 (not released)

@@ -46,6 +46,17 @@ Everything is selected from existing entities. Nothing is bound to a brand. The 
 | Car connected states | no | text | Status values meaning "car plugged in". Default `preparing,charging,suspendedev,suspendedevse,finishing`. |
 | §14a lock | no | binary_sensor | `on` = grid operator lock: wallbox off, limit 6 A. |
 | Reference limit | no | sensor | Limit set by another system, for the comparison in the logbook. |
+| PV forecast | no | sensor | Remaining PV yield today in kWh (e.g. Solcast). Used for the start gate and the status text. |
+| Forecast plan | no | switch | On (default): base level / daily target / forecast rules below. Off: classic thresholds (PV ≥ 1500 W, forecast minimum, battery protection 50/55 %). |
+| Battery base level | no | number | % (default 35). Below it only the battery charges. |
+| Battery daily target | no | number | % (default 95) by the end of solar time. |
+| Expected house use until evening | no | number | kWh (default 5). Subtracted from the forecast. |
+| Usable battery capacity | no | number | kWh (default 10.24). |
+| End of solar time | no | number | Hour of day (default 18). |
+| Time window start / end | no | time | Timed charging from the grid when solar delivers nothing (also over midnight). |
+| Time window current | no | number | A (default 10). |
+| Priority consumers | no | entities | binary_sensor / switch / input_boolean; while one is *on*, the car does not start (hot water, appliances). |
+| Forecast minimum | no | number | kWh (default 8). Surplus charging only *starts* if the forecast remaining today is at least this. Unknown forecast never blocks. |
 | **Current limit entity** | for control | number | Charging current in A (OCPP: *Maximum current*). Without it the integration never controls. |
 | Charge release switch | no | switch | Releases charging (OCPP: *Charge control*). Used for the start command. |
 | Wallbox power switch | no | switch | Optional mains switch of the wallbox (e.g. Shelly). Switched on/off on the controller's decision. |
@@ -70,6 +81,7 @@ Device "EV Home Charging". Entity IDs depend on your language (examples are Germ
 | Letzter Logbuch-Eintrag / Logbook entries | sensor | Last text, attribute `entries` (last 30), and count |
 | Regler-Strom (nur beobachten) | sensor, A | Decision of the controller, attributes with mode, reason, surplus |
 | Regler-Modus, Berechneter Überschuss, Regler-Abweichung | sensor | Controller details (disabled by default) |
+| Status | sensor, text | Plain-language status with current values, e.g. *Charging from surplus with 10 A (PV 5200 W)*, *Waiting for solar surplus (PV 800 W, start from 1500 W)*, *Bridging clouds – battery supplies (battery 84 %)*. Attributes `mode`, `control_active`. |
 | **Ladesteuerung aktiv / Charge control active** | switch | **Off = observe only (default).** On = the integration sets limit and start. Always starts **off** after a Home Assistant restart. |
 | **Lademodus / Charge mode** | select | `off`, `solar`, `direct` |
 | Direkt-Ladestrom / Direct charging current | number, A | 6–20, used in mode `direct` |
@@ -104,6 +116,7 @@ Surplus `S` = feed-in − grid draw + battery charging above the reserve − res
 | Dead band | ±500 W |
 | Anti-flutter | a step only after two identical directions in a row |
 | Start | PV ≥ 1500 W |
+| Forecast gate | start only if the PV forecast remaining today ≥ minimum (default 8 kWh); a running charge is never stopped by it |
 | Stop | PV < 500 W for 60 min (then a 5 min restart guard; skipped if battery ≥ 90 % and PV > 2250 W) |
 | Startup | 2 ticks hold at 6 A before regulating |
 | Battery protection | block below 50 %, release at 55 % |
@@ -112,11 +125,19 @@ Surplus `S` = feed-in − grid draw + battery charging above the reserve − res
 | Wallbox state machine | `off` → `on` (charging) → `delay_off` (hold, 60 min) → `off`; 5 min guard after switching off |
 | §14a lock | wallbox off, limit 6 A, never starts |
 
+**Forecast plan** (default; switch *Forecast plan* off for the classic rules above):
+- Surplus `S` = feed-in − grid draw + battery charging − battery target power − battery discharge above 1 kW. Battery target power = missing energy to the daily target ÷ remaining solar hours, at least 500 W. Car and battery charge in parallel.
+- Minimum charge for the car start = max(base level, daily target − gain ÷ battery capacity); gain = forecast remaining today − expected house use. Without a forecast: 80 %.
+- Start: `S` ≥ 2800 W for 5 min and battery ≥ minimum charge. Below the base level the car never starts and a running charge pauses.
+- Clouds: if `S` is below 6 A the battery supports at 6 A; pause after 10 min. After a pause the start rule applies again.
+- Priority consumers (entities *on*) block the start. Rank: house > battery base > priority consumers > car + battery > feed-in.
+- Timed charging: with a time window set, mode *Solar* charges from the grid at the window current when solar delivers nothing (car connected, car target not reached). Solar wins over the window.
+
 ### Modes
 - **Off:** nothing is charged; goes through `delay_off` (60 min) to switched off.
 - **Solar:** surplus controller as above.
 - **Direct:** fixed current (*Direct charging current*) until the target state of charge is reached (if a car SoC entity is set). The §14a lock still wins.
-- Timed charging (time window) from the old flow is **not** ported.
+- **Timed charging:** see the forecast plan above.
 
 ### Actuator (only when *Charge control active* is on)
 | Command | Rule |
@@ -139,8 +160,8 @@ Two controllers on one wallbox fight each other. Order: 1) set up with *Charge c
 ## Limits
 - Not tested in a real Home Assistant yet.
 - Grid import is attributed to the car first, even if other loads run at the same time (documented convention).
-- The newer rule draft with base level, daily target and forecast (`docs/REGELN.md`) is **not** implemented; the controller is the port of the existing flow.
-- No manufacturer-specific healing (profile clearing), no timed charging.
+- The forecast plan implements `docs/REGELN.md` in simplified form: no learned presence, support limited by the 10 min pause (no separate 30 min cap), no `estimate10` handling (use a cautious forecast sensor).
+- No manufacturer-specific healing (profile clearing).
 
 ## Development
 ```
@@ -188,6 +209,17 @@ Alles wird aus vorhandenen Entitäten gewählt, nichts ist an eine Marke gebunde
 | Status „Auto angesteckt“ | nein | Text | Status-Werte, die „Auto steckt“ bedeuten. Vorgabe `preparing,charging,suspendedev,suspendedevse,finishing`. |
 | §14a-Sperre | nein | binary_sensor | `on` = Sperre des Netzbetreibers: Wallbox aus, Limit 6 A. |
 | Referenz-Limit | nein | sensor | Limit eines anderen Systems, für den Vergleich im Logbuch. |
+| PV-Prognose | nein | sensor | Restertrag heute in kWh (z. B. Solcast). Dient der Startsperre und dem Status-Text. |
+| Prognose-Plan | nein | Schalter | An (Vorgabe): Regeln mit Sockel / Tagesziel / Prognose (unten). Aus: klassische Schwellen (PV ≥ 1500 W, Prognose-Minimum, Akku-Schutz 50/55 %). |
+| Akku-Sockel | nein | Zahl | % (Vorgabe 35). Darunter lädt nur der Akku. |
+| Akku-Tagesziel | nein | Zahl | % (Vorgabe 95) bis Ende der Solarzeit. |
+| Erwarteter Hausverbrauch bis Abend | nein | Zahl | kWh (Vorgabe 5). Wird von der Prognose abgezogen. |
+| Nutzbare Akku-Kapazität | nein | Zahl | kWh (Vorgabe 10,24). |
+| Ende der Solarzeit | nein | Zahl | Uhrzeit, volle Stunde (Vorgabe 18). |
+| Zeitfenster Beginn / Ende | nein | Zeit | Zeitladen aus dem Netz, wenn Solar nichts liefert (auch über Mitternacht). |
+| Ladestrom im Zeitfenster | nein | Zahl | A (Vorgabe 10). |
+| Verbraucher mit Vorrang | nein | Entitäten | binary_sensor / switch / input_boolean; solange einer *an* ist, startet das Auto nicht (Warmwasser, Geräte). |
+| Prognose-Minimum | nein | Zahl | kWh (Vorgabe 8). Das Überschussladen *startet* nur, wenn die Prognose für den Rest des Tages mindestens so viel meldet. Unbekannte Prognose sperrt nie. |
 | **Ladestrom-Entität** | für Steuerung | number | Ladestrom in A (OCPP: *Maximum current*). Ohne sie steuert die Integration nie. |
 | Freigabe-Schalter | nein | switch | Gibt das Laden frei (OCPP: *Charge control*). Dient dem Startbefehl. |
 | Netzschalter der Wallbox | nein | switch | Optionaler Netzschalter (z. B. Shelly). Wird nach Entscheidung des Reglers ein- und ausgeschaltet. |
@@ -212,6 +244,7 @@ Gerät „EV Home Charging“. Entity-IDs hängen von der Sprache ab.
 | Letzter Logbuch-Eintrag / Logbuch-Einträge | sensor | letzter Text, Attribut `entries` (letzte 30), und Anzahl |
 | Regler-Strom (nur beobachten) | sensor, A | Entscheidung des Reglers, Attribute mit Modus, Begründung, Überschuss |
 | Regler-Modus, Berechneter Überschuss, Regler-Abweichung | sensor | Reglerdetails (standardmäßig deaktiviert) |
+| Status | sensor, Text | Verständlicher Status mit aktuellen Werten, z. B. *Lädt aus Überschuss mit 10 A (PV 5200 W)*, *Wartet auf Solarüberschuss (PV 800 W, Start ab 1500 W)*, *Überbrückt Wolken – Akku speist (Akku 84 %)*. Attribute `mode`, `control_active`. |
 | **Ladesteuerung aktiv** | switch | **Aus = nur beobachten (Vorgabe).** Ein = die Integration setzt Limit und Start. Startet nach jedem HA-Neustart **aus**. |
 | **Lademodus** | select | `off`, `solar`, `direct` |
 | Direkt-Ladestrom | number, A | 6–20, gilt im Modus `direct` |
@@ -246,6 +279,7 @@ Fehlt der Netz- oder Akku-Wert, gilt der ganze Takt als *unbekannt*, wird wie Ne
 | Totband | ±500 W |
 | Anti-Flattern | ein Schritt erst nach zweimal gleicher Richtung hintereinander |
 | Start | PV ≥ 1500 W |
+| Prognose-Sperre | Start nur, wenn die PV-Prognose für den Rest des Tages ≥ Minimum (Vorgabe 8 kWh); ein laufendes Laden stoppt sie nie |
 | Stopp | PV < 500 W für 60 min (danach 5 min Wiedereinschaltsperre; entfällt bei Akku ≥ 90 % und PV > 2250 W) |
 | Startup | 2 Takte bei 6 A halten, dann regeln |
 | Akku-Schutz | sperren unter 50 %, freigeben ab 55 % |
@@ -254,11 +288,19 @@ Fehlt der Netz- oder Akku-Wert, gilt der ganze Takt als *unbekannt*, wird wie Ne
 | Zustandsautomat Wallbox | `off` → `on` (lädt) → `delay_off` (halten, 60 min) → `off`; 5 min Sperre nach dem Ausschalten |
 | §14a-Sperre | Wallbox aus, Limit 6 A, startet nie |
 
+**Prognose-Plan** (Vorgabe; Schalter *Prognose-Plan* aus = klassische Regeln oben):
+- Überschuss `S` = Einspeisung − Netzbezug + Akku-Ladung − Akku-Sollleistung − Akku-Entladung über 1 kW. Akku-Sollleistung = fehlende Energie bis Tagesziel ÷ verbleibende Solarstunden, mindestens 500 W. Auto und Akku laden parallel.
+- Mindestladung für den Autostart = max(Sockel, Tagesziel − Zuwachs ÷ Akku-Kapazität); Zuwachs = Prognose Rest heute − erwarteter Hausverbrauch. Ohne Prognose: 80 %.
+- Start: `S` ≥ 2800 W für 5 min und Akku ≥ Mindestladung. Unter dem Sockel startet das Auto nie, ein laufendes Laden pausiert.
+- Wolken: liegt `S` unter 6 A, stützt der Akku mit 6 A; nach 10 min Pause. Nach einer Pause gilt wieder die Startregel.
+- Verbraucher mit Vorrang (Entität *an*) sperren den Start. Rangfolge: Haus > Akku-Sockel > Vorrang-Verbraucher > Auto + Akku > Einspeisung.
+- Zeitladen: mit gesetztem Zeitfenster lädt der Modus *Solar* aus dem Netz mit dem Fensterstrom, wenn Solar nichts liefert (Auto angesteckt, Auto-Ziel nicht erreicht). Solar geht vor dem Fenster.
+
 ### Modi
 - **Aus:** es wird nicht geladen; geht über `delay_off` (60 min) auf ausgeschaltet.
 - **Solar:** Überschussregler wie oben.
 - **Direkt:** fester Strom (*Direkt-Ladestrom*) bis zum Ziel-Ladestand (wenn eine Auto-SoC-Entität gesetzt ist). Die §14a-Sperre geht vor.
-- Zeitladen (Zeitfenster) aus dem alten Flow ist **nicht** übernommen.
+- **Zeitladen:** siehe Prognose-Plan oben.
 
 ### Stellglied (nur bei eingeschalteter *Ladesteuerung aktiv*)
 | Befehl | Regel |
@@ -281,8 +323,8 @@ Zwei Regler an einer Wallbox arbeiten gegeneinander. Reihenfolge: 1) einrichten 
 ## Grenzen
 - Noch nicht in einer echten Home Assistant getestet.
 - Netzbezug wird zuerst dem Auto zugerechnet, auch wenn gleichzeitig andere Verbraucher laufen (dokumentierte Konvention).
-- Der neuere Regelwerk-Entwurf mit Sockel, Tagesziel und Prognose (`docs/REGELN.md`) ist **nicht** umgesetzt; der Regler ist der Port des bestehenden Flows.
-- Keine herstellerspezifische Selbstheilung (Profile löschen), kein Zeitladen.
+- Der Prognose-Plan setzt `docs/REGELN.md` vereinfacht um: keine gelernte Anwesenheit, Stützung nur über die 10-min-Pause begrenzt (keine eigene 30-min-Grenze), kein `estimate10` (nimm einen vorsichtigen Prognose-Sensor).
+- Keine herstellerspezifische Selbstheilung (Profile löschen).
 
 ## Entwicklung
 ```

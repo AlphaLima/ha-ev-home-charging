@@ -52,6 +52,8 @@ CONF_CHARGE_SWITCH = "charge_switch_entity"      # switch: Ladevorgang freigeben
 CONF_POWER_SWITCH = "power_switch_entity"        # switch: Netzschalter der Wallbox (z. B. Shelly), optional
 CONF_CAR_SOC = "car_soc_entity"                  # Ladestand des Autos in %, für „Direkt“ bis Ziel
 CONF_TARGET_SOC = "target_soc"                   # Ziel in %
+CONF_PV_FORECAST = "pv_forecast_entity"          # PV-Prognose: Restertrag heute (kWh), z. B. Solcast
+CONF_FORECAST_MIN_KWH = "forecast_min_kwh"       # Start nur, wenn heute noch mindestens so viel erwartet wird
 
 # Sitzung
 CONF_MIN_CHARGE_W = "min_charge_w"
@@ -60,6 +62,23 @@ CONF_IDLE_TIMEOUT_MIN = "idle_timeout_min"
 DEFAULT_END_STATES = "available,unavailable,faulted,finishing"
 DEFAULT_CAR_CONNECTED_STATES = "preparing,charging,suspendedev,suspendedevse,finishing"
 DEFAULT_TARGET_SOC = 80
+DEFAULT_FORECAST_MIN_KWH = 8.0
+CONF_PLAN = "plan_enabled"                       # Prognose-Plan statt klassischer Schwellen
+CONF_BASE_SOC = "base_soc"
+CONF_DAY_TARGET_SOC = "day_target_soc"
+CONF_HOUSE_KWH = "house_kwh"
+CONF_BATT_KWH = "batt_kwh"
+CONF_SOLAR_END_HOUR = "solar_end_hour"
+CONF_WINDOW_START = "window_start"               # Zeitladen: Beginn "HH:MM:SS"
+CONF_WINDOW_END = "window_end"
+CONF_WINDOW_AMPS = "window_amps"
+CONF_PRIORITY_ENTITIES = "priority_entities"     # Verbraucher mit Vorrang (an = Auto wartet)
+DEFAULT_BASE_SOC = 35
+DEFAULT_DAY_TARGET_SOC = 95
+DEFAULT_HOUSE_KWH = 5.0
+DEFAULT_BATT_KWH = 10.24
+DEFAULT_SOLAR_END_HOUR = 18
+DEFAULT_WINDOW_AMPS = 10
 DEFAULT_DIRECT_AMPS = 16
 MODES = ["off", "solar", "direct"]
 DEFAULT_MIN_CHARGE_W = 50

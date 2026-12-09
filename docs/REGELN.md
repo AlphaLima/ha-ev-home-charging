@@ -1,4 +1,4 @@
-# Überschussladen: Regelwerk (Entwurf 08.12.2026)
+# Überschussladen: Regelwerk (Entwurf 08.12.2026, umgesetzt als „Prognose-Plan“ am 09.12.2026)
 
 Ziel: Auto so früh wie möglich mit Sonne laden, ohne den Hausakku zu belasten.
 Akku: BYD HVS 10.2 (1 % ≈ 100 Wh). Auto lädt 2-phasig: 6 A ≈ 2,8 kW, 20 A ≈ 9 kW.

@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from dataclasses import replace
-from datetime import timedelta
+from datetime import time as dt_time, timedelta
 import logging
 import time
 from typing import Any
@@ -13,6 +13,7 @@ from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.storage import Store
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
+from homeassistant.util import dt as dt_util
 
 from .calc import battery_discharge_w, grid_import_w
 from .const import (
@@ -45,6 +46,13 @@ from .const import (
     CONF_POWER_SWITCH,
     CONF_CAR_SOC,
     CONF_TARGET_SOC,
+    CONF_PV_FORECAST,
+    CONF_PLAN, CONF_BASE_SOC, CONF_DAY_TARGET_SOC, CONF_HOUSE_KWH, CONF_BATT_KWH, CONF_SOLAR_END_HOUR,
+    CONF_WINDOW_START, CONF_WINDOW_END, CONF_WINDOW_AMPS, CONF_PRIORITY_ENTITIES,
+    DEFAULT_BASE_SOC, DEFAULT_DAY_TARGET_SOC, DEFAULT_HOUSE_KWH, DEFAULT_BATT_KWH,
+    DEFAULT_SOLAR_END_HOUR, DEFAULT_WINDOW_AMPS,
+    CONF_FORECAST_MIN_KWH,
+    DEFAULT_FORECAST_MIN_KWH,
     DEFAULT_TARGET_SOC,
     DEFAULT_DIRECT_AMPS,
     CONF_PV_POWER,
@@ -59,9 +67,10 @@ from .const import (
     STORAGE_VERSION,
 )
 from .actuator import ActConfig, ActState, Observed, Plan, act
-from .controller import CHARGE, HOLD, Config as CtlConfig, Inputs as CtlInputs, State as CtlState, step as ctl_step, surplus_w
+from .controller import CHARGE, HOLD, Config as CtlConfig, Inputs as CtlInputs, State as CtlState, step as ctl_step, surplus_w, min_start_soc
 from .entries import EntryLog
 from .journal import SOURCE_CONTROL, ControllerJournal, Entry, MODE_NAMES, session_finished, session_started
+from .status import StatusInput, status_line
 from .tracker import Sample, SessionTracker
 
 _LOGGER = logging.getLogger(__name__)
@@ -69,6 +78,11 @@ _BAD = ("unknown", "unavailable", "", None)
 
 _POWER_FACTOR = {"w": 1.0, "kw": 1000.0, "mw": 1_000_000.0}
 _ENERGY_FACTOR = {"wh": 0.001, "kwh": 1.0, "mwh": 1000.0}
+
+
+def _hm(v) -> str | None:
+    """\"22:00:00\" -> \"22:00\"; leer/ungültig -> None."""
+    return str(v)[:5] if v else None
 
 
 class EvHomeChargingCoordinator(DataUpdateCoordinator[dict[str, Any]]):
@@ -85,7 +99,15 @@ class EvHomeChargingCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             end_states=tuple(end_states),
             max_dt_s=max(60.0, 3 * interval),
         )
-        self._ctl_cfg = CtlConfig()
+        c = self.cfg
+        self._ctl_cfg = CtlConfig(
+            forecast_min_kwh=float(c.get(CONF_FORECAST_MIN_KWH, DEFAULT_FORECAST_MIN_KWH)),
+            plan=bool(c.get(CONF_PLAN, True)),
+            base_soc=float(c.get(CONF_BASE_SOC, DEFAULT_BASE_SOC)),
+            day_target_soc=float(c.get(CONF_DAY_TARGET_SOC, DEFAULT_DAY_TARGET_SOC)),
+            house_kwh=float(c.get(CONF_HOUSE_KWH, DEFAULT_HOUSE_KWH)),
+            batt_kwh=float(c.get(CONF_BATT_KWH, DEFAULT_BATT_KWH)),
+        )
         self._ctl_state = CtlState()
         self._act_cfg = ActConfig()
         self._act_state = ActState()
@@ -197,6 +219,7 @@ class EvHomeChargingCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             "active": self.control_active, "mode": self.mode, "direct_amps": self.direct_amps,
             "ready": self.control_ready,
         }
+        snap["status"] = self._status_text(sample, snap)
         await self._async_log(entries)
         return snap
 
@@ -221,13 +244,20 @@ class EvHomeChargingCoordinator(DataUpdateCoordinator[dict[str, Any]]):
     def _observe(self, sample: Sample) -> dict[str, Any] | None:
         """Überschussregler im Nur-beobachten-Modus: rechnet mit, setzt nichts."""
         c = self.cfg
-        if not c.get(CONF_BATT_SOC):
-            return None
-        soc = self._number(c.get(CONF_BATT_SOC))
+        solar = self.mode == "solar"
+        if solar and not c.get(CONF_BATT_SOC):
+            return None                    # Überschuss braucht den Akku-Ladestand
+        soc = self._number(c.get(CONF_BATT_SOC)) if c.get(CONF_BATT_SOC) else None
         grid = self._number(c.get(CONF_GRID_POWER), _POWER_FACTOR)
         pv = self._number(c.get(CONF_PV_POWER), _POWER_FACTOR)
         batt_cfg = c.get(CONF_BATT_POWER)
         batt = self._number(batt_cfg, _POWER_FACTOR) if batt_cfg else 0.0
+        if not solar:
+            # Aus/Direkt brauchen nur Auto und Wallbox: fehlende Werte neutral ersetzen
+            soc = 100.0 if soc is None else soc
+            grid = 0.0 if grid is None else grid
+            pv = 0.0 if pv is None else pv
+            batt = 0.0 if batt is None else batt
         if soc is None or grid is None or pv is None or batt is None:
             return {"available": False}   # Messwert fehlt: nicht raten
         # auf die Regler-Konvention bringen: Netz + = Bezug, Akku + = Entladen
@@ -244,6 +274,18 @@ class EvHomeChargingCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             wallbox_online=bool(status),
             car_connected=status in connected,
             p14a=p14a_state is not None and p14a_state.state == "on",
+            forecast_kwh=(self._number(c.get(CONF_PV_FORECAST), _ENERGY_FACTOR)
+                          if c.get(CONF_PV_FORECAST) else None),
+        )
+        now_l = dt_util.now()
+        end_h = float(c.get(CONF_SOLAR_END_HOUR, DEFAULT_SOLAR_END_HOUR))
+        inp = replace(
+            inp,
+            hours_left=max(end_h - (now_l.hour + now_l.minute / 60.0), 1.0),
+            priority_busy=any((s := self._state(e)) is not None and s.state == "on"
+                              for e in (c.get(CONF_PRIORITY_ENTITIES) or [])),
+            window_amps=int(c.get(CONF_WINDOW_AMPS, DEFAULT_WINDOW_AMPS)),
+            in_window=self._in_window(now_l) and not self._car_full(),
         )
         forced = None
         if self.mode == "off":
@@ -265,8 +307,56 @@ class EvHomeChargingCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             "reference_a": ref,
             "deviation_a": None if ref is None else decision.amps - ref,
             "wb_state": self._ctl_state.wb_state,
-            "inputs": {"pv_w": pv, "grid_w": grid, "batt_w": batt, "batt_soc": soc},
+            "inputs": {"pv_w": pv, "grid_w": grid, "batt_w": batt, "batt_soc": soc,
+                       "forecast_kwh": inp.forecast_kwh},
+            "car_connected": inp.car_connected,
+            "min_start_soc": min_start_soc(self._ctl_cfg, inp.forecast_kwh),
         }
+
+    def _car_full(self) -> bool:
+        car = self._number(self.cfg.get(CONF_CAR_SOC))
+        return car is not None and car >= float(self.cfg.get(CONF_TARGET_SOC, DEFAULT_TARGET_SOC))
+
+    def _in_window(self, now) -> bool:
+        """Zeitfenster (auch über Mitternacht) aktiv? Ohne Start und Ende: nie."""
+        try:
+            a = dt_time.fromisoformat(str(self.cfg.get(CONF_WINDOW_START) or ""))
+            b = dt_time.fromisoformat(str(self.cfg.get(CONF_WINDOW_END) or ""))
+        except ValueError:
+            return False
+        t = now.time()
+        return a <= t < b if a <= b else (t >= a or t < b)
+
+    def _status_text(self, sample: Sample, snap: dict[str, Any]) -> str:
+        """Verständlicher Satz zum aktuellen Stand (Sensor „Status“, Panel, Dashboard)."""
+        c = self.cfg
+        obs = snap.get("controller")
+        ok = bool(obs and obs.get("available"))
+        d = obs["decision"] if ok else None
+        inp = obs.get("inputs", {}) if ok else {}
+        return status_line(StatusInput(
+            control_active=self.control_active,
+            mode=self.mode,
+            available=ok,
+            action=d.action if d else HOLD,
+            dmode=d.mode if d else "",
+            amps=d.amps if d else 0,
+            wallbox_off=bool(d and d.wallbox_off),
+            pv_w=inp.get("pv_w"),
+            batt_soc=inp.get("batt_soc"),
+            charge_w=sample.power_w or 0.0,
+            car_connected=obs.get("car_connected", True) if ok else True,
+            target_soc=float(c.get(CONF_TARGET_SOC, DEFAULT_TARGET_SOC)),
+            car_soc=self._number(c.get(CONF_CAR_SOC)),
+            forecast_kwh=inp.get("forecast_kwh"),
+            forecast_min_kwh=self._ctl_cfg.forecast_min_kwh,
+            plan=self._ctl_cfg.plan,
+            surplus_w=obs.get("surplus_w") if ok else None,
+            start_avail_w=self._ctl_cfg.start_avail_w,
+            min_start_soc=obs.get("min_start_soc") if ok else None,
+            window_start=_hm(c.get(CONF_WINDOW_START)),
+            window_end=_hm(c.get(CONF_WINDOW_END)),
+        ))
 
     def _snapshot(self, sample: Sample) -> dict[str, Any]:
         t = self.tracker

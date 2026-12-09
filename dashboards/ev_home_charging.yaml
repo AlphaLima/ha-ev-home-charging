@@ -4,6 +4,8 @@ views:
   - title: Live
     path: live
     cards:
+      - type: markdown
+        content: "## {{ states('sensor.ev_home_charging_status') }}"
       - type: gauge
         entity: sensor.ev_home_charging_ladeleistung
         name: Ladeleistung

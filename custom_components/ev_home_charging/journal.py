@@ -31,6 +31,10 @@ MODE_TEXT = {
     "pv_off_timer": "PV zu schwach, Abschalt-Timer",
     "p14a": "§14a-Sperre",
     "off": "Wallbox aus",
+    "forecast_low": "Warten: Prognose zu schwach",
+    "plan_soc_wait": "Warten: Akku füllen",
+    "priority_wait": "Warten: Verbraucher mit Vorrang",
+    "timed": "Laden im Zeitfenster",
 }
 
 CLOSE_TEXT = {

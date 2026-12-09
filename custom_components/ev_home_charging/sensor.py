@@ -107,6 +107,12 @@ SENSORS: tuple[EvHomeChargingSensorDescription, ...] = (
         state_class=SensorStateClass.TOTAL, value_fn=lambda d: len(d["sessions"]),
         attr_fn=lambda d: {"sessions": d["sessions"][:20]},
     ),
+    # Verständlicher Status (Text mit aktuellen Werten)
+    EvHomeChargingSensorDescription(
+        key="status", translation_key="status",
+        value_fn=lambda d: d.get("status"),
+        attr_fn=lambda d: {"control_active": d["control"]["active"], "mode": d["control"]["mode"]},
+    ),
     # Logbuch (Einträge stehen zusätzlich im HA-Logbuch)
     EvHomeChargingSensorDescription(
         key="last_entry", translation_key="last_entry",
