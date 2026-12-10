@@ -54,7 +54,7 @@ Everything is selected from existing entities. Nothing is bound to a brand. The 
 | Usable battery capacity | no | number | kWh (default 10.24). |
 | End of solar time | no | number | Hour of day (default 18). |
 | Charge control active | no | switch | Off (default) = observe only. On = the integration sets current and start. Set here, not in the panel. |
-| Car image | no | image / upload | Image entity or an uploaded picture (upload wins; resized and stored in `config/ev_home_charging/images`). Shown in the panel. |
+| Car image | no | image / upload | Image entity or an uploaded picture (upload wins; resized and stored in `config/ev_home_charging/images`). Shown in the panel. Only shown in the form if Drive Energy Doc has no electric vehicle (otherwise its vehicles, names and images are used).|
 | Time window start / end | no | time | Timed charging from the grid when solar delivers nothing (also over midnight). |
 | Time window current | no | number | A (default 10). |
 | Priority consumers | no | entities | binary_sensor / switch / input_boolean; while one is *on*, the car does not start (hot water, appliances). |
@@ -159,7 +159,7 @@ Tabs: **Overview** (car card, mode tiles, time window and target settings), **Pa
 The integration registers a sidebar panel **Wallbox** (live power and split, mode buttons, control switch with a confirmation, direct current ±1 A, controller, sessions, logbook). An example standard dashboard is in `dashboards/ev_home_charging.yaml`.
 
 ## Several vehicles
-Several cars can charge at one wallbox. **Vehicles are maintained in one place only:** if [Drive Energy Doc](https://github.com/AlphaLima/ha-drive-energy-doc) is installed, its electric vehicles (name, level sensor, image, plug and location sensors) are used. Without it, the single car from the form (*Name of the vehicle*, *Car level*, *Car image*) is used.
+Several cars can charge at one wallbox. **Vehicles are maintained in one place only:** if [Drive Energy Doc](https://github.com/AlphaLima/ha-drive-energy-doc) is installed, its electric vehicles (name, level sensor, image, plug and location sensors) are used. Without it (or without an electric vehicle in it), the form shows the car fields and the single car from the form (*Name of the vehicle*, *Car level*, *Car image*) is used.
 
 The charging car is detected automatically, in this order: manual choice (select *Vehicle*), the level that rose since plugging in (at least 1 point and clearly more than the others), exactly one vehicle plugged in (plug sensor), exactly one vehicle at home (tracker). With two or more vehicles and no signal the car is *unknown*; the car level for the target is then not available. The manual choice is reset to automatic when the car is unplugged. If no car could be identified when a session ends (two or more vehicles), the session is held back and assigned as soon as one car's level has risen since plugging in (at most 6 hours, or until the next plug-in); only then the event is sent and Drive Energy Doc books it. The vehicle is stored with every session, shown in the log and sent in the event `ev_home_charging_session_finished` (field `vehicle`).
 
@@ -223,7 +223,7 @@ Alles wird aus vorhandenen Entitäten gewählt, nichts ist an eine Marke gebunde
 | Nutzbare Akku-Kapazität | nein | Zahl | kWh (Vorgabe 10,24). |
 | Ende der Solarzeit | nein | Zahl | Uhrzeit, volle Stunde (Vorgabe 18). Rückfall: Mit *Werte automatisch ermitteln* gilt Sonnenuntergang (`sun.sun`) minus 1 h. |
 | Ladesteuerung aktiv | nein | Schalter | Aus (Vorgabe) = nur beobachten. An = die Integration setzt Ladestrom und Start. Wird hier eingestellt, nicht im Panel. |
-| Fahrzeugbild | nein | Bild / Upload | Bild-Entität oder hochgeladenes Bild (Upload hat Vorrang; wird verkleinert unter `config/ev_home_charging/images` gespeichert). Erscheint im Panel. |
+| Fahrzeugbild | nein | Bild / Upload | Bild-Entität oder hochgeladenes Bild (Upload hat Vorrang; wird verkleinert unter `config/ev_home_charging/images` gespeichert). Erscheint im Panel. Nur im Formular, wenn Drive Energy Doc kein Elektrofahrzeug hat (sonst gelten dessen Fahrzeuge und Bilder). |
 | Zeitfenster Beginn / Ende | nein | Zeit | Zeitladen aus dem Netz, wenn Solar nichts liefert (auch über Mitternacht). |
 | Ladestrom im Zeitfenster | nein | Zahl | A (Vorgabe 10). |
 | Verbraucher mit Vorrang | nein | Entitäten | binary_sensor / switch / input_boolean; solange einer *an* ist, startet das Auto nicht (Warmwasser, Geräte). |
@@ -231,7 +231,7 @@ Alles wird aus vorhandenen Entitäten gewählt, nichts ist an eine Marke gebunde
 | **Ladestrom-Entität** | für Steuerung | number | Ladestrom in A (OCPP: *Maximum current*). Ohne sie steuert die Integration nie. |
 | Freigabe-Schalter | nein | switch | Gibt das Laden frei (OCPP: *Charge control*). Dient dem Startbefehl. |
 | Netzschalter der Wallbox | nein | switch | Optionaler Netzschalter (z. B. Shelly). Wird nach Entscheidung des Reglers ein- und ausgeschaltet. |
-| Ladestand des Autos | nein | sensor | % für den Modus *Direkt* bis Ziel. |
+| Ladestand des Autos | nein | sensor | % für den Modus *Direkt* bis Ziel. Wie Name und Bild nur im Formular, wenn Drive Energy Doc kein Elektrofahrzeug hat (sonst gelten dessen Fahrzeuge). |
 | Ziel-Ladestand | nein | Zahl | % (Vorgabe 80). |
 | Mindest-Ladeleistung | nein | Zahl | W, ab hier gilt „lädt“ (Vorgabe 50). |
 | Leerlauf-Timeout | nein | Zahl | Minuten unter dieser Leistung bis zum Sitzungsende (Vorgabe 30). |
@@ -328,7 +328,7 @@ Reiter: **Übersicht** (Auto-Karte, Modus-Kacheln, Zeitfenster und Ziel einstell
 Die Integration registriert ein Seitenleisten-Panel **Wallbox** (Live-Leistung und Aufteilung, Modus-Tasten, Steuer-Schalter mit Rückfrage, Direktstrom ±1 A, Regler, Sitzungen, Logbuch). Ein Beispiel mit Standardkarten liegt in `dashboards/ev_home_charging.yaml`.
 
 ## Mehrere Fahrzeuge
-An einer Wallbox können mehrere Autos laden. **Die Fahrzeuge pflegst du nur an einer Stelle:** Ist [Drive Energy Doc](https://github.com/AlphaLima/ha-drive-energy-doc) installiert, werden dessen Elektrofahrzeuge verwendet (Name, Ladestand, Bild, Stecker- und Standort-Sensor). Ohne dieses gilt das eine Auto aus dem Formular (*Name des Fahrzeugs*, *Ladestand des Autos*, *Fahrzeugbild*).
+An einer Wallbox können mehrere Autos laden. **Die Fahrzeuge pflegst du nur an einer Stelle:** Ist [Drive Energy Doc](https://github.com/AlphaLima/ha-drive-energy-doc) installiert, werden dessen Elektrofahrzeuge verwendet (Name, Ladestand, Bild, Stecker- und Standort-Sensor). Ohne dieses (oder ohne Elektrofahrzeug darin) zeigt das Formular die Auto-Felder, und es gilt das eine Auto aus dem Formular (*Name des Fahrzeugs*, *Ladestand des Autos*, *Fahrzeugbild*).
 
 Das ladende Auto wird automatisch erkannt, in dieser Reihenfolge: Handauswahl (Auswahl *Fahrzeug*), der seit dem Anstecken gestiegene Ladestand (mindestens 1 Punkt und deutlich mehr als bei den anderen), genau ein Fahrzeug angesteckt (Stecker-Sensor), genau ein Fahrzeug zuhause (Tracker). Bei zwei oder mehr Fahrzeugen ohne Signal ist das Auto *unbekannt*, dann fehlt der Ladestand für das Ziel. Die Handauswahl springt beim Abstecken auf Automatisch zurück. Ist beim Ende einer Sitzung kein Auto erkannt (zwei oder mehr Fahrzeuge), wird die Sitzung zurückgehalten und zugeordnet, sobald der Ladestand eines Autos seit dem Anstecken gestiegen ist (höchstens 6 Stunden oder bis zum nächsten Anstecken); erst dann wird das Ereignis gesendet und Drive Energy Doc bucht. Das Fahrzeug wird bei jeder Sitzung gespeichert, im Logbuch gezeigt und im Ereignis `ev_home_charging_session_finished` (Feld `vehicle`) mitgeschickt.
 

@@ -7,6 +7,7 @@ from typing import Any
 import voluptuous as vol
 
 from homeassistant.config_entries import ConfigFlow, ConfigFlowResult, OptionsFlow
+from homeassistant.data_entry_flow import section
 from homeassistant.helpers import selector
 
 from .image import process_image
@@ -86,7 +87,48 @@ def _price(default: float | None) -> selector.NumberSelector:
     )
 
 
-def _schema(d: dict[str, Any]) -> vol.Schema:
+# Gruppen im Formular (aufklappbar): (Schlüssel, Felder, eingeklappt)
+_SECTIONS = (
+    ("wallbox", (CONF_CHARGER_POWER, CONF_CHARGER_METER, CONF_CHARGER_STATUS, CONF_END_STATES, CONF_CAR_CONNECTED_STATES,
+                 CONF_LIMIT_ENTITY, CONF_CHARGE_SWITCH, CONF_POWER_SWITCH, CONF_REFERENCE_AMPS, CONF_MIN_CHARGE_W,
+                 CONF_IDLE_TIMEOUT_MIN), True),
+    ("house", (CONF_GRID_POWER, CONF_GRID_POSITIVE, CONF_PV_POWER, CONF_BATT_POWER, CONF_BATT_POSITIVE, CONF_BATT_SOC,
+               CONF_P14A_ENTITY, CONF_PRIORITY_ENTITIES), True),
+    ("prices", (CONF_GRID_PRICE_ENTITY, CONF_GRID_PRICE_FIXED, CONF_FEEDIN_PRICE_ENTITY, CONF_FEEDIN_PRICE_FIXED,
+                CONF_BATT_PRICE_ENTITY, CONF_BATT_PRICE_FIXED), True),
+    ("car", (CONF_CAR_NAME, CONF_CAR_SOC, CONF_CAR_IMAGE), True),
+    ("control", (CONF_CONTROL_ACTIVE, CONF_TARGET_SOC, CONF_WINDOW_START, CONF_WINDOW_END, CONF_WINDOW_AMPS), True),
+    ("plan", (CONF_PLAN, CONF_PV_FORECAST, CONF_FORECAST_MIN_KWH, CONF_BASE_SOC, CONF_DAY_TARGET_SOC, CONF_HOUSE_KWH,
+              CONF_BATT_KWH, CONF_SOLAR_END_HOUR), True),
+    ("advanced", (CONF_SCAN_INTERVAL,), True),
+)
+_SECTION_NAMES = {n for n, _k, _c in _SECTIONS}
+
+
+def _flat(user_input: dict[str, Any]) -> dict[str, Any]:
+    """Werte aus den Gruppen in ein flaches Dict holen."""
+    out: dict[str, Any] = {}
+    for k, v in user_input.items():
+        if k in _SECTION_NAMES and isinstance(v, dict):
+            out.update(v)
+        else:
+            out[k] = v
+    return out
+
+
+_CAR_KEYS = (CONF_CAR_NAME, CONF_CAR_SOC, CONF_CAR_IMAGE, CONF_CAR_IMAGE_FILE)
+
+
+def _ded_has_vehicles(hass) -> bool:
+    """Hat Drive Energy Doc mindestens ein Elektrofahrzeug? Dann kommen die Fahrzeuge von dort und das Formular fragt sie nicht ab."""
+    for e in hass.config_entries.async_entries("drive_energy_doc"):
+        o = {**e.data, **e.options}
+        if o.get("kind") != "settings" and (o.get("energy") == "electric" or (o.get("phev") and o.get("level_entity_electric"))):
+            return True
+    return False
+
+
+def _schema(d: dict[str, Any], cars: bool = True) -> vol.Schema:
     """Ein Schema für Einrichtung und Optionen; d liefert die Vorgabewerte."""
 
     def opt(key: str, sel, default=None):
@@ -123,11 +165,13 @@ def _schema(d: dict[str, Any]) -> vol.Schema:
         opt(CONF_LIMIT_ENTITY, selector.EntitySelector(selector.EntitySelectorConfig(domain=["number", "input_number"]))),
         opt(CONF_CHARGE_SWITCH, selector.EntitySelector(selector.EntitySelectorConfig(domain=["switch", "input_boolean"]))),
         opt(CONF_POWER_SWITCH, selector.EntitySelector(selector.EntitySelectorConfig(domain=["switch", "input_boolean"]))),
-        opt(CONF_CAR_NAME, selector.TextSelector()),
-        opt(CONF_CAR_SOC, _SENSOR),
-        opt(CONF_CAR_IMAGE, selector.EntitySelector(selector.EntitySelectorConfig(domain=["image"]))),
-        (vol.Optional("image_upload"), selector.FileSelector(selector.FileSelectorConfig(accept="image/*"))),
-        *([(vol.Optional("image_remove", default=False), selector.BooleanSelector())] if d.get(CONF_CAR_IMAGE_FILE) else []),
+        *([
+            opt(CONF_CAR_NAME, selector.TextSelector()),
+            opt(CONF_CAR_SOC, _SENSOR),
+            opt(CONF_CAR_IMAGE, selector.EntitySelector(selector.EntitySelectorConfig(domain=["image"]))),
+            (vol.Optional("image_upload"), selector.FileSelector(selector.FileSelectorConfig(accept="image/*"))),
+            *([(vol.Optional("image_remove", default=False), selector.BooleanSelector())] if d.get(CONF_CAR_IMAGE_FILE) else []),
+        ] if cars else []),
         opt(CONF_PV_FORECAST, _SENSOR),
         opt(CONF_FORECAST_MIN_KWH, selector.NumberSelector(
             selector.NumberSelectorConfig(min=0, max=100, step=0.5, unit_of_measurement="kWh")),
@@ -156,7 +200,15 @@ def _schema(d: dict[str, Any]) -> vol.Schema:
             min=MIN_SCAN_INTERVAL_S, max=MAX_SCAN_INTERVAL_S, step=1, mode=selector.NumberSelectorMode.SLIDER,
             unit_of_measurement="s")), SCAN_INTERVAL_S),
     ]
-    return vol.Schema({k: s for k, s in fields})
+    by_key = {k.schema: (k, sl) for k, sl in fields}
+    schema: dict[Any, Any] = {}
+    for name, keys, collapsed in _SECTIONS:
+        members = {by_key[k][0]: by_key[k][1] for k in keys if k in by_key}
+        if name == "car" and cars:
+            members = {by_key[k][0]: by_key[k][1] for k in (*keys, "image_upload", "image_remove") if k in by_key}
+        if members:
+            schema[vol.Required(name)] = section(vol.Schema(members), {"collapsed": collapsed})
+    return vol.Schema(schema)
 
 
 def _clean(user_input: dict[str, Any]) -> dict[str, Any]:
@@ -187,13 +239,13 @@ class EvHomeChargingConfigFlow(ConfigFlow, domain=DOMAIN):
         self._abort_if_unique_id_configured()
         errors: dict[str, str] = {}
         if user_input is not None:
-            user_input = _clean(user_input)
+            user_input = _clean(_flat(user_input))
             errors = _validate(user_input)
             if not errors:
                 user_input = await process_image(self.hass, user_input, None)
                 return self.async_create_entry(title="EV Home Charging", data=user_input)
         try:
-            schema = _schema(user_input or {})
+            schema = _schema(user_input or {}, cars=not _ded_has_vehicles(self.hass))
         except Exception:  # noqa: BLE001 - Diagnose: Fehler sichtbar machen
             _LOGGER.exception("Schema der Einrichtung konnte nicht gebaut werden")
             raise
@@ -210,10 +262,12 @@ class EvHomeChargingOptionsFlow(OptionsFlow):
         errors: dict[str, str] = {}
         current = {**self.config_entry.data, **self.config_entry.options}
         if user_input is not None:
-            user_input = _clean(user_input)
+            user_input = _clean(_flat(user_input))
             errors = _validate(user_input)
             if not errors:
                 user_input = await process_image(self.hass, user_input, current.get(CONF_CAR_IMAGE_FILE))
+                if _ded_has_vehicles(self.hass):   # Felder des eigenen Autos sind ausgeblendet, vorhandene Werte bleiben als Rückfall erhalten
+                    user_input.update({k: current[k] for k in _CAR_KEYS if current.get(k) is not None})
                 return self.async_create_entry(title="", data=user_input)
             current = user_input
-        return self.async_show_form(step_id="init", data_schema=_schema(current), errors=errors)
+        return self.async_show_form(step_id="init", data_schema=_schema(current, cars=not _ded_has_vehicles(self.hass)), errors=errors)

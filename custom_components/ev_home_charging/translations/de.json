@@ -4,51 +4,144 @@
       "user": {
         "title": "EV Home Charging",
         "description": "Alle Quellen sind frei wählbare Entitäten.",
-        "data": {
-          "charger_power_entity": "Ladeleistung der Wallbox (W/kW)",
-          "charger_meter_entity": "Gesamtzähler der Wallbox (steigend, kWh/Wh)",
-          "charger_status_entity": "Anschluss-Status der Wallbox (optional)",
-          "end_states": "Status-Werte, die eine Sitzung beenden (kommagetrennt)",
-          "grid_power_entity": "Netzleistung am Hausanschluss",
-          "grid_positive": "Vorzeichen Netzleistung",
-          "battery_power_entity": "Akku-Leistung (optional)",
-          "battery_positive": "Vorzeichen Akku-Leistung",
-          "pv_power_entity": "PV-Leistung (optional, nur Anzeige)",
-          "grid_price_entity": "Netzpreis-Entität (EUR/kWh oder ct/kWh)",
-          "grid_price_fixed": "Netzpreis fest (EUR/kWh), falls keine Entität",
-          "feedin_price_entity": "Einspeisepreis-Entität",
-          "feedin_price_fixed": "Einspeisepreis fest (EUR/kWh), falls keine Entität",
-          "battery_price_entity": "Akku-Bewertung-Entität (optional, sonst = Einspeisepreis)",
-          "battery_price_fixed": "Akku-Bewertung fest (EUR/kWh, optional)",
-          "min_charge_w": "Mindest-Ladeleistung für 'lädt' (W)",
-          "idle_timeout_min": "Leerlauf-Timeout bis Sitzungsende (min)",
-          "battery_soc_entity": "Akku-Ladestand (%) – aktiviert den Regler",
-          "car_connected_states": "Status-Werte „Auto angesteckt“",
-          "p14a_entity": "§14a-Sperre (binary_sensor, optional)",
-          "reference_amps_entity": "Referenz-Ladelimit eines anderen Systems (optional)",
-          "limit_entity": "Ladestrom-Entität (number, A) – für die Steuerung",
-          "charge_switch_entity": "Freigabe-Schalter (Ladevorgang starten)",
-          "power_switch_entity": "Netzschalter der Wallbox (optional, z. B. Shelly)",
-          "car_soc_entity": "Ladestand des Autos (%) – für Direkt bis Ziel",
-          "target_soc": "Ziel-Ladestand (%)",
-          "scan_interval_s": "Erweitert: Takt von Messung und Regelung (s)",
-          "pv_forecast_entity": "PV-Prognose: Restertrag heute (kWh)",
-          "forecast_min_kwh": "Start nur, wenn Prognose-Rest heute mindestens (kWh)",
-          "plan_enabled": "Prognose-Plan (Sockel, Tagesziel, Prognose) statt klassischer Schwellen",
-          "base_soc": "Akku-Sockel (%) – darunter lädt nur der Akku",
-          "day_target_soc": "Akku-Tagesziel bis Ende der Solarzeit (%)",
-          "house_kwh": "Erwarteter Hausverbrauch bis Abend (kWh)",
-          "batt_kwh": "Nutzbare Akku-Kapazität (kWh)",
-          "solar_end_hour": "Ende der Solarzeit (Uhr, volle Stunde)",
-          "window_start": "Zeitfenster Beginn (Zeitladen aus dem Netz)",
-          "window_end": "Zeitfenster Ende",
-          "window_amps": "Ladestrom im Zeitfenster (A)",
-          "priority_entities": "Verbraucher mit Vorrang (an = Auto wartet mit dem Start)",
-          "car_image_entity": "Bild des Autos (optional, für das Panel)",
-          "control_active": "Ladesteuerung aktiv (sonst nur beobachten)",
-          "image_upload": "Fahrzeugbild hochladen (hat Vorrang vor der Bild-Entität)",
-          "image_remove": "Hochgeladenes Bild entfernen",
-          "car_name": "Name des Fahrzeugs (nur ohne Drive Energy Doc; sonst gelten dessen Fahrzeuge)"
+        "sections": {
+          "wallbox": {
+            "name": "Wallbox",
+            "data": {
+              "charger_power_entity": "Ladeleistung der Wallbox (W/kW)",
+              "charger_meter_entity": "Gesamtzähler der Wallbox (steigend, kWh/Wh)",
+              "charger_status_entity": "Anschluss-Status der Wallbox (optional)",
+              "end_states": "Status-Werte, die eine Sitzung beenden (kommagetrennt)",
+              "car_connected_states": "Status-Werte „Auto angesteckt“",
+              "limit_entity": "Ladestrom-Entität (number, A) – für die Steuerung",
+              "charge_switch_entity": "Freigabe-Schalter (Ladevorgang starten)",
+              "power_switch_entity": "Netzschalter der Wallbox (optional, z. B. Shelly)",
+              "reference_amps_entity": "Referenz-Ladelimit eines anderen Systems (optional)",
+              "min_charge_w": "Mindest-Ladeleistung für 'lädt' (W)",
+              "idle_timeout_min": "Leerlauf-Timeout bis Sitzungsende (min)"
+            },
+            "data_description": {
+              "charger_power_entity": "Sensor mit der aktuellen Ladeleistung der Wallbox (W oder kW). Bei OCPP z. B. „Power Active Import“. Pflicht: ohne ihn gibt es keine Sitzungen.",
+              "charger_meter_entity": "Gesamtzähler der Wallbox (kWh oder Wh), der nur steigt. Bei OCPP „Energy Active Import Register“. Daraus wird die Energie jeder Sitzung berechnet.",
+              "charger_status_entity": "Anschluss-Status der Wallbox (OCPP: „Status Connector“). Damit erkennt die Integration, ob ein Auto angesteckt ist und wann eine Sitzung endet. Ohne ihn zählt nur die Ladeleistung.",
+              "end_states": "Status-Werte, bei denen eine Sitzung sofort endet (kommagetrennt, Kleinschreibung). Standard: available, unavailable, faulted, finishing.",
+              "car_connected_states": "Status-Werte, bei denen ein Auto als angesteckt gilt (kommagetrennt, Kleinschreibung). Standard: preparing, charging, suspendedev, suspendedevse, finishing. Davon hängen Fahrzeugerkennung und Regelung ab.",
+              "limit_entity": "Zahl-Entität, über die der maximale Ladestrom in Ampere gesetzt wird (OCPP: „Maximum Current“). Ohne sie regelt die Integration nie, sie beobachtet nur.",
+              "charge_switch_entity": "Schalter, der das Laden freigibt oder stoppt (OCPP: „Charge Control“). Optional, wird beim Pausieren und Fortsetzen genutzt.",
+              "power_switch_entity": "Schalter, der die Wallbox komplett vom Strom trennt (z. B. Shelly). Optional. Wird nach längerer Pause ausgeschaltet.",
+              "reference_amps_entity": "Optionaler Vergleichswert in Ampere (z. B. von einem alten Regler). Der Regler meldet im Logbuch, wenn er dauerhaft anders entscheiden würde. Hat keinen Einfluss auf die Ladung.",
+              "min_charge_w": "Ab dieser Leistung (W) gilt die Wallbox als ladend. Darunter zählt es als Leerlauf. Standard 50 W.",
+              "idle_timeout_min": "Nach so vielen Minuten ohne Ladung endet die Sitzung automatisch, auch wenn der Status noch „angesteckt“ meldet. Standard 30 min."
+            }
+          },
+          "house": {
+            "name": "Haus: Netz, PV, Akku",
+            "data": {
+              "grid_power_entity": "Netzleistung am Hausanschluss",
+              "grid_positive": "Vorzeichen Netzleistung",
+              "pv_power_entity": "PV-Leistung (optional, nur Anzeige)",
+              "battery_power_entity": "Akku-Leistung (optional)",
+              "battery_positive": "Vorzeichen Akku-Leistung",
+              "battery_soc_entity": "Akku-Ladestand (%) – aktiviert den Regler",
+              "p14a_entity": "§14a-Sperre (binary_sensor, optional)",
+              "priority_entities": "Verbraucher mit Vorrang (an = Auto wartet mit dem Start)"
+            },
+            "data_description": {
+              "grid_power_entity": "Sensor mit der Netzleistung am Hausanschluss (W oder kW). Pflicht: daraus ergibt sich, wie viel PV, Akku und Netz in die Wallbox fließen.",
+              "grid_positive": "Vorzeichen der Netzleistung: „import“ = positiv beim Bezug aus dem Netz, „export“ = positiv bei Einspeisung. Prüfe es an einem Zeitpunkt mit bekanntem Bezug.",
+              "pv_power_entity": "Sensor mit der PV-Leistung (W oder kW). Optional, wird für Überschuss und Anzeige genutzt.",
+              "battery_power_entity": "Sensor mit der Akku-Leistung (W oder kW). Optional. Ohne ihn wird der Akku als nicht vorhanden gerechnet.",
+              "battery_positive": "Vorzeichen der Akku-Leistung: „discharge“ = positiv beim Entladen, „charge“ = positiv beim Laden.",
+              "battery_soc_entity": "Ladestand des Hausakkus in %. Optional, für den Akku-Schutz (Basisladestand) und die Prognose.",
+              "p14a_entity": "Binärsensor, der eine Netzbetreiber-Drosselung nach §14a EnWG meldet. Ist er an, wird der Ladestrom begrenzt. Optional.",
+              "priority_entities": "Entitäten, die Vorrang vor dem Laden haben (z. B. Herd, Wärmepumpe). Sind sie an, wird der Strom für die Wallbox begrenzt. Mehrfachauswahl."
+            }
+          },
+          "prices": {
+            "name": "Preise",
+            "data": {
+              "grid_price_entity": "Netzpreis-Entität (EUR/kWh oder ct/kWh)",
+              "grid_price_fixed": "Netzpreis fest (EUR/kWh), falls keine Entität",
+              "feedin_price_entity": "Einspeisepreis-Entität",
+              "feedin_price_fixed": "Einspeisepreis fest (EUR/kWh), falls keine Entität",
+              "battery_price_entity": "Akku-Bewertung-Entität (optional, sonst = Einspeisepreis)",
+              "battery_price_fixed": "Akku-Bewertung fest (EUR/kWh, optional)"
+            },
+            "data_description": {
+              "grid_price_entity": "Entität mit dem Netzbezugspreis (EUR/kWh oder ct/kWh). Hat Vorrang vor dem festen Preis darunter.",
+              "grid_price_fixed": "Fester Netzbezugspreis in EUR/kWh, falls keine Entität gesetzt ist oder sie ausfällt.",
+              "feedin_price_entity": "Entität mit der Einspeisevergütung (EUR/kWh oder ct/kWh). Bewertet den PV-Anteil einer Ladung (entgangene Einspeisung).",
+              "feedin_price_fixed": "Feste Einspeisevergütung in EUR/kWh, falls keine Entität gesetzt ist.",
+              "battery_price_entity": "Entität mit dem Wert einer kWh aus dem Akku. Optional. Ohne Angabe gilt der Einspeisepreis.",
+              "battery_price_fixed": "Fester Wert einer kWh aus dem Akku in EUR/kWh. Optional. Ohne Angabe gilt der Einspeisepreis."
+            }
+          },
+          "car": {
+            "name": "Auto (nur ohne Drive Energy Doc)",
+            "data": {
+              "car_name": "Name des Fahrzeugs (nur ohne Drive Energy Doc; sonst gelten dessen Fahrzeuge)",
+              "car_soc_entity": "Ladestand des Autos (%) – für Direkt bis Ziel",
+              "car_image_entity": "Bild des Autos (optional, für das Panel)",
+              "image_upload": "Fahrzeugbild hochladen (hat Vorrang vor der Bild-Entität)",
+              "image_remove": "Hochgeladenes Bild entfernen"
+            },
+            "data_description": {
+              "car_name": "Name deines Fahrzeugs. Wird nur gefragt, wenn Drive Energy Doc kein Elektrofahrzeug hat. Sonst gelten dessen Fahrzeuge.",
+              "car_soc_entity": "Ladestand des Autos in %. Für den Modus „Direkt“ bis zum Ziel und für „Auto voll“. Nur ohne Drive Energy Doc.",
+              "car_image_entity": "Bild-Entität des Autos für das Panel. Optional, nur ohne Drive Energy Doc. Ein hochgeladenes Bild hat Vorrang.",
+              "image_upload": "Eigenes Fahrzeugbild hochladen (wird verkleinert gespeichert). Hat Vorrang vor der Bild-Entität.",
+              "image_remove": "Entfernt das hochgeladene Bild beim Speichern."
+            }
+          },
+          "control": {
+            "name": "Regelung und Zeitfenster",
+            "data": {
+              "control_active": "Ladesteuerung aktiv (sonst nur beobachten)",
+              "target_soc": "Ziel-Ladestand (%)",
+              "window_start": "Zeitfenster Beginn (Zeitladen aus dem Netz)",
+              "window_end": "Zeitfenster Ende",
+              "window_amps": "Ladestrom im Zeitfenster (A)"
+            },
+            "data_description": {
+              "control_active": "Aus = nur beobachten, es wird nichts gesteuert. An = die Integration setzt Ladestrom und Schalter selbst. Kann im Panel vorübergehend umgeschaltet werden.",
+              "target_soc": "Ladeziel in % des Autos. Bei Direkt und beim Zeitplan stoppt die Ladung dort. Auch auf der Übersicht einstellbar.",
+              "window_start": "Beginn des Zeitfensters für Laden aus dem Netz (Modus „Zeitplan“), auch über Mitternacht. Auch im Panel einstellbar.",
+              "window_end": "Ende des Zeitfensters. Ohne Beginn und Ende ist kein Zeitfenster aktiv.",
+              "window_amps": "Ladestrom im Zeitfenster in Ampere (6 bis 20, Standard 10)."
+            }
+          },
+          "plan": {
+            "name": "Prognose und Plan",
+            "data": {
+              "plan_enabled": "Prognose-Plan (Sockel, Tagesziel, Prognose) statt klassischer Schwellen",
+              "pv_forecast_entity": "PV-Prognose: Restertrag heute (kWh)",
+              "forecast_min_kwh": "Start nur, wenn Prognose-Rest heute mindestens (kWh)",
+              "base_soc": "Akku-Sockel (%) – darunter lädt nur der Akku",
+              "day_target_soc": "Akku-Tagesziel bis Ende der Solarzeit (%)",
+              "house_kwh": "Erwarteter Hausverbrauch bis Abend (kWh)",
+              "batt_kwh": "Nutzbare Akku-Kapazität (kWh)",
+              "solar_end_hour": "Ende der Solarzeit (Uhr, volle Stunde)"
+            },
+            "data_description": {
+              "plan_enabled": "An = Prognose-Plan: Der Akku wird bis zum Basisladestand bevorzugt, das Auto lädt mit dem Überschuss. Aus = einfache Überschussregelung.",
+              "pv_forecast_entity": "Sensor mit der erwarteten PV-Energie bis zum Abend (kWh), z. B. von Solcast. Entscheidet, ob der Akku bis zum Tagesziel voll wird.",
+              "forecast_min_kwh": "Mindestens erwartete PV-Energie (kWh), ab der der Plan Überschuss an das Auto gibt. Standard 8 kWh.",
+              "base_soc": "Basisladestand des Hausakkus in %. Darunter lädt nur der Akku, das Auto bekommt nichts (Akku-Schutz). Standard 35 %.",
+              "day_target_soc": "Ziel des Hausakkus in % bis zum Ende der Solarzeit. Standard 95 %.",
+              "house_kwh": "Erwarteter Hausverbrauch bis zum Abend (kWh), wird von der Prognose abgezogen. Mit „Automatische Werte“ wird er aus dem Verlauf gelernt.",
+              "batt_kwh": "Nutzbare Kapazität des Hausakkus in kWh (Standard 10,24).",
+              "solar_end_hour": "Uhrzeit (Stunde) des Endes der Solarzeit. Mit „Automatische Werte“ wird sie aus dem Sonnenuntergang bestimmt. Standard 18."
+            }
+          },
+          "advanced": {
+            "name": "Erweitert",
+            "data": {
+              "scan_interval_s": "Erweitert: Takt von Messung und Regelung (s)"
+            },
+            "data_description": {
+              "scan_interval_s": "Takt der Messung und Regelung in Sekunden (2 bis 300, Standard 10). Kürzer reagiert schneller, belastet aber mehr."
+            }
+          }
         }
       }
     },
@@ -65,51 +158,144 @@
       "init": {
         "title": "EV Home Charging",
         "description": "Alle Quellen sind frei wählbare Entitäten.",
-        "data": {
-          "charger_power_entity": "Ladeleistung der Wallbox (W/kW)",
-          "charger_meter_entity": "Gesamtzähler der Wallbox (steigend, kWh/Wh)",
-          "charger_status_entity": "Anschluss-Status der Wallbox (optional)",
-          "end_states": "Status-Werte, die eine Sitzung beenden (kommagetrennt)",
-          "grid_power_entity": "Netzleistung am Hausanschluss",
-          "grid_positive": "Vorzeichen Netzleistung",
-          "battery_power_entity": "Akku-Leistung (optional)",
-          "battery_positive": "Vorzeichen Akku-Leistung",
-          "pv_power_entity": "PV-Leistung (optional, nur Anzeige)",
-          "grid_price_entity": "Netzpreis-Entität (EUR/kWh oder ct/kWh)",
-          "grid_price_fixed": "Netzpreis fest (EUR/kWh), falls keine Entität",
-          "feedin_price_entity": "Einspeisepreis-Entität",
-          "feedin_price_fixed": "Einspeisepreis fest (EUR/kWh), falls keine Entität",
-          "battery_price_entity": "Akku-Bewertung-Entität (optional, sonst = Einspeisepreis)",
-          "battery_price_fixed": "Akku-Bewertung fest (EUR/kWh, optional)",
-          "min_charge_w": "Mindest-Ladeleistung für 'lädt' (W)",
-          "idle_timeout_min": "Leerlauf-Timeout bis Sitzungsende (min)",
-          "battery_soc_entity": "Akku-Ladestand (%) – aktiviert den Regler",
-          "car_connected_states": "Status-Werte „Auto angesteckt“",
-          "p14a_entity": "§14a-Sperre (binary_sensor, optional)",
-          "reference_amps_entity": "Referenz-Ladelimit eines anderen Systems (optional)",
-          "limit_entity": "Ladestrom-Entität (number, A) – für die Steuerung",
-          "charge_switch_entity": "Freigabe-Schalter (Ladevorgang starten)",
-          "power_switch_entity": "Netzschalter der Wallbox (optional, z. B. Shelly)",
-          "car_soc_entity": "Ladestand des Autos (%) – für Direkt bis Ziel",
-          "target_soc": "Ziel-Ladestand (%)",
-          "scan_interval_s": "Erweitert: Takt von Messung und Regelung (s)",
-          "pv_forecast_entity": "PV-Prognose: Restertrag heute (kWh)",
-          "forecast_min_kwh": "Start nur, wenn Prognose-Rest heute mindestens (kWh)",
-          "plan_enabled": "Prognose-Plan (Sockel, Tagesziel, Prognose) statt klassischer Schwellen",
-          "base_soc": "Akku-Sockel (%) – darunter lädt nur der Akku",
-          "day_target_soc": "Akku-Tagesziel bis Ende der Solarzeit (%)",
-          "house_kwh": "Erwarteter Hausverbrauch bis Abend (kWh)",
-          "batt_kwh": "Nutzbare Akku-Kapazität (kWh)",
-          "solar_end_hour": "Ende der Solarzeit (Uhr, volle Stunde)",
-          "window_start": "Zeitfenster Beginn (Zeitladen aus dem Netz)",
-          "window_end": "Zeitfenster Ende",
-          "window_amps": "Ladestrom im Zeitfenster (A)",
-          "priority_entities": "Verbraucher mit Vorrang (an = Auto wartet mit dem Start)",
-          "car_image_entity": "Bild des Autos (optional, für das Panel)",
-          "control_active": "Ladesteuerung aktiv (sonst nur beobachten)",
-          "image_upload": "Fahrzeugbild hochladen (hat Vorrang vor der Bild-Entität)",
-          "image_remove": "Hochgeladenes Bild entfernen",
-          "car_name": "Name des Fahrzeugs (nur ohne Drive Energy Doc; sonst gelten dessen Fahrzeuge)"
+        "sections": {
+          "wallbox": {
+            "name": "Wallbox",
+            "data": {
+              "charger_power_entity": "Ladeleistung der Wallbox (W/kW)",
+              "charger_meter_entity": "Gesamtzähler der Wallbox (steigend, kWh/Wh)",
+              "charger_status_entity": "Anschluss-Status der Wallbox (optional)",
+              "end_states": "Status-Werte, die eine Sitzung beenden (kommagetrennt)",
+              "car_connected_states": "Status-Werte „Auto angesteckt“",
+              "limit_entity": "Ladestrom-Entität (number, A) – für die Steuerung",
+              "charge_switch_entity": "Freigabe-Schalter (Ladevorgang starten)",
+              "power_switch_entity": "Netzschalter der Wallbox (optional, z. B. Shelly)",
+              "reference_amps_entity": "Referenz-Ladelimit eines anderen Systems (optional)",
+              "min_charge_w": "Mindest-Ladeleistung für 'lädt' (W)",
+              "idle_timeout_min": "Leerlauf-Timeout bis Sitzungsende (min)"
+            },
+            "data_description": {
+              "charger_power_entity": "Sensor mit der aktuellen Ladeleistung der Wallbox (W oder kW). Bei OCPP z. B. „Power Active Import“. Pflicht: ohne ihn gibt es keine Sitzungen.",
+              "charger_meter_entity": "Gesamtzähler der Wallbox (kWh oder Wh), der nur steigt. Bei OCPP „Energy Active Import Register“. Daraus wird die Energie jeder Sitzung berechnet.",
+              "charger_status_entity": "Anschluss-Status der Wallbox (OCPP: „Status Connector“). Damit erkennt die Integration, ob ein Auto angesteckt ist und wann eine Sitzung endet. Ohne ihn zählt nur die Ladeleistung.",
+              "end_states": "Status-Werte, bei denen eine Sitzung sofort endet (kommagetrennt, Kleinschreibung). Standard: available, unavailable, faulted, finishing.",
+              "car_connected_states": "Status-Werte, bei denen ein Auto als angesteckt gilt (kommagetrennt, Kleinschreibung). Standard: preparing, charging, suspendedev, suspendedevse, finishing. Davon hängen Fahrzeugerkennung und Regelung ab.",
+              "limit_entity": "Zahl-Entität, über die der maximale Ladestrom in Ampere gesetzt wird (OCPP: „Maximum Current“). Ohne sie regelt die Integration nie, sie beobachtet nur.",
+              "charge_switch_entity": "Schalter, der das Laden freigibt oder stoppt (OCPP: „Charge Control“). Optional, wird beim Pausieren und Fortsetzen genutzt.",
+              "power_switch_entity": "Schalter, der die Wallbox komplett vom Strom trennt (z. B. Shelly). Optional. Wird nach längerer Pause ausgeschaltet.",
+              "reference_amps_entity": "Optionaler Vergleichswert in Ampere (z. B. von einem alten Regler). Der Regler meldet im Logbuch, wenn er dauerhaft anders entscheiden würde. Hat keinen Einfluss auf die Ladung.",
+              "min_charge_w": "Ab dieser Leistung (W) gilt die Wallbox als ladend. Darunter zählt es als Leerlauf. Standard 50 W.",
+              "idle_timeout_min": "Nach so vielen Minuten ohne Ladung endet die Sitzung automatisch, auch wenn der Status noch „angesteckt“ meldet. Standard 30 min."
+            }
+          },
+          "house": {
+            "name": "Haus: Netz, PV, Akku",
+            "data": {
+              "grid_power_entity": "Netzleistung am Hausanschluss",
+              "grid_positive": "Vorzeichen Netzleistung",
+              "pv_power_entity": "PV-Leistung (optional, nur Anzeige)",
+              "battery_power_entity": "Akku-Leistung (optional)",
+              "battery_positive": "Vorzeichen Akku-Leistung",
+              "battery_soc_entity": "Akku-Ladestand (%) – aktiviert den Regler",
+              "p14a_entity": "§14a-Sperre (binary_sensor, optional)",
+              "priority_entities": "Verbraucher mit Vorrang (an = Auto wartet mit dem Start)"
+            },
+            "data_description": {
+              "grid_power_entity": "Sensor mit der Netzleistung am Hausanschluss (W oder kW). Pflicht: daraus ergibt sich, wie viel PV, Akku und Netz in die Wallbox fließen.",
+              "grid_positive": "Vorzeichen der Netzleistung: „import“ = positiv beim Bezug aus dem Netz, „export“ = positiv bei Einspeisung. Prüfe es an einem Zeitpunkt mit bekanntem Bezug.",
+              "pv_power_entity": "Sensor mit der PV-Leistung (W oder kW). Optional, wird für Überschuss und Anzeige genutzt.",
+              "battery_power_entity": "Sensor mit der Akku-Leistung (W oder kW). Optional. Ohne ihn wird der Akku als nicht vorhanden gerechnet.",
+              "battery_positive": "Vorzeichen der Akku-Leistung: „discharge“ = positiv beim Entladen, „charge“ = positiv beim Laden.",
+              "battery_soc_entity": "Ladestand des Hausakkus in %. Optional, für den Akku-Schutz (Basisladestand) und die Prognose.",
+              "p14a_entity": "Binärsensor, der eine Netzbetreiber-Drosselung nach §14a EnWG meldet. Ist er an, wird der Ladestrom begrenzt. Optional.",
+              "priority_entities": "Entitäten, die Vorrang vor dem Laden haben (z. B. Herd, Wärmepumpe). Sind sie an, wird der Strom für die Wallbox begrenzt. Mehrfachauswahl."
+            }
+          },
+          "prices": {
+            "name": "Preise",
+            "data": {
+              "grid_price_entity": "Netzpreis-Entität (EUR/kWh oder ct/kWh)",
+              "grid_price_fixed": "Netzpreis fest (EUR/kWh), falls keine Entität",
+              "feedin_price_entity": "Einspeisepreis-Entität",
+              "feedin_price_fixed": "Einspeisepreis fest (EUR/kWh), falls keine Entität",
+              "battery_price_entity": "Akku-Bewertung-Entität (optional, sonst = Einspeisepreis)",
+              "battery_price_fixed": "Akku-Bewertung fest (EUR/kWh, optional)"
+            },
+            "data_description": {
+              "grid_price_entity": "Entität mit dem Netzbezugspreis (EUR/kWh oder ct/kWh). Hat Vorrang vor dem festen Preis darunter.",
+              "grid_price_fixed": "Fester Netzbezugspreis in EUR/kWh, falls keine Entität gesetzt ist oder sie ausfällt.",
+              "feedin_price_entity": "Entität mit der Einspeisevergütung (EUR/kWh oder ct/kWh). Bewertet den PV-Anteil einer Ladung (entgangene Einspeisung).",
+              "feedin_price_fixed": "Feste Einspeisevergütung in EUR/kWh, falls keine Entität gesetzt ist.",
+              "battery_price_entity": "Entität mit dem Wert einer kWh aus dem Akku. Optional. Ohne Angabe gilt der Einspeisepreis.",
+              "battery_price_fixed": "Fester Wert einer kWh aus dem Akku in EUR/kWh. Optional. Ohne Angabe gilt der Einspeisepreis."
+            }
+          },
+          "car": {
+            "name": "Auto (nur ohne Drive Energy Doc)",
+            "data": {
+              "car_name": "Name des Fahrzeugs (nur ohne Drive Energy Doc; sonst gelten dessen Fahrzeuge)",
+              "car_soc_entity": "Ladestand des Autos (%) – für Direkt bis Ziel",
+              "car_image_entity": "Bild des Autos (optional, für das Panel)",
+              "image_upload": "Fahrzeugbild hochladen (hat Vorrang vor der Bild-Entität)",
+              "image_remove": "Hochgeladenes Bild entfernen"
+            },
+            "data_description": {
+              "car_name": "Name deines Fahrzeugs. Wird nur gefragt, wenn Drive Energy Doc kein Elektrofahrzeug hat. Sonst gelten dessen Fahrzeuge.",
+              "car_soc_entity": "Ladestand des Autos in %. Für den Modus „Direkt“ bis zum Ziel und für „Auto voll“. Nur ohne Drive Energy Doc.",
+              "car_image_entity": "Bild-Entität des Autos für das Panel. Optional, nur ohne Drive Energy Doc. Ein hochgeladenes Bild hat Vorrang.",
+              "image_upload": "Eigenes Fahrzeugbild hochladen (wird verkleinert gespeichert). Hat Vorrang vor der Bild-Entität.",
+              "image_remove": "Entfernt das hochgeladene Bild beim Speichern."
+            }
+          },
+          "control": {
+            "name": "Regelung und Zeitfenster",
+            "data": {
+              "control_active": "Ladesteuerung aktiv (sonst nur beobachten)",
+              "target_soc": "Ziel-Ladestand (%)",
+              "window_start": "Zeitfenster Beginn (Zeitladen aus dem Netz)",
+              "window_end": "Zeitfenster Ende",
+              "window_amps": "Ladestrom im Zeitfenster (A)"
+            },
+            "data_description": {
+              "control_active": "Aus = nur beobachten, es wird nichts gesteuert. An = die Integration setzt Ladestrom und Schalter selbst. Kann im Panel vorübergehend umgeschaltet werden.",
+              "target_soc": "Ladeziel in % des Autos. Bei Direkt und beim Zeitplan stoppt die Ladung dort. Auch auf der Übersicht einstellbar.",
+              "window_start": "Beginn des Zeitfensters für Laden aus dem Netz (Modus „Zeitplan“), auch über Mitternacht. Auch im Panel einstellbar.",
+              "window_end": "Ende des Zeitfensters. Ohne Beginn und Ende ist kein Zeitfenster aktiv.",
+              "window_amps": "Ladestrom im Zeitfenster in Ampere (6 bis 20, Standard 10)."
+            }
+          },
+          "plan": {
+            "name": "Prognose und Plan",
+            "data": {
+              "plan_enabled": "Prognose-Plan (Sockel, Tagesziel, Prognose) statt klassischer Schwellen",
+              "pv_forecast_entity": "PV-Prognose: Restertrag heute (kWh)",
+              "forecast_min_kwh": "Start nur, wenn Prognose-Rest heute mindestens (kWh)",
+              "base_soc": "Akku-Sockel (%) – darunter lädt nur der Akku",
+              "day_target_soc": "Akku-Tagesziel bis Ende der Solarzeit (%)",
+              "house_kwh": "Erwarteter Hausverbrauch bis Abend (kWh)",
+              "batt_kwh": "Nutzbare Akku-Kapazität (kWh)",
+              "solar_end_hour": "Ende der Solarzeit (Uhr, volle Stunde)"
+            },
+            "data_description": {
+              "plan_enabled": "An = Prognose-Plan: Der Akku wird bis zum Basisladestand bevorzugt, das Auto lädt mit dem Überschuss. Aus = einfache Überschussregelung.",
+              "pv_forecast_entity": "Sensor mit der erwarteten PV-Energie bis zum Abend (kWh), z. B. von Solcast. Entscheidet, ob der Akku bis zum Tagesziel voll wird.",
+              "forecast_min_kwh": "Mindestens erwartete PV-Energie (kWh), ab der der Plan Überschuss an das Auto gibt. Standard 8 kWh.",
+              "base_soc": "Basisladestand des Hausakkus in %. Darunter lädt nur der Akku, das Auto bekommt nichts (Akku-Schutz). Standard 35 %.",
+              "day_target_soc": "Ziel des Hausakkus in % bis zum Ende der Solarzeit. Standard 95 %.",
+              "house_kwh": "Erwarteter Hausverbrauch bis zum Abend (kWh), wird von der Prognose abgezogen. Mit „Automatische Werte“ wird er aus dem Verlauf gelernt.",
+              "batt_kwh": "Nutzbare Kapazität des Hausakkus in kWh (Standard 10,24).",
+              "solar_end_hour": "Uhrzeit (Stunde) des Endes der Solarzeit. Mit „Automatische Werte“ wird sie aus dem Sonnenuntergang bestimmt. Standard 18."
+            }
+          },
+          "advanced": {
+            "name": "Erweitert",
+            "data": {
+              "scan_interval_s": "Erweitert: Takt von Messung und Regelung (s)"
+            },
+            "data_description": {
+              "scan_interval_s": "Takt der Messung und Regelung in Sekunden (2 bis 300, Standard 10). Kürzer reagiert schneller, belastet aber mehr."
+            }
+          }
         }
       }
     },

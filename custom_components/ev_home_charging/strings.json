@@ -4,51 +4,144 @@
       "user": {
         "title": "EV Home Charging",
         "description": "All sources are freely selectable entities.",
-        "data": {
-          "charger_power_entity": "Charger power (W/kW)",
-          "charger_meter_entity": "Charger total energy meter (increasing, kWh/Wh)",
-          "charger_status_entity": "Charger connector status (optional)",
-          "end_states": "Status values that end a session (comma separated)",
-          "grid_power_entity": "Grid power at the house connection",
-          "grid_positive": "Grid power sign",
-          "battery_power_entity": "Battery power (optional)",
-          "battery_positive": "Battery power sign",
-          "pv_power_entity": "PV power (optional, display only)",
-          "grid_price_entity": "Grid price entity (EUR/kWh or ct/kWh)",
-          "grid_price_fixed": "Fixed grid price (EUR/kWh) if no entity",
-          "feedin_price_entity": "Feed-in price entity",
-          "feedin_price_fixed": "Fixed feed-in price (EUR/kWh) if no entity",
-          "battery_price_entity": "Battery valuation entity (optional, default = feed-in price)",
-          "battery_price_fixed": "Fixed battery valuation (EUR/kWh, optional)",
-          "min_charge_w": "Minimum charging power to count as charging (W)",
-          "idle_timeout_min": "Idle timeout before a session ends (min)",
-          "battery_soc_entity": "Battery state of charge (%) – enables the controller",
-          "car_connected_states": "Status values meaning “car plugged in”",
-          "p14a_entity": "§14a lock (binary_sensor, optional)",
-          "reference_amps_entity": "Reference limit set by another system (optional)",
-          "limit_entity": "Current limit entity (number, A) – required for control",
-          "charge_switch_entity": "Charge release switch (start charging)",
-          "power_switch_entity": "Wallbox power switch (optional, e.g. Shelly)",
-          "car_soc_entity": "Car state of charge (%) – for Direct up to target",
-          "target_soc": "Target state of charge (%)",
-          "scan_interval_s": "Advanced: measurement and control interval (s)",
-          "pv_forecast_entity": "PV forecast: remaining yield today (kWh)",
-          "forecast_min_kwh": "Start only if forecast remaining today is at least (kWh)",
-          "plan_enabled": "Forecast plan (base level, daily target, forecast) instead of classic thresholds",
-          "base_soc": "Battery base level (%) – below it only the battery charges",
-          "day_target_soc": "Battery daily target by end of solar time (%)",
-          "house_kwh": "Expected house consumption until evening (kWh)",
-          "batt_kwh": "Usable battery capacity (kWh)",
-          "solar_end_hour": "End of solar time (hour of day)",
-          "window_start": "Time window start (grid charging)",
-          "window_end": "Time window end",
-          "window_amps": "Charge current in the time window (A)",
-          "priority_entities": "Priority consumers (on = car waits before starting)",
-          "car_image_entity": "Car picture (optional, for the panel)",
-          "control_active": "Charge control active (otherwise observe only)",
-          "image_upload": "Upload car image",
-          "image_remove": "Remove uploaded image",
-          "car_name": "Name of the vehicle (only without Drive Energy Doc; its vehicles are used otherwise)"
+        "sections": {
+          "wallbox": {
+            "name": "Wallbox",
+            "data": {
+              "charger_power_entity": "Charger power (W/kW)",
+              "charger_meter_entity": "Charger total energy meter (increasing, kWh/Wh)",
+              "charger_status_entity": "Charger connector status (optional)",
+              "end_states": "Status values that end a session (comma separated)",
+              "car_connected_states": "Status values meaning “car plugged in”",
+              "limit_entity": "Current limit entity (number, A) – required for control",
+              "charge_switch_entity": "Charge release switch (start charging)",
+              "power_switch_entity": "Wallbox power switch (optional, e.g. Shelly)",
+              "reference_amps_entity": "Reference limit set by another system (optional)",
+              "min_charge_w": "Minimum charging power to count as charging (W)",
+              "idle_timeout_min": "Idle timeout before a session ends (min)"
+            },
+            "data_description": {
+              "charger_power_entity": "Sensor with the wallbox's current charging power (W or kW). With OCPP e.g. “Power Active Import”. Required: without it there are no sessions.",
+              "charger_meter_entity": "Total energy counter of the wallbox (kWh or Wh) that only increases. With OCPP “Energy Active Import Register”. The energy of each session is calculated from it.",
+              "charger_status_entity": "Connector status of the wallbox (OCPP: “Status Connector”). Tells whether a car is plugged in and when a session ends. Without it only the charging power counts.",
+              "end_states": "Status values that end a session immediately (comma separated, lower case). Default: available, unavailable, faulted, finishing.",
+              "car_connected_states": "Status values that mean a car is plugged in (comma separated, lower case). Default: preparing, charging, suspendedev, suspendedevse, finishing. Vehicle detection and control depend on it.",
+              "limit_entity": "Number entity that sets the maximum charging current in amps (OCPP: “Maximum Current”). Without it the integration never controls, it only observes.",
+              "charge_switch_entity": "Switch that allows or stops charging (OCPP: “Charge Control”). Optional, used when pausing and resuming.",
+              "power_switch_entity": "Switch that cuts the wallbox from power (e.g. Shelly). Optional. Switched off after a longer pause.",
+              "reference_amps_entity": "Optional comparison value in amps (e.g. from an old controller). The controller logs when it would permanently decide differently. Has no effect on charging.",
+              "min_charge_w": "From this power (W) the wallbox counts as charging. Below it is idle. Default 50 W.",
+              "idle_timeout_min": "After this many minutes without charging the session ends automatically, even if the status still says plugged in. Default 30 min."
+            }
+          },
+          "house": {
+            "name": "House: grid, PV, battery",
+            "data": {
+              "grid_power_entity": "Grid power at the house connection",
+              "grid_positive": "Grid power sign",
+              "pv_power_entity": "PV power (optional, display only)",
+              "battery_power_entity": "Battery power (optional)",
+              "battery_positive": "Battery power sign",
+              "battery_soc_entity": "Battery state of charge (%) – enables the controller",
+              "p14a_entity": "§14a lock (binary_sensor, optional)",
+              "priority_entities": "Priority consumers (on = car waits before starting)"
+            },
+            "data_description": {
+              "grid_power_entity": "Sensor with the grid power at the house connection (W or kW). Required: it determines how much PV, battery and grid flows into the wallbox.",
+              "grid_positive": "Sign of the grid power: “import” = positive when drawing from the grid, “export” = positive when feeding in. Check it at a moment with known draw.",
+              "pv_power_entity": "Sensor with the PV power (W or kW). Optional, used for surplus and display.",
+              "battery_power_entity": "Sensor with the battery power (W or kW). Optional. Without it the battery is treated as not present.",
+              "battery_positive": "Sign of the battery power: “discharge” = positive when discharging, “charge” = positive when charging.",
+              "battery_soc_entity": "State of charge of the house battery in %. Optional, for battery protection (base level) and the forecast.",
+              "p14a_entity": "Binary sensor that reports a grid operator curtailment under §14a EnWG. When on, the charging current is limited. Optional.",
+              "priority_entities": "Entities that take priority over charging (e.g. stove, heat pump). When on, the power for the wallbox is limited. Multiple selection."
+            }
+          },
+          "prices": {
+            "name": "Prices",
+            "data": {
+              "grid_price_entity": "Grid price entity (EUR/kWh or ct/kWh)",
+              "grid_price_fixed": "Fixed grid price (EUR/kWh) if no entity",
+              "feedin_price_entity": "Feed-in price entity",
+              "feedin_price_fixed": "Fixed feed-in price (EUR/kWh) if no entity",
+              "battery_price_entity": "Battery valuation entity (optional, default = feed-in price)",
+              "battery_price_fixed": "Fixed battery valuation (EUR/kWh, optional)"
+            },
+            "data_description": {
+              "grid_price_entity": "Entity with the grid price (EUR/kWh or ct/kWh). Takes priority over the fixed price below.",
+              "grid_price_fixed": "Fixed grid price in EUR/kWh, used if no entity is set or it fails.",
+              "feedin_price_entity": "Entity with the feed-in tariff (EUR/kWh or ct/kWh). Values the PV share of a charge (lost feed-in).",
+              "feedin_price_fixed": "Fixed feed-in tariff in EUR/kWh, used if no entity is set.",
+              "battery_price_entity": "Entity with the value of one kWh from the battery. Optional. Without it the feed-in price is used.",
+              "battery_price_fixed": "Fixed value of one kWh from the battery in EUR/kWh. Optional. Without it the feed-in price is used."
+            }
+          },
+          "car": {
+            "name": "Car (only without Drive Energy Doc)",
+            "data": {
+              "car_name": "Name of the vehicle (only without Drive Energy Doc; its vehicles are used otherwise)",
+              "car_soc_entity": "Car state of charge (%) – for Direct up to target",
+              "car_image_entity": "Car picture (optional, for the panel)",
+              "image_upload": "Upload car image",
+              "image_remove": "Remove uploaded image"
+            },
+            "data_description": {
+              "car_name": "Name of your vehicle. Only asked if Drive Energy Doc has no electric vehicle. Otherwise its vehicles are used.",
+              "car_soc_entity": "State of charge of the car in %. For mode “Direct” up to the target and for “car full”. Only without Drive Energy Doc.",
+              "car_image_entity": "Image entity of the car for the panel. Optional, only without Drive Energy Doc. An uploaded picture takes priority.",
+              "image_upload": "Upload your own vehicle picture (stored resized). Takes priority over the image entity.",
+              "image_remove": "Removes the uploaded picture on save."
+            }
+          },
+          "control": {
+            "name": "Control and time window",
+            "data": {
+              "control_active": "Charge control active (otherwise observe only)",
+              "target_soc": "Target state of charge (%)",
+              "window_start": "Time window start (grid charging)",
+              "window_end": "Time window end",
+              "window_amps": "Charge current in the time window (A)"
+            },
+            "data_description": {
+              "control_active": "Off = observe only, nothing is controlled. On = the integration sets charging current and switches itself. Can be toggled temporarily in the panel.",
+              "target_soc": "Charging target in % of the car. With Direct and the schedule, charging stops there. Also adjustable on the overview.",
+              "window_start": "Start of the time window for charging from the grid (mode “Schedule”), also across midnight. Also adjustable in the panel.",
+              "window_end": "End of the time window. Without start and end no time window is active.",
+              "window_amps": "Charging current in the time window in amps (6 to 20, default 10)."
+            }
+          },
+          "plan": {
+            "name": "Forecast and plan",
+            "data": {
+              "plan_enabled": "Forecast plan (base level, daily target, forecast) instead of classic thresholds",
+              "pv_forecast_entity": "PV forecast: remaining yield today (kWh)",
+              "forecast_min_kwh": "Start only if forecast remaining today is at least (kWh)",
+              "base_soc": "Battery base level (%) – below it only the battery charges",
+              "day_target_soc": "Battery daily target by end of solar time (%)",
+              "house_kwh": "Expected house consumption until evening (kWh)",
+              "batt_kwh": "Usable battery capacity (kWh)",
+              "solar_end_hour": "End of solar time (hour of day)"
+            },
+            "data_description": {
+              "plan_enabled": "On = forecast plan: the battery is preferred up to the base level, the car charges with the surplus. Off = simple surplus control.",
+              "pv_forecast_entity": "Sensor with the expected PV energy until evening (kWh), e.g. from Solcast. Decides whether the battery reaches its daily target.",
+              "forecast_min_kwh": "Minimum expected PV energy (kWh) from which the plan gives surplus to the car. Default 8 kWh.",
+              "base_soc": "Base level of the house battery in %. Below it only the battery charges, the car gets nothing (battery protection). Default 35 %.",
+              "day_target_soc": "Target of the house battery in % by the end of solar time. Default 95 %.",
+              "house_kwh": "Expected house consumption until evening (kWh), subtracted from the forecast. With “Automatic values” it is learned from history.",
+              "batt_kwh": "Usable capacity of the house battery in kWh (default 10.24).",
+              "solar_end_hour": "Hour of the end of solar time. With “Automatic values” it is derived from sunset. Default 18."
+            }
+          },
+          "advanced": {
+            "name": "Advanced",
+            "data": {
+              "scan_interval_s": "Advanced: measurement and control interval (s)"
+            },
+            "data_description": {
+              "scan_interval_s": "Interval of measurement and control in seconds (2 to 300, default 10). Shorter reacts faster but costs more load."
+            }
+          }
         }
       }
     },
@@ -65,51 +158,144 @@
       "init": {
         "title": "EV Home Charging",
         "description": "All sources are freely selectable entities.",
-        "data": {
-          "charger_power_entity": "Charger power (W/kW)",
-          "charger_meter_entity": "Charger total energy meter (increasing, kWh/Wh)",
-          "charger_status_entity": "Charger connector status (optional)",
-          "end_states": "Status values that end a session (comma separated)",
-          "grid_power_entity": "Grid power at the house connection",
-          "grid_positive": "Grid power sign",
-          "battery_power_entity": "Battery power (optional)",
-          "battery_positive": "Battery power sign",
-          "pv_power_entity": "PV power (optional, display only)",
-          "grid_price_entity": "Grid price entity (EUR/kWh or ct/kWh)",
-          "grid_price_fixed": "Fixed grid price (EUR/kWh) if no entity",
-          "feedin_price_entity": "Feed-in price entity",
-          "feedin_price_fixed": "Fixed feed-in price (EUR/kWh) if no entity",
-          "battery_price_entity": "Battery valuation entity (optional, default = feed-in price)",
-          "battery_price_fixed": "Fixed battery valuation (EUR/kWh, optional)",
-          "min_charge_w": "Minimum charging power to count as charging (W)",
-          "idle_timeout_min": "Idle timeout before a session ends (min)",
-          "battery_soc_entity": "Battery state of charge (%) – enables the controller",
-          "car_connected_states": "Status values meaning “car plugged in”",
-          "p14a_entity": "§14a lock (binary_sensor, optional)",
-          "reference_amps_entity": "Reference limit set by another system (optional)",
-          "limit_entity": "Current limit entity (number, A) – required for control",
-          "charge_switch_entity": "Charge release switch (start charging)",
-          "power_switch_entity": "Wallbox power switch (optional, e.g. Shelly)",
-          "car_soc_entity": "Car state of charge (%) – for Direct up to target",
-          "target_soc": "Target state of charge (%)",
-          "scan_interval_s": "Advanced: measurement and control interval (s)",
-          "pv_forecast_entity": "PV forecast: remaining yield today (kWh)",
-          "forecast_min_kwh": "Start only if forecast remaining today is at least (kWh)",
-          "plan_enabled": "Forecast plan (base level, daily target, forecast) instead of classic thresholds",
-          "base_soc": "Battery base level (%) – below it only the battery charges",
-          "day_target_soc": "Battery daily target by end of solar time (%)",
-          "house_kwh": "Expected house consumption until evening (kWh)",
-          "batt_kwh": "Usable battery capacity (kWh)",
-          "solar_end_hour": "End of solar time (hour of day)",
-          "window_start": "Time window start (grid charging)",
-          "window_end": "Time window end",
-          "window_amps": "Charge current in the time window (A)",
-          "priority_entities": "Priority consumers (on = car waits before starting)",
-          "car_image_entity": "Car picture (optional, for the panel)",
-          "control_active": "Charge control active (otherwise observe only)",
-          "image_upload": "Upload car image",
-          "image_remove": "Remove uploaded image",
-          "car_name": "Name of the vehicle (only without Drive Energy Doc; its vehicles are used otherwise)"
+        "sections": {
+          "wallbox": {
+            "name": "Wallbox",
+            "data": {
+              "charger_power_entity": "Charger power (W/kW)",
+              "charger_meter_entity": "Charger total energy meter (increasing, kWh/Wh)",
+              "charger_status_entity": "Charger connector status (optional)",
+              "end_states": "Status values that end a session (comma separated)",
+              "car_connected_states": "Status values meaning “car plugged in”",
+              "limit_entity": "Current limit entity (number, A) – required for control",
+              "charge_switch_entity": "Charge release switch (start charging)",
+              "power_switch_entity": "Wallbox power switch (optional, e.g. Shelly)",
+              "reference_amps_entity": "Reference limit set by another system (optional)",
+              "min_charge_w": "Minimum charging power to count as charging (W)",
+              "idle_timeout_min": "Idle timeout before a session ends (min)"
+            },
+            "data_description": {
+              "charger_power_entity": "Sensor with the wallbox's current charging power (W or kW). With OCPP e.g. “Power Active Import”. Required: without it there are no sessions.",
+              "charger_meter_entity": "Total energy counter of the wallbox (kWh or Wh) that only increases. With OCPP “Energy Active Import Register”. The energy of each session is calculated from it.",
+              "charger_status_entity": "Connector status of the wallbox (OCPP: “Status Connector”). Tells whether a car is plugged in and when a session ends. Without it only the charging power counts.",
+              "end_states": "Status values that end a session immediately (comma separated, lower case). Default: available, unavailable, faulted, finishing.",
+              "car_connected_states": "Status values that mean a car is plugged in (comma separated, lower case). Default: preparing, charging, suspendedev, suspendedevse, finishing. Vehicle detection and control depend on it.",
+              "limit_entity": "Number entity that sets the maximum charging current in amps (OCPP: “Maximum Current”). Without it the integration never controls, it only observes.",
+              "charge_switch_entity": "Switch that allows or stops charging (OCPP: “Charge Control”). Optional, used when pausing and resuming.",
+              "power_switch_entity": "Switch that cuts the wallbox from power (e.g. Shelly). Optional. Switched off after a longer pause.",
+              "reference_amps_entity": "Optional comparison value in amps (e.g. from an old controller). The controller logs when it would permanently decide differently. Has no effect on charging.",
+              "min_charge_w": "From this power (W) the wallbox counts as charging. Below it is idle. Default 50 W.",
+              "idle_timeout_min": "After this many minutes without charging the session ends automatically, even if the status still says plugged in. Default 30 min."
+            }
+          },
+          "house": {
+            "name": "House: grid, PV, battery",
+            "data": {
+              "grid_power_entity": "Grid power at the house connection",
+              "grid_positive": "Grid power sign",
+              "pv_power_entity": "PV power (optional, display only)",
+              "battery_power_entity": "Battery power (optional)",
+              "battery_positive": "Battery power sign",
+              "battery_soc_entity": "Battery state of charge (%) – enables the controller",
+              "p14a_entity": "§14a lock (binary_sensor, optional)",
+              "priority_entities": "Priority consumers (on = car waits before starting)"
+            },
+            "data_description": {
+              "grid_power_entity": "Sensor with the grid power at the house connection (W or kW). Required: it determines how much PV, battery and grid flows into the wallbox.",
+              "grid_positive": "Sign of the grid power: “import” = positive when drawing from the grid, “export” = positive when feeding in. Check it at a moment with known draw.",
+              "pv_power_entity": "Sensor with the PV power (W or kW). Optional, used for surplus and display.",
+              "battery_power_entity": "Sensor with the battery power (W or kW). Optional. Without it the battery is treated as not present.",
+              "battery_positive": "Sign of the battery power: “discharge” = positive when discharging, “charge” = positive when charging.",
+              "battery_soc_entity": "State of charge of the house battery in %. Optional, for battery protection (base level) and the forecast.",
+              "p14a_entity": "Binary sensor that reports a grid operator curtailment under §14a EnWG. When on, the charging current is limited. Optional.",
+              "priority_entities": "Entities that take priority over charging (e.g. stove, heat pump). When on, the power for the wallbox is limited. Multiple selection."
+            }
+          },
+          "prices": {
+            "name": "Prices",
+            "data": {
+              "grid_price_entity": "Grid price entity (EUR/kWh or ct/kWh)",
+              "grid_price_fixed": "Fixed grid price (EUR/kWh) if no entity",
+              "feedin_price_entity": "Feed-in price entity",
+              "feedin_price_fixed": "Fixed feed-in price (EUR/kWh) if no entity",
+              "battery_price_entity": "Battery valuation entity (optional, default = feed-in price)",
+              "battery_price_fixed": "Fixed battery valuation (EUR/kWh, optional)"
+            },
+            "data_description": {
+              "grid_price_entity": "Entity with the grid price (EUR/kWh or ct/kWh). Takes priority over the fixed price below.",
+              "grid_price_fixed": "Fixed grid price in EUR/kWh, used if no entity is set or it fails.",
+              "feedin_price_entity": "Entity with the feed-in tariff (EUR/kWh or ct/kWh). Values the PV share of a charge (lost feed-in).",
+              "feedin_price_fixed": "Fixed feed-in tariff in EUR/kWh, used if no entity is set.",
+              "battery_price_entity": "Entity with the value of one kWh from the battery. Optional. Without it the feed-in price is used.",
+              "battery_price_fixed": "Fixed value of one kWh from the battery in EUR/kWh. Optional. Without it the feed-in price is used."
+            }
+          },
+          "car": {
+            "name": "Car (only without Drive Energy Doc)",
+            "data": {
+              "car_name": "Name of the vehicle (only without Drive Energy Doc; its vehicles are used otherwise)",
+              "car_soc_entity": "Car state of charge (%) – for Direct up to target",
+              "car_image_entity": "Car picture (optional, for the panel)",
+              "image_upload": "Upload car image",
+              "image_remove": "Remove uploaded image"
+            },
+            "data_description": {
+              "car_name": "Name of your vehicle. Only asked if Drive Energy Doc has no electric vehicle. Otherwise its vehicles are used.",
+              "car_soc_entity": "State of charge of the car in %. For mode “Direct” up to the target and for “car full”. Only without Drive Energy Doc.",
+              "car_image_entity": "Image entity of the car for the panel. Optional, only without Drive Energy Doc. An uploaded picture takes priority.",
+              "image_upload": "Upload your own vehicle picture (stored resized). Takes priority over the image entity.",
+              "image_remove": "Removes the uploaded picture on save."
+            }
+          },
+          "control": {
+            "name": "Control and time window",
+            "data": {
+              "control_active": "Charge control active (otherwise observe only)",
+              "target_soc": "Target state of charge (%)",
+              "window_start": "Time window start (grid charging)",
+              "window_end": "Time window end",
+              "window_amps": "Charge current in the time window (A)"
+            },
+            "data_description": {
+              "control_active": "Off = observe only, nothing is controlled. On = the integration sets charging current and switches itself. Can be toggled temporarily in the panel.",
+              "target_soc": "Charging target in % of the car. With Direct and the schedule, charging stops there. Also adjustable on the overview.",
+              "window_start": "Start of the time window for charging from the grid (mode “Schedule”), also across midnight. Also adjustable in the panel.",
+              "window_end": "End of the time window. Without start and end no time window is active.",
+              "window_amps": "Charging current in the time window in amps (6 to 20, default 10)."
+            }
+          },
+          "plan": {
+            "name": "Forecast and plan",
+            "data": {
+              "plan_enabled": "Forecast plan (base level, daily target, forecast) instead of classic thresholds",
+              "pv_forecast_entity": "PV forecast: remaining yield today (kWh)",
+              "forecast_min_kwh": "Start only if forecast remaining today is at least (kWh)",
+              "base_soc": "Battery base level (%) – below it only the battery charges",
+              "day_target_soc": "Battery daily target by end of solar time (%)",
+              "house_kwh": "Expected house consumption until evening (kWh)",
+              "batt_kwh": "Usable battery capacity (kWh)",
+              "solar_end_hour": "End of solar time (hour of day)"
+            },
+            "data_description": {
+              "plan_enabled": "On = forecast plan: the battery is preferred up to the base level, the car charges with the surplus. Off = simple surplus control.",
+              "pv_forecast_entity": "Sensor with the expected PV energy until evening (kWh), e.g. from Solcast. Decides whether the battery reaches its daily target.",
+              "forecast_min_kwh": "Minimum expected PV energy (kWh) from which the plan gives surplus to the car. Default 8 kWh.",
+              "base_soc": "Base level of the house battery in %. Below it only the battery charges, the car gets nothing (battery protection). Default 35 %.",
+              "day_target_soc": "Target of the house battery in % by the end of solar time. Default 95 %.",
+              "house_kwh": "Expected house consumption until evening (kWh), subtracted from the forecast. With “Automatic values” it is learned from history.",
+              "batt_kwh": "Usable capacity of the house battery in kWh (default 10.24).",
+              "solar_end_hour": "Hour of the end of solar time. With “Automatic values” it is derived from sunset. Default 18."
+            }
+          },
+          "advanced": {
+            "name": "Advanced",
+            "data": {
+              "scan_interval_s": "Advanced: measurement and control interval (s)"
+            },
+            "data_description": {
+              "scan_interval_s": "Interval of measurement and control in seconds (2 to 300, default 10). Shorter reacts faster but costs more load."
+            }
+          }
         }
       }
     },

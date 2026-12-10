@@ -322,6 +322,10 @@ class EvHomeChargingPanel extends HTMLElement {
       this._call('select', 'select_option', { entity_id: this._ids[c.dataset.select], option: c.value })));
     sr.querySelectorAll('[data-sw]').forEach((c) => c.addEventListener('change', () =>
       this._call('switch', c.checked ? 'turn_on' : 'turn_off', { entity_id: this._ids[c.dataset.sw] })));
+    sr.querySelector('[data-book]')?.addEventListener('click', (e) => {
+      history.pushState(null, '', `/drive-energy-doc?vehicle=${encodeURIComponent(e.currentTarget.dataset.book)}`);
+      window.dispatchEvent(new CustomEvent('location-changed'));
+    });
     sr.querySelector('[data-wb]')?.addEventListener('click', () => {
       const id = (ca.sources || {}).power_switch;
       if (id) this._call('homeassistant', 'toggle', { entity_id: id });
@@ -330,6 +334,13 @@ class EvHomeChargingPanel extends HTMLElement {
       const k = b2.dataset.flag, now = b2.classList.contains('sel');
       b2.classList.toggle('sel', !now); b2.querySelector('small').textContent = now ? 'Aus' : 'An';   // sofort sichtbar
       this._call('switch', now ? 'turn_off' : 'turn_on', { entity_id: this._ids['mode_' + k] });
+      this._lastRender = 0; this._lastHtml = null;
+    }));
+    sr.querySelectorAll('[data-tsoc]').forEach((b2) => b2.addEventListener('click', () => {
+      const tv = sr.querySelector('.tv');
+      const v = Math.min(100, Math.max(10, (Number(tv.textContent) || 80) + Number(b2.dataset.tsoc)));
+      tv.textContent = v;   // sofort sichtbar
+      this._call('number', 'set_value', { entity_id: this._ids.target_soc, value: v });
       this._lastRender = 0; this._lastHtml = null;
     }));
     sr.querySelectorAll('[data-amps]').forEach((b2) => b2.addEventListener('click', () => {
@@ -381,9 +392,9 @@ class EvHomeChargingPanel extends HTMLElement {
     const tile = (k, label, icon, c) => `<button class="tile ${on(k) ? 'sel' : ''}" style="--c:${c}" data-flag="${k}" aria-pressed="${on(k)}"><span class="ti">${icon}</span><b>${label}</b><small>${on(k) ? 'An' : 'Aus'}</small></button>`;
     return `
       <section class="hero" style="--c:${col}">
-        <div class="hero-top"><span class="pill">${esc(pill)}</span>${wbSw ? `<button class="mini ${wbSw.state === 'on' ? 'sel' : ''}" data-wb="1"><ha-icon icon="mdi:power-plug-outline"></ha-icon> Wallbox ${wbSw.state === 'on' ? 'an' : 'aus'}</button>` : ''}</div>
+        <div class="hero-top"><span class="pill">${esc(pill)}</span>${src.vehicle_book ? `<button class="book" data-book="${esc(src.vehicle_book)}"><ha-icon icon="mdi:book-open-variant"></ha-icon> Ladebuch</button>` : ''}${wbSw ? `<button class="mini ${wbSw.state === 'on' ? 'sel' : ''}" data-wb="1"><ha-icon icon="mdi:power-plug-outline"></ha-icon> Wallbox ${wbSw.state === 'on' ? 'an' : 'aus'}</button>` : ''}</div>
         <div class="hero-main">${this._ring(car, target, col)}
-          <div class="hero-txt"><div class="car-name">${esc(name)}</div><div class="car-sub">Ziel ${fmt(target)} %${esc(vwhy)}</div>${img ? `<img src="${esc(img)}" alt="">` : ''}</div></div>
+          <div class="hero-txt"><div class="car-name">${esc(name)}</div><div class="car-sub">Ziel <button class="stp" data-tsoc="-5" aria-label="Ladeziel senken">−</button><b class="tv">${fmt(target)}</b> %<button class="stp" data-tsoc="5" aria-label="Ladeziel erhöhen">+</button>${esc(vwhy)}</div>${img ? `<img src="${esc(img)}" alt="">` : ''}</div></div>
         <div class="statusline">${esc(this._v('status') || '–')}</div>
       </section>
 
@@ -478,11 +489,13 @@ h2{font-size:17px;font-weight:600;margin:20px 2px 10px}h3{font-size:16px;font-we
 
 .hero{border-radius:28px;padding:16px 18px 18px;margin-bottom:12px;background:linear-gradient(155deg,color-mix(in srgb,var(--c) 32%,var(--card-background-color)),var(--card-background-color) 75%);box-shadow:var(--ha-card-box-shadow,0 2px 8px rgba(0,0,0,.14))}
 .hero-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.book{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;font-size:15px;font-weight:600;border-radius:999px;border:0;cursor:pointer;color:var(--text-primary-color,#fff);background:linear-gradient(135deg,var(--primary-color),color-mix(in srgb,var(--primary-color) 70%,#000));box-shadow:0 2px 8px rgba(0,0,0,.25);transition:transform .15s,box-shadow .15s}.book:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,0,0,.3)}.book ha-icon{--mdc-icon-size:22px}
 .pill{background:color-mix(in srgb,var(--c) 22%,transparent);color:var(--c);border:1px solid color-mix(in srgb,var(--c) 55%,transparent);padding:6px 14px;border-radius:999px;font-weight:700;font-size:14px}
 .mini{padding:6px 12px;font-size:13px;border-radius:999px}.mini.sel{background:var(--primary-color);color:var(--text-primary-color,#fff);border-color:var(--primary-color)}
 .hero-main{display:flex;align-items:center;gap:16px;margin:10px 0 6px}
 .ring{width:150px;height:150px;flex:0 0 auto}.rb{fill:none;stroke:rgba(127,127,127,.22);stroke-width:12}.rf{fill:none;stroke-width:12;stroke-linecap:round;transition:stroke-dasharray .6s}
 .rt{stroke:var(--primary-text-color);stroke-width:3;stroke-linecap:round}.rv{font-size:38px;font-weight:700;fill:var(--primary-text-color)}.ru{font-size:18px;opacity:.7}
+.stp{width:26px;height:26px;margin:0 6px;border-radius:50%;border:1px solid var(--divider-color);background:var(--card-background-color);color:var(--primary-text-color);font-size:16px;line-height:1;cursor:pointer;padding:0}.tv{display:inline-block;min-width:2ch;text-align:center}
 .hero-txt{min-width:0;flex:1}.car-name{font-size:20px;font-weight:600}.car-sub{color:var(--secondary-text-color);font-size:14px;margin-top:2px}
 .hero-txt img{max-width:100%;max-height:90px;object-fit:contain;margin-top:8px}
 .statusline{font-size:17px;font-weight:500;line-height:1.35;margin-top:6px}
