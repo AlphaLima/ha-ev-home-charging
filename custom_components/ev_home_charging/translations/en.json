@@ -43,7 +43,12 @@
           "window_start": "Time window start (grid charging)",
           "window_end": "Time window end",
           "window_amps": "Charge current in the time window (A)",
-          "priority_entities": "Priority consumers (on = car waits before starting)"
+          "priority_entities": "Priority consumers (on = car waits before starting)",
+          "car_image_entity": "Car picture (optional, for the panel)",
+          "control_active": "Charge control active (otherwise observe only)",
+          "image_upload": "Upload car image",
+          "image_remove": "Remove uploaded image",
+          "car_name": "Name of the vehicle (only without Drive Energy Doc; its vehicles are used otherwise)"
         }
       }
     },
@@ -99,7 +104,12 @@
           "window_start": "Time window start (grid charging)",
           "window_end": "Time window end",
           "window_amps": "Charge current in the time window (A)",
-          "priority_entities": "Priority consumers (on = car waits before starting)"
+          "priority_entities": "Priority consumers (on = car waits before starting)",
+          "car_image_entity": "Car picture (optional, for the panel)",
+          "control_active": "Charge control active (otherwise observe only)",
+          "image_upload": "Upload car image",
+          "image_remove": "Remove uploaded image",
+          "car_name": "Name of the vehicle (only without Drive Energy Doc; its vehicles are used otherwise)"
         }
       }
     },
@@ -190,25 +200,67 @@
       },
       "status": {
         "name": "Status"
+      },
+      "vehicle": {
+        "name": "Vehicle"
       }
     },
     "switch": {
       "control_active": {
         "name": "Charge control active"
+      },
+      "mode_solar": {
+        "name": "Solar (PV surplus only)"
+      },
+      "mode_direct": {
+        "name": "Direct (charge now)"
+      },
+      "mode_timed": {
+        "name": "Schedule (time window)"
+      },
+      "auto_values": {
+        "name": "Determine values automatically"
       }
     },
     "number": {
       "direct_amps": {
         "name": "Direct charging current"
+      },
+      "target_soc": {
+        "name": "Car target state of charge"
+      },
+      "window_amps": {
+        "name": "Time window current"
+      },
+      "base_soc": {
+        "name": "Battery base level"
+      },
+      "day_target_soc": {
+        "name": "Battery daily target"
+      },
+      "house_kwh": {
+        "name": "House use until evening"
+      },
+      "solar_end_hour": {
+        "name": "End of solar time"
+      },
+      "forecast_min_kwh": {
+        "name": "Forecast minimum (classic)"
+      }
+    },
+    "time": {
+      "window_start": {
+        "name": "Time window start"
+      },
+      "window_end": {
+        "name": "Time window end"
       }
     },
     "select": {
-      "charge_mode": {
-        "name": "Charge mode",
+      "vehicle_select": {
+        "name": "Vehicle (automatic or manual)",
         "state": {
-          "off": "Off",
-          "solar": "Solar (surplus)",
-          "direct": "Direct"
+          "auto": "Automatic"
         }
       }
     }

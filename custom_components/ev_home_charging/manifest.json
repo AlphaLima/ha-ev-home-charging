@@ -12,6 +12,8 @@
     "panel_custom"
   ],
   "after_dependencies": [
+    "drive_energy_doc",
+    "file_upload",
     "logbook"
   ],
   "requirements": [],

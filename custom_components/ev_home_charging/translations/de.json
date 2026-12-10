@@ -43,7 +43,12 @@
           "window_start": "Zeitfenster Beginn (Zeitladen aus dem Netz)",
           "window_end": "Zeitfenster Ende",
           "window_amps": "Ladestrom im Zeitfenster (A)",
-          "priority_entities": "Verbraucher mit Vorrang (an = Auto wartet mit dem Start)"
+          "priority_entities": "Verbraucher mit Vorrang (an = Auto wartet mit dem Start)",
+          "car_image_entity": "Bild des Autos (optional, für das Panel)",
+          "control_active": "Ladesteuerung aktiv (sonst nur beobachten)",
+          "image_upload": "Fahrzeugbild hochladen (hat Vorrang vor der Bild-Entität)",
+          "image_remove": "Hochgeladenes Bild entfernen",
+          "car_name": "Name des Fahrzeugs (nur ohne Drive Energy Doc; sonst gelten dessen Fahrzeuge)"
         }
       }
     },
@@ -99,7 +104,12 @@
           "window_start": "Zeitfenster Beginn (Zeitladen aus dem Netz)",
           "window_end": "Zeitfenster Ende",
           "window_amps": "Ladestrom im Zeitfenster (A)",
-          "priority_entities": "Verbraucher mit Vorrang (an = Auto wartet mit dem Start)"
+          "priority_entities": "Verbraucher mit Vorrang (an = Auto wartet mit dem Start)",
+          "car_image_entity": "Bild des Autos (optional, für das Panel)",
+          "control_active": "Ladesteuerung aktiv (sonst nur beobachten)",
+          "image_upload": "Fahrzeugbild hochladen (hat Vorrang vor der Bild-Entität)",
+          "image_remove": "Hochgeladenes Bild entfernen",
+          "car_name": "Name des Fahrzeugs (nur ohne Drive Energy Doc; sonst gelten dessen Fahrzeuge)"
         }
       }
     },
@@ -190,25 +200,67 @@
       },
       "status": {
         "name": "Status"
+      },
+      "vehicle": {
+        "name": "Fahrzeug"
       }
     },
     "switch": {
       "control_active": {
         "name": "Ladesteuerung aktiv"
+      },
+      "mode_solar": {
+        "name": "Solar (nur Überschuss)"
+      },
+      "mode_direct": {
+        "name": "Direkt (sofort laden)"
+      },
+      "mode_timed": {
+        "name": "Zeitplan (Zeitfenster)"
+      },
+      "auto_values": {
+        "name": "Werte automatisch ermitteln"
       }
     },
     "number": {
       "direct_amps": {
         "name": "Direkt-Ladestrom"
+      },
+      "target_soc": {
+        "name": "Ziel-Ladestand Auto"
+      },
+      "window_amps": {
+        "name": "Ladestrom im Zeitfenster"
+      },
+      "base_soc": {
+        "name": "Akku-Sockel"
+      },
+      "day_target_soc": {
+        "name": "Akku-Tagesziel"
+      },
+      "house_kwh": {
+        "name": "Hausverbrauch bis Abend"
+      },
+      "solar_end_hour": {
+        "name": "Ende der Solarzeit"
+      },
+      "forecast_min_kwh": {
+        "name": "Prognose-Minimum (klassisch)"
+      }
+    },
+    "time": {
+      "window_start": {
+        "name": "Zeitfenster Beginn"
+      },
+      "window_end": {
+        "name": "Zeitfenster Ende"
       }
     },
     "select": {
-      "charge_mode": {
-        "name": "Lademodus",
+      "vehicle_select": {
+        "name": "Fahrzeug (automatisch oder von Hand)",
         "state": {
-          "off": "Aus",
-          "solar": "Solar (Überschuss)",
-          "direct": "Direkt"
+          "auto": "Automatisch"
         }
       }
     }

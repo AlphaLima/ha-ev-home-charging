@@ -113,6 +113,11 @@ SENSORS: tuple[EvHomeChargingSensorDescription, ...] = (
         value_fn=lambda d: d.get("status"),
         attr_fn=lambda d: {"control_active": d["control"]["active"], "mode": d["control"]["mode"]},
     ),
+    EvHomeChargingSensorDescription(
+        key="vehicle", translation_key="vehicle",
+        value_fn=lambda d: (d.get("vehicle") or {}).get("name") or "unbekannt",
+        attr_fn=lambda d: {"reason": (d.get("vehicle") or {}).get("reason"), "vehicles": (d.get("vehicle") or {}).get("names")},
+    ),
     # Logbuch (Einträge stehen zusätzlich im HA-Logbuch)
     EvHomeChargingSensorDescription(
         key="last_entry", translation_key="last_entry",
@@ -136,6 +141,7 @@ SENSORS: tuple[EvHomeChargingSensorDescription, ...] = (
             "reason": x["decision"].reason, "wallbox_on": x["decision"].wallbox_on,
             "wallbox_off": x["decision"].wallbox_off, "wb_state": x["wb_state"],
             "surplus_w": x["surplus_w"], "reference_a": x["reference_a"],
+            "plan": x.get("plan"), "sources": x.get("sources"),
         }) or {},
     ),
     EvHomeChargingSensorDescription(

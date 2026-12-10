@@ -1,4 +1,6 @@
-# Schnittstelle EV Home Charging → Drive Energy Doc (Entwurf)
+# Schnittstelle EV Home Charging → Drive Energy Doc
+
+**Umgesetzt (DED ≥ nächste Version, Stand 10.12.2026):** kein Dienst, sondern DED hört auf das Ereignis `ev_home_charging_session_finished` und bucht die Heimladung beim erkannten Fahrzeug (Feld `vehicle`; bei nur einem Elektrofahrzeug ohne Namen). Doppelte Sitzungen erkennt DED an `id`, eine schon per Ladestand erkannte Ladung wird zusammengeführt. Der Entwurf mit dem Dienst `add_station_receipt` unten ist überholt.
 
 Stufe 2. Nur ein Vorschlag, DED hat diesen Dienst noch nicht. EV Home Charging kennt kein Fahrzeug, DED kennt die Wallbox nicht.
 

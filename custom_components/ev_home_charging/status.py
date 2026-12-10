@@ -62,6 +62,12 @@ def status_line(i: StatusInput) -> str:
         return "§14a-Sperre – max. 6 A, kein Start"
     if i.mode == "direct":
         return _direct(i)
+    if i.mode == "timed":
+        if i.dmode == "timed":
+            return (f"Lädt im Zeitfenster mit {i.amps} A aus dem Netz"
+                    f"{f' (bis {i.window_end})' if i.window_end else ''}")
+        win = f" ({i.window_start}–{i.window_end})" if i.window_start and i.window_end else " (kein Zeitfenster gesetzt)"
+        return f"Zeitplan – wartet auf das Zeitfenster{win}"
     return _solar(i)
 
 

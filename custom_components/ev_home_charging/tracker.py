@@ -50,6 +50,7 @@ class Session:
     charge_s: float = 0.0
     max_w: float = 0.0
     close_reason: str = ""
+    vehicle: str = ""          # erkanntes Fahrzeug (Name)
 
     # ── abgeleitete Werte ──
     @property
@@ -122,6 +123,7 @@ class Session:
             "max_power_w": round(self.max_w),
             "charging_s": round(self.charge_s),
             "close_reason": self.close_reason,
+            "vehicle": self.vehicle,
         }
 
 

@@ -9,7 +9,7 @@ from .calc import (
 )
 
 DOMAIN = "ev_home_charging"
-PLATFORMS = ["sensor", "switch", "select", "number"]
+PLATFORMS = ["sensor", "switch", "select", "number", "time"]
 STORAGE_VERSION = 1
 SCAN_INTERVAL_S = 10           # Vorgabe, einstellbar (erweiterte Option)
 MIN_SCAN_INTERVAL_S = 2
@@ -52,6 +52,7 @@ CONF_CHARGE_SWITCH = "charge_switch_entity"      # switch: Ladevorgang freigeben
 CONF_POWER_SWITCH = "power_switch_entity"        # switch: Netzschalter der Wallbox (z. B. Shelly), optional
 CONF_CAR_SOC = "car_soc_entity"                  # Ladestand des Autos in %, für „Direkt“ bis Ziel
 CONF_TARGET_SOC = "target_soc"                   # Ziel in %
+CONF_CAR_IMAGE = "car_image_entity"             # Bild des Autos (image-Entität) für das Panel
 CONF_PV_FORECAST = "pv_forecast_entity"          # PV-Prognose: Restertrag heute (kWh), z. B. Solcast
 CONF_FORECAST_MIN_KWH = "forecast_min_kwh"       # Start nur, wenn heute noch mindestens so viel erwartet wird
 
@@ -63,6 +64,20 @@ DEFAULT_END_STATES = "available,unavailable,faulted,finishing"
 DEFAULT_CAR_CONNECTED_STATES = "preparing,charging,suspendedev,suspendedevse,finishing"
 DEFAULT_TARGET_SOC = 80
 DEFAULT_FORECAST_MIN_KWH = 8.0
+# Zur Laufzeit einstellbar (Entitäten); Vorgabe aus der Konfiguration. key -> (Konfig-Schlüssel, Vorgabe, min, max, Schritt, Einheit)
+SETTING_NUMBERS = {
+    "target_soc": ("target_soc", 80, 10, 100, 1, "%"),
+    "window_amps": ("window_amps", 10, 6, 20, 1, "A"),
+    "base_soc": ("base_soc", 35, 0, 90, 1, "%"),
+    "day_target_soc": ("day_target_soc", 95, 50, 100, 1, "%"),
+    "house_kwh": ("house_kwh", 5.0, 0, 50, 0.5, "kWh"),
+    "solar_end_hour": ("solar_end_hour", 18, 12, 23, 1, "h"),
+    "forecast_min_kwh": ("forecast_min_kwh", 8.0, 0, 100, 0.5, "kWh"),
+}
+SETTING_TIMES = ("window_start", "window_end")
+CONF_CAR_IMAGE_FILE = "car_image_file"            # hochgeladenes Fahrzeugbild (Dateiname)
+CONF_CAR_NAME = "car_name"                       # Name des eigenen Fahrzeugs (ohne Drive Energy Doc)
+CONF_CONTROL_ACTIVE = "control_active"             # Ladesteuerung aktiv (sonst nur beobachten)
 CONF_PLAN = "plan_enabled"                       # Prognose-Plan statt klassischer Schwellen
 CONF_BASE_SOC = "base_soc"
 CONF_DAY_TARGET_SOC = "day_target_soc"
@@ -80,7 +95,7 @@ DEFAULT_BATT_KWH = 10.24
 DEFAULT_SOLAR_END_HOUR = 18
 DEFAULT_WINDOW_AMPS = 10
 DEFAULT_DIRECT_AMPS = 16
-MODES = ["off", "solar", "direct"]
+MODES = ["off", "timed", "solar", "direct"]
 DEFAULT_MIN_CHARGE_W = 50
 DEFAULT_IDLE_TIMEOUT_MIN = 30
 DEFAULT_GRID_PRICE = 0.32

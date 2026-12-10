@@ -15,7 +15,7 @@ SOURCE_SESSION = "Heimladen Sitzung"
 SOURCE_CONTROLLER = "Überschussregler (beobachtet)"
 SOURCE_CONTROL = "Ladesteuerung"
 
-MODE_NAMES = {"off": "Aus", "solar": "Solar (Überschuss)", "direct": "Direkt"}
+MODE_NAMES = {"off": "Aus", "timed": "Zeitplan", "solar": "Solar (Überschuss)", "direct": "Direkt"}
 
 AMPS_MIN_INTERVAL_S = 300       # Stromänderungen sonst höchstens alle 5 min
 DEVIATION_MIN_S = 300           # Abweichung zu Node-RED erst nach 5 min melden
@@ -35,6 +35,7 @@ MODE_TEXT = {
     "plan_soc_wait": "Warten: Akku füllen",
     "priority_wait": "Warten: Verbraucher mit Vorrang",
     "timed": "Laden im Zeitfenster",
+    "timed_wait": "Zeitplan: wartet auf Zeitfenster",
 }
 
 CLOSE_TEXT = {
@@ -79,7 +80,7 @@ def session_finished(s: dict[str, Any]) -> Entry:
     pv = round(s["sun_share"] * 100)
     akku = round((s["sun_share_incl_battery"] - s["sun_share"]) * 100)
     netz = max(0, 100 - pv - akku)
-    text = f"Ladung beendet: {_de(e)} kWh in {_duration(dur)}, {_de(s['cost_eur'])} €"
+    text = f"Ladung beendet{' (' + s['vehicle'] + ')' if s.get('vehicle') else ''}: {_de(e)} kWh in {_duration(dur)}, {_de(s['cost_eur'])} €"
     if s.get("avg_price_eur_kwh") is not None:
         text += f" ({_de(s['avg_price_eur_kwh'], 3)} €/kWh)"
     text += f" | ☀ {pv} % 🔋 {akku} % ⚡ {netz} %"

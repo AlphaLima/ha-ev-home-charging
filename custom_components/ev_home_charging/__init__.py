@@ -6,6 +6,7 @@ from homeassistant.core import HomeAssistant
 
 from .const import DOMAIN, PLATFORMS
 from .coordinator import EvHomeChargingCoordinator
+from .image import CarImageView
 from .panel import async_register_panel
 
 
@@ -17,6 +18,9 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     entry.async_on_unload(entry.add_update_listener(_async_reload))
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     await async_register_panel(hass)
+    if not hass.data.get(f"{DOMAIN}_view"):
+        hass.data[f"{DOMAIN}_view"] = True
+        hass.http.register_view(CarImageView)
     return True
 
 

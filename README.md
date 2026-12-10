@@ -14,7 +14,7 @@ Home Assistant integration for a "virtual home fuel station": it evaluates any w
 5. [Rules](#rules)
 6. [Logbook](#logbook)
 7. [Panel](#panel)
-8. [Switching over from another controller (e.g. Node-RED)](#switching-over)
+8. [Several vehicles](#several-vehicles)
 9. [Limits](#limits)
 10. [Development](#development)
 
@@ -53,6 +53,8 @@ Everything is selected from existing entities. Nothing is bound to a brand. The 
 | Expected house use until evening | no | number | kWh (default 5). Subtracted from the forecast. |
 | Usable battery capacity | no | number | kWh (default 10.24). |
 | End of solar time | no | number | Hour of day (default 18). |
+| Charge control active | no | switch | Off (default) = observe only. On = the integration sets current and start. Set here, not in the panel. |
+| Car image | no | image / upload | Image entity or an uploaded picture (upload wins; resized and stored in `config/ev_home_charging/images`). Shown in the panel. |
 | Time window start / end | no | time | Timed charging from the grid when solar delivers nothing (also over midnight). |
 | Time window current | no | number | A (default 10). |
 | Priority consumers | no | entities | binary_sensor / switch / input_boolean; while one is *on*, the car does not start (hot water, appliances). |
@@ -82,8 +84,8 @@ Device "EV Home Charging". Entity IDs depend on your language (examples are Germ
 | Regler-Strom (nur beobachten) | sensor, A | Decision of the controller, attributes with mode, reason, surplus |
 | Regler-Modus, Berechneter Überschuss, Regler-Abweichung | sensor | Controller details (disabled by default) |
 | Status | sensor, text | Plain-language status with current values, e.g. *Charging from surplus with 10 A (PV 5200 W)*, *Waiting for solar surplus (PV 800 W, start from 1500 W)*, *Bridging clouds – battery supplies (battery 84 %)*. Attributes `mode`, `control_active`. |
-| **Ladesteuerung aktiv / Charge control active** | switch | **Off = observe only (default).** On = the integration sets limit and start. Always starts **off** after a Home Assistant restart. |
-| **Lademodus / Charge mode** | select | `off`, `solar`, `direct` |
+| **Ladesteuerung aktiv / Charge control active** | switch | **Off = observe only (default).** On = the integration sets limit and start. The start value comes from the setting in *Configure* (default off). |
+| **Solar / Direct / Schedule** | 3 × switch | Independent switches. *Direct* wins over *Solar*, *Solar* over *Schedule*. All off = no charging. *Schedule* together with *Solar* only tops up from the grid what the sun does not deliver. |
 | Direkt-Ladestrom / Direct charging current | number, A | 6–20, used in mode `direct` |
 
 Event: `ev_home_charging_session_finished` after every session (id, start/end as Unix time, energy, shares, cost).
@@ -131,7 +133,7 @@ Surplus `S` = feed-in − grid draw + battery charging above the reserve − res
 - Start: `S` ≥ 2800 W for 5 min and battery ≥ minimum charge. Below the base level the car never starts and a running charge pauses.
 - Clouds: if `S` is below 6 A the battery supports at 6 A; pause after 10 min. After a pause the start rule applies again.
 - Priority consumers (entities *on*) block the start. Rank: house > battery base > priority consumers > car + battery > feed-in.
-- Timed charging: with a time window set, mode *Solar* charges from the grid at the window current when solar delivers nothing (car connected, car target not reached). Solar wins over the window.
+- Timed charging: with a time window set and the *Schedule* switch on, *Solar* charges from the grid at the window current when solar delivers nothing (car connected, car target not reached). Solar wins over the window.
 
 ### Modes
 - **Off:** nothing is charged; goes through `delay_off` (60 min) to switched off.
@@ -152,10 +154,14 @@ Surplus `S` = feed-in − grid draw + battery charging above the reserve − res
 Entries go to the Home Assistant logbook (`logbook.log`, linked to the *Session* entity) and to an own store (last 500). Logged: session start/end with energy, duration, cost and shares; controller mode changes with reason and live values; current changes (at most every 5 min); wallbox off; measurements lost/restored; deviation from the reference system (≥ 2 A for 5 min); control switched on/off, mode changes, every command sent.
 
 ## Panel
+Tabs: **Overview** (car card, mode tiles, time window and target settings), **Parameters** (plan values), **Charging plan** (battery SoC actual vs. plan with base level, minimum charge for the car start and daily target, estimated car start, forecast figures) and **Actual values** (PV, grid, battery, charging power, SoCs; 6/24/48 h from the recorder history).
+
 The integration registers a sidebar panel **Wallbox** (live power and split, mode buttons, control switch with a confirmation, direct current ±1 A, controller, sessions, logbook). An example standard dashboard is in `dashboards/ev_home_charging.yaml`.
 
-## Switching over
-Two controllers on one wallbox fight each other. Order: 1) set up with *Charge control active* off, 2) compare the logbook (reference limit) with the old system for several days, 3) stop the old controller **first**, 4) then switch *Charge control active* on. Keep the old flow as a fallback. Nothing in this integration switches the old system off.
+## Several vehicles
+Several cars can charge at one wallbox. **Vehicles are maintained in one place only:** if [Drive Energy Doc](https://github.com/AlphaLima/ha-drive-energy-doc) is installed, its electric vehicles (name, level sensor, image, plug and location sensors) are used. Without it, the single car from the form (*Name of the vehicle*, *Car level*, *Car image*) is used.
+
+The charging car is detected automatically, in this order: manual choice (select *Vehicle*), the level that rose since plugging in (at least 1 point and clearly more than the others), exactly one vehicle plugged in (plug sensor), exactly one vehicle at home (tracker). With two or more vehicles and no signal the car is *unknown*; the car level for the target is then not available. The manual choice is reset to automatic when the car is unplugged. If no car could be identified when a session ends (two or more vehicles), the session is held back and assigned as soon as one car's level has risen since plugging in (at most 6 hours, or until the next plug-in); only then the event is sent and Drive Energy Doc books it. The vehicle is stored with every session, shown in the log and sent in the event `ev_home_charging_session_finished` (field `vehicle`).
 
 ## Limits
 - Not tested in a real Home Assistant yet.
@@ -213,9 +219,11 @@ Alles wird aus vorhandenen Entitäten gewählt, nichts ist an eine Marke gebunde
 | Prognose-Plan | nein | Schalter | An (Vorgabe): Regeln mit Sockel / Tagesziel / Prognose (unten). Aus: klassische Schwellen (PV ≥ 1500 W, Prognose-Minimum, Akku-Schutz 50/55 %). |
 | Akku-Sockel | nein | Zahl | % (Vorgabe 35). Darunter lädt nur der Akku. |
 | Akku-Tagesziel | nein | Zahl | % (Vorgabe 95) bis Ende der Solarzeit. |
-| Erwarteter Hausverbrauch bis Abend | nein | Zahl | kWh (Vorgabe 5). Wird von der Prognose abgezogen. |
+| Erwarteter Hausverbrauch bis Abend | nein | Zahl | kWh (Vorgabe 5). Wird von der Prognose abgezogen. Nur Rückfall: Mit dem Schalter *Werte automatisch ermitteln* (Vorgabe an) lernt die Integration den Verbrauch des Hauses ohne Auto je Stunde (Werktag/Wochenende, gleitendes Mittel) und nutzt den gelernten Wert, sobald jede Stunde bis zum Abend mindestens 2 Tage gesehen wurde. |
 | Nutzbare Akku-Kapazität | nein | Zahl | kWh (Vorgabe 10,24). |
-| Ende der Solarzeit | nein | Zahl | Uhrzeit, volle Stunde (Vorgabe 18). |
+| Ende der Solarzeit | nein | Zahl | Uhrzeit, volle Stunde (Vorgabe 18). Rückfall: Mit *Werte automatisch ermitteln* gilt Sonnenuntergang (`sun.sun`) minus 1 h. |
+| Ladesteuerung aktiv | nein | Schalter | Aus (Vorgabe) = nur beobachten. An = die Integration setzt Ladestrom und Start. Wird hier eingestellt, nicht im Panel. |
+| Fahrzeugbild | nein | Bild / Upload | Bild-Entität oder hochgeladenes Bild (Upload hat Vorrang; wird verkleinert unter `config/ev_home_charging/images` gespeichert). Erscheint im Panel. |
 | Zeitfenster Beginn / Ende | nein | Zeit | Zeitladen aus dem Netz, wenn Solar nichts liefert (auch über Mitternacht). |
 | Ladestrom im Zeitfenster | nein | Zahl | A (Vorgabe 10). |
 | Verbraucher mit Vorrang | nein | Entitäten | binary_sensor / switch / input_boolean; solange einer *an* ist, startet das Auto nicht (Warmwasser, Geräte). |
@@ -245,8 +253,8 @@ Gerät „EV Home Charging“. Entity-IDs hängen von der Sprache ab.
 | Regler-Strom (nur beobachten) | sensor, A | Entscheidung des Reglers, Attribute mit Modus, Begründung, Überschuss |
 | Regler-Modus, Berechneter Überschuss, Regler-Abweichung | sensor | Reglerdetails (standardmäßig deaktiviert) |
 | Status | sensor, Text | Verständlicher Status mit aktuellen Werten, z. B. *Lädt aus Überschuss mit 10 A (PV 5200 W)*, *Wartet auf Solarüberschuss (PV 800 W, Start ab 1500 W)*, *Überbrückt Wolken – Akku speist (Akku 84 %)*. Attribute `mode`, `control_active`. |
-| **Ladesteuerung aktiv** | switch | **Aus = nur beobachten (Vorgabe).** Ein = die Integration setzt Limit und Start. Startet nach jedem HA-Neustart **aus**. |
-| **Lademodus** | select | `off`, `solar`, `direct` |
+| **Ladesteuerung aktiv** | switch | **Aus = nur beobachten (Vorgabe).** Ein = die Integration setzt Limit und Start. Der Startwert kommt aus der Einstellung unter *Konfigurieren* (Vorgabe aus). |
+| **Solar / Direkt / Zeitplan** | 3 × Schalter | Unabhängig schaltbar. *Direkt* hat Vorrang vor *Solar*, *Solar* vor *Zeitplan*. Alles aus = es wird nicht geladen. *Zeitplan* zusammen mit *Solar* lädt nur nach, was die Sonne nicht schafft. |
 | Direkt-Ladestrom | number, A | 6–20, gilt im Modus `direct` |
 
 Ereignis: `ev_home_charging_session_finished` nach jeder Sitzung (id, Start/Ende als Unixzeit, Energie, Anteile, Kosten).
@@ -315,10 +323,14 @@ Fehlt der Netz- oder Akku-Wert, gilt der ganze Takt als *unbekannt*, wird wie Ne
 Einträge gehen ins HA-Logbuch (`logbook.log`, verknüpft mit der Entität „Sitzung“) und in einen eigenen Speicher (letzte 500). Protokolliert werden: Sitzungsstart/-ende mit Energie, Dauer, Kosten und Anteilen; Moduswechsel des Reglers mit Begründung und Messwerten; Stromänderungen (höchstens alle 5 min); Wallbox aus; Messwerte weg/wieder da; Abweichung zum Referenzsystem (≥ 2 A über 5 min); Steuerung ein/aus, Moduswechsel und jeder gesendete Befehl.
 
 ## Panel
+Reiter: **Übersicht** (Auto-Karte, Modus-Kacheln, Zeitfenster und Ziel einstellbar), **Parameter** (Plan-Werte), **Ladeplanung** (Akku-Ladestand Ist gegen Plan mit Sockel, Mindestladung für den Autostart und Tagesziel, geschätzter Autostart, Prognosewerte) und **Ist-Werte** (PV, Netz, Akku, Ladeleistung, Ladestände; 6/24/48 h aus der Historie).
+
 Die Integration registriert ein Seitenleisten-Panel **Wallbox** (Live-Leistung und Aufteilung, Modus-Tasten, Steuer-Schalter mit Rückfrage, Direktstrom ±1 A, Regler, Sitzungen, Logbuch). Ein Beispiel mit Standardkarten liegt in `dashboards/ev_home_charging.yaml`.
 
-## Umstieg von einem anderen Regler (z. B. Node-RED)
-Zwei Regler an einer Wallbox arbeiten gegeneinander. Reihenfolge: 1) einrichten mit *Ladesteuerung aktiv* aus, 2) mehrere Tage das Logbuch (Referenz-Limit) mit dem alten System vergleichen, 3) den alten Regler **zuerst** stoppen, 4) dann *Ladesteuerung aktiv* einschalten. Den alten Flow als Rückfallebene behalten. Die Integration schaltet das alte System nicht ab.
+## Mehrere Fahrzeuge
+An einer Wallbox können mehrere Autos laden. **Die Fahrzeuge pflegst du nur an einer Stelle:** Ist [Drive Energy Doc](https://github.com/AlphaLima/ha-drive-energy-doc) installiert, werden dessen Elektrofahrzeuge verwendet (Name, Ladestand, Bild, Stecker- und Standort-Sensor). Ohne dieses gilt das eine Auto aus dem Formular (*Name des Fahrzeugs*, *Ladestand des Autos*, *Fahrzeugbild*).
+
+Das ladende Auto wird automatisch erkannt, in dieser Reihenfolge: Handauswahl (Auswahl *Fahrzeug*), der seit dem Anstecken gestiegene Ladestand (mindestens 1 Punkt und deutlich mehr als bei den anderen), genau ein Fahrzeug angesteckt (Stecker-Sensor), genau ein Fahrzeug zuhause (Tracker). Bei zwei oder mehr Fahrzeugen ohne Signal ist das Auto *unbekannt*, dann fehlt der Ladestand für das Ziel. Die Handauswahl springt beim Abstecken auf Automatisch zurück. Ist beim Ende einer Sitzung kein Auto erkannt (zwei oder mehr Fahrzeuge), wird die Sitzung zurückgehalten und zugeordnet, sobald der Ladestand eines Autos seit dem Anstecken gestiegen ist (höchstens 6 Stunden oder bis zum nächsten Anstecken); erst dann wird das Ereignis gesendet und Drive Energy Doc bucht. Das Fahrzeug wird bei jeder Sitzung gespeichert, im Logbuch gezeigt und im Ereignis `ev_home_charging_session_finished` (Feld `vehicle`) mitgeschickt.
 
 ## Grenzen
 - Noch nicht in einer echten Home Assistant getestet.

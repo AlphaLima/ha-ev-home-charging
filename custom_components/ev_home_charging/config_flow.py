@@ -1,6 +1,7 @@
 """Konfigurationsfluss: alle Quellen sind frei wählbare Entitäten."""
 from __future__ import annotations
 
+import logging
 from typing import Any
 
 import voluptuous as vol
@@ -8,6 +9,7 @@ import voluptuous as vol
 from homeassistant.config_entries import ConfigFlow, ConfigFlowResult, OptionsFlow
 from homeassistant.helpers import selector
 
+from .image import process_image
 from .const import (
     CONF_BATT_POSITIVE,
     CONF_BATT_POWER,
@@ -37,13 +39,14 @@ from .const import (
     CONF_LIMIT_ENTITY,
     CONF_CHARGE_SWITCH,
     CONF_POWER_SWITCH,
-    CONF_CAR_SOC,
+    CONF_CAR_SOC, CONF_CAR_NAME,
     CONF_PV_FORECAST,
+    CONF_CAR_IMAGE,
     CONF_FORECAST_MIN_KWH,
     DEFAULT_FORECAST_MIN_KWH,
     CONF_TARGET_SOC,
     DEFAULT_TARGET_SOC,
-    CONF_PLAN, CONF_BASE_SOC, CONF_DAY_TARGET_SOC, CONF_HOUSE_KWH, CONF_BATT_KWH, CONF_SOLAR_END_HOUR,
+    CONF_CAR_IMAGE_FILE, CONF_CONTROL_ACTIVE, CONF_PLAN, CONF_BASE_SOC, CONF_DAY_TARGET_SOC, CONF_HOUSE_KWH, CONF_BATT_KWH, CONF_SOLAR_END_HOUR,
     CONF_WINDOW_START, CONF_WINDOW_END, CONF_WINDOW_AMPS, CONF_PRIORITY_ENTITIES,
     DEFAULT_BASE_SOC, DEFAULT_DAY_TARGET_SOC, DEFAULT_HOUSE_KWH, DEFAULT_BATT_KWH,
     DEFAULT_SOLAR_END_HOUR, DEFAULT_WINDOW_AMPS,
@@ -55,6 +58,9 @@ from .const import (
     DEFAULT_MIN_CHARGE_W,
     DOMAIN,
 )
+
+_LOGGER = logging.getLogger(__name__)
+_LOGGER.debug("config_flow geladen")
 
 _SENSOR = selector.EntitySelector(selector.EntitySelectorConfig(domain=["sensor", "input_number", "number"]))
 _STATUS = selector.EntitySelector(selector.EntitySelectorConfig(domain=["sensor", "input_text", "select"]))
@@ -75,7 +81,7 @@ def _num(lo: float, hi: float, step: float, unit: str) -> selector.NumberSelecto
 
 def _price(default: float | None) -> selector.NumberSelector:
     return selector.NumberSelector(
-        selector.NumberSelectorConfig(min=-1, max=5, step=0.0001, mode=selector.NumberSelectorMode.BOX,
+        selector.NumberSelectorConfig(min=-1, max=5, step=0.001, mode=selector.NumberSelectorMode.BOX,
                                       unit_of_measurement="EUR/kWh")
     )
 
@@ -113,10 +119,15 @@ def _schema(d: dict[str, Any]) -> vol.Schema:
         opt(CONF_CAR_CONNECTED_STATES, selector.TextSelector(), DEFAULT_CAR_CONNECTED_STATES),
         opt(CONF_P14A_ENTITY, selector.EntitySelector(selector.EntitySelectorConfig(domain=["binary_sensor"]))),
         opt(CONF_REFERENCE_AMPS, _SENSOR),
+        opt(CONF_CONTROL_ACTIVE, selector.BooleanSelector(), False),
         opt(CONF_LIMIT_ENTITY, selector.EntitySelector(selector.EntitySelectorConfig(domain=["number", "input_number"]))),
         opt(CONF_CHARGE_SWITCH, selector.EntitySelector(selector.EntitySelectorConfig(domain=["switch", "input_boolean"]))),
         opt(CONF_POWER_SWITCH, selector.EntitySelector(selector.EntitySelectorConfig(domain=["switch", "input_boolean"]))),
+        opt(CONF_CAR_NAME, selector.TextSelector()),
         opt(CONF_CAR_SOC, _SENSOR),
+        opt(CONF_CAR_IMAGE, selector.EntitySelector(selector.EntitySelectorConfig(domain=["image"]))),
+        (vol.Optional("image_upload"), selector.FileSelector(selector.FileSelectorConfig(accept="image/*"))),
+        *([(vol.Optional("image_remove", default=False), selector.BooleanSelector())] if d.get(CONF_CAR_IMAGE_FILE) else []),
         opt(CONF_PV_FORECAST, _SENSOR),
         opt(CONF_FORECAST_MIN_KWH, selector.NumberSelector(
             selector.NumberSelectorConfig(min=0, max=100, step=0.5, unit_of_measurement="kWh")),
@@ -179,10 +190,15 @@ class EvHomeChargingConfigFlow(ConfigFlow, domain=DOMAIN):
             user_input = _clean(user_input)
             errors = _validate(user_input)
             if not errors:
+                user_input = await process_image(self.hass, user_input, None)
                 return self.async_create_entry(title="EV Home Charging", data=user_input)
-        return self.async_show_form(
-            step_id="user", data_schema=_schema(user_input or {}), errors=errors
-        )
+        try:
+            schema = _schema(user_input or {})
+        except Exception:  # noqa: BLE001 - Diagnose: Fehler sichtbar machen
+            _LOGGER.exception("Schema der Einrichtung konnte nicht gebaut werden")
+            raise
+        _LOGGER.debug("Einrichtungsformular mit %d Feldern", len(schema.schema))
+        return self.async_show_form(step_id="user", data_schema=schema, errors=errors)
 
     @staticmethod
     def async_get_options_flow(config_entry) -> OptionsFlow:
@@ -197,6 +213,7 @@ class EvHomeChargingOptionsFlow(OptionsFlow):
             user_input = _clean(user_input)
             errors = _validate(user_input)
             if not errors:
+                user_input = await process_image(self.hass, user_input, current.get(CONF_CAR_IMAGE_FILE))
                 return self.async_create_entry(title="", data=user_input)
             current = user_input
         return self.async_show_form(step_id="init", data_schema=_schema(current), errors=errors)

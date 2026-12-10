@@ -5,7 +5,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+- The charge mode select is replaced by three independent switches *Solar*, *Direct*, *Schedule* (Direct > Solar > Schedule). Schedule with Solar tops up in the time window. The panel renders only when something changed and no longer loses clicks.
+
 ### Added
+- Several vehicles at one wallbox: vehicles come from Drive Energy Doc (single place to maintain them); the charging car is detected from the rising level, plug sensor or location, or chosen by hand (select *Vehicle*). The vehicle is stored with each session and the finished-session event. The manual choice resets on unplugging; sessions without a detected car wait up to 6 h for a rising level before the event is sent.
+- Car image can be uploaded in the configuration (like in Drive Energy Doc); an uploaded picture wins over the image entity.
+- Switch *Determine values automatically*: the expected house consumption until evening is learned per hour (weekday/weekend, without the car) from PV, grid, battery and charge power; the end of the solar time follows sunset minus 1 h. The fixed values stay as fallback.
+- Panel redesigned and mobile friendly: ring gauge, one plain-language status sentence, large mode tiles, menu button on phones; tabs *Today*, *Plan*, *History* (charts), *Log* (sessions, logbook, controller details) and *Settings*.
 - Forecast plan (default on, `docs/REGELN.md`): battery base level, daily target, forecast-based minimum charge for the car start, battery target power (car and battery charge in parallel), 5 min start and 10 min pause timers, battery support during clouds.
 - Timed charging: optional time window (also over midnight) and current; mode *Solar* charges from the grid when solar delivers nothing.
 - Priority consumers: while one of the chosen entities is on, the car does not start.
