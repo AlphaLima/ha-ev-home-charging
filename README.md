@@ -4,7 +4,7 @@
 
 Home Assistant integration for a "virtual home fuel station": it evaluates any wallbox (tested design: OCPP via `lbbrhzn/ocpp`) and can optionally control solar surplus charging. No evcc, no sponsor token, no brand-specific entity names.
 
-> **Status:** beta. The pure logic (`calc`, `tracker`, `controller`, `actuator`, `journal`, `entries`) is covered by pytest, and the integration runs in the author's Home Assistant with one wallbox (OCPP). Expect rough edges and report them as issues. **Active control is off by default.**
+> **Status:** first stable release (0.1.0). The pure logic (`calc`, `tracker`, `controller`, `actuator`, `journal`, `entries`) is covered by pytest, and the integration runs in the author's Home Assistant with one wallbox (OCPP). It is young, so please report rough edges as issues. **Active control is off by default.**
 
 ## Contents
 1. [Features](#features)
@@ -26,7 +26,7 @@ Home Assistant integration for a "virtual home fuel station": it evaluates any w
 - **Languages:** the panel follows the language of the Home Assistant user (35 languages, English fallback); status text and logbook entries follow the system language. The configuration dialog is available in German and English.
 
 ## Installation
-Manual: copy `custom_components/ev_home_charging` into your Home Assistant `config/custom_components/`, restart Home Assistant, then *Settings → Devices & services → Add integration → EV Home Charging*. Via HACS: add `https://github.com/AlphaLima/ha-ev-home-charging` as a custom repository (category *Integration*) and enable *Show beta versions*; the default HACS catalog does not list it yet.)
+Manual: copy `custom_components/ev_home_charging` into your Home Assistant `config/custom_components/`, restart Home Assistant, then *Settings → Devices & services → Add integration → EV Home Charging*. Via HACS: add `https://github.com/AlphaLima/ha-ev-home-charging` as a custom repository (category *Integration*); the default HACS catalog does not list it yet.)
 
 ## Configuration
 Everything is selected from existing entities. Nothing is bound to a brand. The same form is available later under *Configure*.
@@ -186,7 +186,7 @@ Docs: `docs/KONZEPT.md` (concept), `docs/DED_SCHNITTSTELLE.md` (planned interfac
 
 Home-Assistant-Integration „virtuelle Heimtankstelle“: wertet jede Wallbox aus (Entwurf für OCPP über `lbbrhzn/ocpp`) und kann optional das Überschussladen regeln. Kein evcc, kein Sponsor-Token, keine markenfesten Entitätsnamen.
 
-> **Stand:** Beta. Die reine Logik (`calc`, `tracker`, `controller`, `actuator`, `journal`, `entries`) ist mit pytest getestet, und die Integration läuft in der Home Assistant des Autors mit einer Wallbox (OCPP). Ecken und Kanten sind zu erwarten, bitte als Issue melden. **Die aktive Steuerung ist standardmäßig aus.**
+> **Stand:** erste stabile Version (0.1.0). Die reine Logik (`calc`, `tracker`, `controller`, `actuator`, `journal`, `entries`) ist mit pytest getestet, und die Integration läuft in der Home Assistant des Autors mit einer Wallbox (OCPP). Sie ist noch jung, bitte Ecken und Kanten als Issue melden. **Die aktive Steuerung ist standardmäßig aus.**
 
 ## Funktionen
 - **Messen (nur lesend):** Sitzungsenergie aus dem Wallbox-Zähler, Aufteilung der Ladeleistung in Netz / Akku / PV, Mischpreis, Kosten je Sitzung, Sitzungsliste, Summen.
@@ -196,7 +196,7 @@ Home-Assistant-Integration „virtuelle Heimtankstelle“: wertet jede Wallbox a
 - **Sprachen:** Das Panel folgt der Sprache des Home-Assistant-Benutzers (35 Sprachen, Rückfall Englisch); Statustext und Logbucheinträge folgen der Systemsprache. Der Konfigurationsdialog gibt es auf Deutsch und Englisch.
 
 ## Installation
-Manuell: Ordner `custom_components/ev_home_charging` nach `config/custom_components/` kopieren, Home Assistant neu starten, dann *Einstellungen → Geräte & Dienste → Integration hinzufügen → EV Home Charging*. (Über HACS: `https://github.com/AlphaLima/ha-ev-home-charging` als benutzerdefiniertes Repository (Kategorie *Integration*) hinzufügen und *Beta-Versionen anzeigen* aktivieren; im HACS-Standardkatalog ist sie noch nicht.)
+Manuell: Ordner `custom_components/ev_home_charging` nach `config/custom_components/` kopieren, Home Assistant neu starten, dann *Einstellungen → Geräte & Dienste → Integration hinzufügen → EV Home Charging*. (Über HACS: `https://github.com/AlphaLima/ha-ev-home-charging` als benutzerdefiniertes Repository (Kategorie *Integration*) hinzufügen; im HACS-Standardkatalog ist sie noch nicht.)
 
 ## Konfiguration
 Alles wird aus vorhandenen Entitäten gewählt, nichts ist an eine Marke gebunden. Dasselbe Formular gibt es später unter *Konfigurieren*.
