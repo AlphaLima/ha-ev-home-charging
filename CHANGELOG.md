@@ -3,7 +3,9 @@
 All notable changes to EV Home Charging are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased]
+## 0.1.0b1 (2026-12-11)
+
+First beta. The pure logic is covered by tests and the integration runs in the author's Home Assistant (one OCPP wallbox).
 
 ### Changed
 - The charge mode select is replaced by three independent switches *Solar*, *Direct*, *Schedule* (Direct > Solar > Schedule). Schedule with Solar tops up in the time window. The panel renders only when something changed and no longer loses clicks.

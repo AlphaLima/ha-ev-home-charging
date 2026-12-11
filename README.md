@@ -4,7 +4,7 @@
 
 Home Assistant integration for a "virtual home fuel station": it evaluates any wallbox (tested design: OCPP via `lbbrhzn/ocpp`) and can optionally control solar surplus charging. No evcc, no sponsor token, no brand-specific entity names.
 
-> **Status:** early draft. The pure logic (`calc`, `tracker`, `controller`, `actuator`, `journal`, `entries`) is covered by pytest. The Home Assistant layer (config flow, coordinator, entities, panel) has not run in a real Home Assistant yet. Nothing is released. **Active control is off by default.**
+> **Status:** beta. The pure logic (`calc`, `tracker`, `controller`, `actuator`, `journal`, `entries`) is covered by pytest, and the integration runs in the author's Home Assistant with one wallbox (OCPP). Expect rough edges and report them as issues. **Active control is off by default.**
 
 ## Contents
 1. [Features](#features)
@@ -25,7 +25,7 @@ Home Assistant integration for a "virtual home fuel station": it evaluates any w
 - **Panel:** own sidebar panel "Wallbox" with live data, mode buttons, sessions and logbook.
 
 ## Installation
-Manual: copy `custom_components/ev_home_charging` into your Home Assistant `config/custom_components/`, restart Home Assistant, then *Settings → Devices & services → Add integration → EV Home Charging*. (A HACS listing does not exist yet.)
+Manual: copy `custom_components/ev_home_charging` into your Home Assistant `config/custom_components/`, restart Home Assistant, then *Settings → Devices & services → Add integration → EV Home Charging*. Via HACS: add `https://github.com/AlphaLima/ha-ev-home-charging` as a custom repository (category *Integration*) and enable *Show beta versions*; the default HACS catalog does not list it yet.)
 
 ## Configuration
 Everything is selected from existing entities. Nothing is bound to a brand. The same form is available later under *Configure*.
@@ -185,7 +185,7 @@ Docs: `docs/KONZEPT.md` (concept), `docs/DED_SCHNITTSTELLE.md` (planned interfac
 
 Home-Assistant-Integration „virtuelle Heimtankstelle“: wertet jede Wallbox aus (Entwurf für OCPP über `lbbrhzn/ocpp`) und kann optional das Überschussladen regeln. Kein evcc, kein Sponsor-Token, keine markenfesten Entitätsnamen.
 
-> **Stand:** früher Entwurf. Die reine Logik (`calc`, `tracker`, `controller`, `actuator`, `journal`, `entries`) ist mit pytest getestet. Die HA-Schicht (Config-Flow, Koordinator, Entitäten, Panel) ist noch in keiner echten Home Assistant gelaufen. Nichts ist veröffentlicht. **Die aktive Steuerung ist standardmäßig aus.**
+> **Stand:** Beta. Die reine Logik (`calc`, `tracker`, `controller`, `actuator`, `journal`, `entries`) ist mit pytest getestet, und die Integration läuft in der Home Assistant des Autors mit einer Wallbox (OCPP). Ecken und Kanten sind zu erwarten, bitte als Issue melden. **Die aktive Steuerung ist standardmäßig aus.**
 
 ## Funktionen
 - **Messen (nur lesend):** Sitzungsenergie aus dem Wallbox-Zähler, Aufteilung der Ladeleistung in Netz / Akku / PV, Mischpreis, Kosten je Sitzung, Sitzungsliste, Summen.
@@ -194,7 +194,7 @@ Home-Assistant-Integration „virtuelle Heimtankstelle“: wertet jede Wallbox a
 - **Panel:** eigenes Seitenleisten-Panel „Wallbox“ mit Live-Daten, Modus-Tasten, Sitzungen und Logbuch.
 
 ## Installation
-Manuell: Ordner `custom_components/ev_home_charging` nach `config/custom_components/` kopieren, Home Assistant neu starten, dann *Einstellungen → Geräte & Dienste → Integration hinzufügen → EV Home Charging*. (Einen HACS-Eintrag gibt es noch nicht.)
+Manuell: Ordner `custom_components/ev_home_charging` nach `config/custom_components/` kopieren, Home Assistant neu starten, dann *Einstellungen → Geräte & Dienste → Integration hinzufügen → EV Home Charging*. (Über HACS: `https://github.com/AlphaLima/ha-ev-home-charging` als benutzerdefiniertes Repository (Kategorie *Integration*) hinzufügen und *Beta-Versionen anzeigen* aktivieren; im HACS-Standardkatalog ist sie noch nicht.)
 
 ## Konfiguration
 Alles wird aus vorhandenen Entitäten gewählt, nichts ist an eine Marke gebunden. Dasselbe Formular gibt es später unter *Konfigurieren*.

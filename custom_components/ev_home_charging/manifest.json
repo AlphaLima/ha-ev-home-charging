@@ -1,21 +1,28 @@
 {
   "domain": "ev_home_charging",
   "name": "EV Home Charging",
-  "version": "0.1.0",
-  "documentation": "https://github.com/AlphaLima/ha-ev-home-charging",
-  "issue_tracker": "https://github.com/AlphaLima/ha-ev-home-charging/issues",
-  "codeowners": [],
+  "after_dependencies": [
+    "drive_energy_doc",
+    "file_upload",
+    "logbook"
+  ],
+  "categories": [
+    "vehicles_transport.cars_evs",
+    "energy.ev_charging"
+  ],
+  "codeowners": [
+    "@AlphaLima"
+  ],
   "config_flow": true,
   "dependencies": [
     "http",
     "frontend",
     "panel_custom"
   ],
-  "after_dependencies": [
-    "drive_energy_doc",
-    "file_upload",
-    "logbook"
-  ],
+  "documentation": "https://github.com/AlphaLima/ha-ev-home-charging",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/AlphaLima/ha-ev-home-charging/issues",
   "requirements": [],
-  "iot_class": "calculated"
+  "version": "0.1.0b1"
 }
