@@ -1,0 +1,224 @@
+0|Batteri
+1|Nät
+2|nu
+3|Inga plandata ännu – regulatorn behöver mätvärden (PV, nät, batterinivå).
+4|Batteri faktiskt
+5|Batteri plan
+6|PV
+7|Laddeffekt bil
+8|Golv {0} %
+9|Minimiladdning bilstart {0} %
+10|Dagsmål {0} %
+11|Batteriet är över minimiladdningen – bilen startar så snart det finns {0} W överskott i 5 min.
+12|Bil från ca {0}
+13|Bilen startar tidigast ca {0} (när batteriet enligt planen når minimiladdningen).
+14|Batteriet har dagsmålet – bilen får överskottet.
+15|Tidsfönster {0}
+16|till {0}
+17|Laddplanering idag
+18|(Prognosplan av – klassiska regler)
+19|PV-prognos återstoden av idag
+20|minus hushållsförbrukning {0} kWh = ökning {1} kWh
+21|Minimiladdning bilstart
+22|Batteri nu {0} % · golv {1} % · mål {2} %
+23|Batteri-böreffekt
+24|{0} h till kl. {1} · kapacitet {2} kWh
+25|Nät (+ köp)
+26|Batteri (+ urladdning)
+27|Batterinivå
+28|Bilens laddnivå
+29|{0} nu
+30|Laddeffekt nu
+31|Period
+32|Faktiska värden
+33|Laddar förlopp …
+34|Inga entiteter från EV Home Charging hittades. Är integrationen konfigurerad?
+35|Den här fliken kunde inte ritas.
+36|Meny
+37|Wallbox
+38|över natten
+39|Av
+40|På
+41|Laddar · {0} kW
+42|Fordon identifieras …
+43|Bil
+44|identifierad: {0}
+45|Direkt: laddar omedelbart med {0} A till {1} % – oberoende av sol och schema.
+46|Solar: laddar med PV-överskott.
+47|Schema: laddar i tidsfönstret {0} med {1} A från nätet{2}.
+48|, om solen inte räcker till
+49|Schema: inget tidsfönster inställt ännu (fliken Inställningar).
+50|Allt av: ingen laddning sker.
+51|Laddlogg
+52|Wallbox på
+53|Wallbox av
+54|Mål
+55|Sänk laddmål
+56|Höj laddmål
+57|Effekt
+58|Ström
+59|Session
+60|Sol {0} W
+61|Batteri {0} W
+62|Nät {0} W
+63|Laddning
+64|Direkt laddström
+65|Endast observation: integrationen ändrar ingenting på wallboxen. Aktivera under Inställningar → Enheter &amp; tjänster → EV Home Charging → Konfigurera („Laddstyrning aktiv”).
+66|Tidsfönster
+67|Reglaget <b>Schema</b> laddar i det här fönstret från nätet. Tillsammans med <b>Solar</b> laddas bara det som solen inte klarar.
+68|Laddtidsfönster
+69|Laddstart
+70|Laddslut
+71|Från
+72|Till
+73|Laddström
+74|Fordon
+75|Vilken bil som laddar identifieras automatiskt (stigande laddnivå, kontakt, plats). Fordonen kommer från Drive Energy Doc. Här kan du ange det manuellt.
+76|Nu: {0}
+77|ännu okänt
+78|Automatiskt
+79|Laddmål
+80|Härifrån laddas inte mer (Direkt, tidsfönster).
+81|Prognosplan
+82|(Plan är av – klassiska regler)
+83|Styr när bilen får starta vid sol, utan att försumma hembatteriet.
+84|Batterigolv
+85|Under detta laddar bara batteriet, bilen startar aldrig.
+86|Batteri-dagsmål
+87|Batteriet ska nå detta vid slutet av soltiden.
+88|Bestäm värden automatiskt
+89|Hushållsförbrukning från den inlärda kurvan (utan bil), solslut från solnedgången. De fasta värdena nedan gäller bara som reserv.
+90|Hushållsförbrukning till kvällen (reserv)
+91|Används nu: <b>{0} kWh</b> ({1}).
+92|inlärt
+93|fast värde
+94|, fortfarande för lite data – den lär sig dagligen
+95|Slut på soltiden (reserv)
+96|Används nu: <b>kl. {0}</b> ({1}).
+97|från solnedgången
+98|kl.
+99|Prognosminimum
+100|Endast klassiska regler: start först från så mycket återstående prognos.
+101|Entiteter, priser, takt och prioriterade förbrukare: Inställningar → Enheter &amp; tjänster → EV Home Charging → Konfigurera.
+102|Senaste laddsessioner
+103|Sol {0} · batteri {1} · nät {2} kWh
+104|Ingen session ännu.
+105|Logg
+106|Inga poster ännu.
+107|Teknik: regulator
+108|(observerad)
+109|Beslut {0} A · överskott {1} W
+110|Referens (Node-RED) {0} A
+111|Blandpris {0} €/kWh
+112|Laddning startad
+113|Orsak: {0}
+114|Mätarställning {0} kWh
+115|Laddning avslutad
+116|om
+117|{0} kWh fördelning okänd (mätvärde saknades)
+118|Nivå vid start: 
+119|Regulatorn pausad: ett mätvärde saknas (PV, nät, batteri eller SoC)
+120|Mätvärden tillbaka, regulatorn fortsätter
+121|Avvikelse från referensen avslutad
+122|Avvikelse från referensen: regulatorn skulle ställa in {0} A, referens {1} A ({2} A)
+123|Laddar i tidsfönstret med {0} A från nätet
+124|Laddar direkt med {0} A{1}
+125|Laddar från överskott med {0} A (PV {1} W)
+126|Väntar på mätvärden (PV, nät eller batterinivå saknas)
+127|Endast observation – regulatorn skulle inte ladda
+128|Inget fordon anslutet
+129|§14a-spärr – max 6 A, ingen start
+130|Schema – väntar på tidsfönstret (inget tidsfönster inställt)
+131|Laddar i tidsfönstret med {0} A från nätet (till {1})
+132|Mål {0} % uppnått – klart
+133|, bil {0} % → mål {1} %
+134|Direkt – väntar{0}
+135|Startar direkt med {0} A – väntar på wallbox{1}
+136| · tidsfönster från {0}
+137|Väntar – prioriterad förbrukare går (PV {0} W){1}
+138|Väntar på fullt batteri (batteri {0} % → start från {1} %, prognos återstår {2} kWh){3}
+139|Paus – batteriskydd (batteri {0} %)
+140|Överbryggar moln – batteriet matar (batteri {0} %)
+141|Väntar på fullt batteri (batteri {0} % → {1} %){2}
+142|Laddar först när tillräckligt med PV väntas idag (prognos återstår {0} kWh, behövs {1} kWh){2}
+143|Väntar på överskott (tillgängligt {0} W, behövs {1} W i 5 min){2}
+144|Väntar på solöverskott (PV {0} W, start från {1} W{2}){3}
+145|Inkopplingsspärr – kort efter frånkoppling
+146|PV för svag ({0} W) – frånkopplingstimer går
+147|Paus (PV {0} W, batteri {1} %)
+148|Startar med {0} A – väntar på wallbox (PV {1} W)
+149|Endast observation – regulatorn skulle ställa in {0} A
+150|Wallbox avstängd
+151|Av – ingen laddning sker
+152|Schema – väntar på tidsfönstret ({0}–{1})
+153|, prognos återstår {0} kWh
+154|Idag
+155|Plan
+156|Förlopp
+157|Logg
+158|Inställningar
+159|Solar
+160|Direkt
+161|Schema
+162|Solar (överskott)
+163|på
+164|av
+165|Laddar med överskott
+166|Laddar, batteri överbryggar
+167|Paus: batteriskydd
+168|Väntar på sol
+169|Paus: batteriet fylls
+170|Inkopplingsspärr
+171|PV för svag
+172|PV för svag, frånkopplingstimer
+173|§14a-spärr
+174|Väntar: prognos för svag
+175|Väntar: fyll batteri
+176|Väntar: prioriterad förbrukare
+177|Laddar i tidsfönster
+178|Schema: väntar på tidsfönster
+179|Wallbox meddelar slut
+180|Tomgångs-timeout
+181|Räknare återställd
+182|avslutad manuellt
+183|Laddsession
+184|Överskottsregulator (observerad)
+185|Laddstyrning
+186|Batteri {0}% < {1}%
+187|Prioriterad förbrukare går
+188|Batteri {0}% < start {1}%
+189|tillgängligt {0}W < {1}W
+190|Startvillkor går
+191|PV {0}W < {1}W
+192|Prognos återstår {0} kWh < {1} kWh
+193|Solar stoppad
+194|Frånkopplingstimer går
+195|Batteri stöder
+196|Överskott för litet för länge
+197|Överskott {0}W
+198|Mål {0}% uppnått | Bil: {1}%
+199|Direkt {0}A
+200|Tidsfönster {0}A
+201|utanför tidsfönstret
+202|inget fordon
+203|okänt
+204|inte ansluten
+205|Manuellt val
+206|Laddnivå stiger
+207|Kontakt
+208|Plats
+209|enda fordonet
+210|Wallbox PÅ ({0})
+211|Wallbox AV ({0})
+212|Gräns {0} A ({1})
+213|Anslutning ny
+214|Börvärde ändrat
+215|Gräns inte övertagen, igen
+216|Säkerhetsupprepning efter anslutningsuppbyggnad
+217|Wallbox släpper inte fram ström trots gräns {0} A (pausad): en gammal laddprofil hänger sannolikt, radera laddprofilerna
+218|Fordon identifierat i efterhand: {0} (laddnivå ökat)
+219|{0}: {1} (verkar: {2})
+220|Laddstyrning AKTIV: gräns och start ställs in
+221|Laddstyrning AV: endast observation, inget ställs in längre
+222|Kan inte reglera: ingen gräns-entitet konfigurerad
+223|Kommandot misslyckades ({0}): {1}

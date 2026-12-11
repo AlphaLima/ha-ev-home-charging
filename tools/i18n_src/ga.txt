@@ -1,0 +1,224 @@
+0|Ceallra
+1|Greille
+2|anois
+3|Níl aon sonraí pleana ann go fóill – teastaíonn tomhaiseanna ón rialaitheoir (PV, greille, leibhéal ceallra).
+4|Ceallra iarbhír
+5|Plean ceallra
+6|PV
+7|Cumhacht luchtaithe an chairr
+8|Bonn {0} %
+9|Íosluchtú le tosú an chairr {0} %
+10|Sprioc laethúil {0} %
+11|Tá an ceallra os cionn an íosluchta – tosaíonn an carr chomh luath agus a bhíonn barrachas {0} W ann ar feadh 5 nóim.
+12|Carr ó thart ar {0}
+13|Tosaíonn an carr ag an am is luaithe thart ar {0} (nuair a shroicheann an ceallra an íosluchtú de réir an phleana).
+14|Shroich an ceallra an sprioc laethúil – faigheann an carr an barrachas.
+15|Fuinneog ama {0}
+16|go dtí {0}
+17|Pleanáil luchtaithe inniu
+18|(plean réamhaisnéise múchta – rialacha clasaiceacha)
+19|Réamhaisnéis PV fágtha inniu
+20|lúide tomhaltas an tí {0} kWh = méadú {1} kWh
+21|Íosluchtú le tosú an chairr
+22|Ceallra anois {0} % · Bonn {1} % · Sprioc {2} %
+23|Spriocchumhacht an cheallra
+24|{0} uair an chloig go dtí {1} · Toilleadh {2} kWh
+25|Greille (+ tarraingt)
+26|Ceallra (+ díluchtú)
+27|Leibhéal ceallra
+28|Leibhéal luchta an chairr
+29|{0} anois
+30|Cumhacht luchtaithe anois
+31|Tréimhse
+32|Luachanna iarbhír
+33|Stair á lódáil …
+34|Níor aimsíodh aon eintiteas de chuid EV Home Charging. An bhfuil an comhtháthú socraithe?
+35|Níorbh fhéidir an cluaisín seo a tharraingt.
+36|Roghchlár
+37|Wallbox
+38|thar oíche
+39|Múchta
+40|Ar siúl
+41|Ag luchtú · {0} kW
+42|Feithicil á aithint …
+43|Carr
+44|aitheanta: {0}
+45|Díreach: luchtaíonn sé láithreach ag {0} A go dtí {1} % – gan spleáchas ar an ngrian ná ar an sceideal.
+46|Gréine: luchtaíonn sé le barrachas PV.
+47|Sceideal: luchtaíonn sé san fhuinneog ama {0} ag {1} A ón ngreille{2}.
+48|, mura leor an ghrian
+49|Sceideal: níl aon fhuinneog ama socraithe go fóill (cluaisín Socruithe).
+50|Gach rud múchta: ní luchtaítear aon rud.
+51|Logleabhar luchtaithe
+52|Wallbox ar siúl
+53|Wallbox múchta
+54|Sprioc
+55|Laghdaigh an sprioc luchtaithe
+56|Méadaigh an sprioc luchtaithe
+57|Cumhacht
+58|Sruth
+59|Seisiún
+60|Grian {0} W
+61|Ceallra {0} W
+62|Greille {0} W
+63|Luchtú
+64|Sruth luchtaithe díreach
+65|Breathnú amháin: ní athraíonn an comhtháthú rud ar bith ar an wallbox. Cuir ar siúl faoi Socruithe → Feistí &amp; seirbhísí → EV Home Charging → Cumraigh («Rialú luchtaithe gníomhach»).
+66|Fuinneog ama
+67|Luchtaíonn an lasc <b>Sceideal</b> ón ngreille sa fhuinneog seo. Mar aon le <b>Gréine</b>, ní líontar ach an méid nach féidir leis an ngrian a sholáthar.
+68|Fuinneog ama luchtaithe
+69|Tús luchtaithe
+70|Deireadh luchtaithe
+71|Ó
+72|Go dtí
+73|Sruth luchtaithe
+74|Feithicil
+75|Aithnítear go huathoibríoch cén carr atá ag luchtú (leibhéal luchta ag méadú, plocóid, suíomh). Tagann na feithiclí ó Drive Energy Doc. Anseo is féidir leat é a shocrú de láimh.
+76|Anois: {0}
+77|anaithnid go fóill
+78|Uathoibríoch
+79|Sprioc luchtaithe
+80|Ón bpointe seo ní luchtaítear a thuilleadh (Díreach, fuinneog ama).
+81|Plean réamhaisnéise
+82|(tá an plean múchta – rialacha clasaiceacha)
+83|Rialaíonn sé cathain a fhéadfaidh an carr tosú faoin ngrian gan neamhaird a dhéanamh ar cheallra an tí.
+84|Bonn an cheallra
+85|Faoi bhun seo ní luchtaíonn ach an ceallra, ní thosaíonn an carr riamh.
+86|Sprioc laethúil an cheallra
+87|Ba chóir don cheallra é seo a shroicheadh faoi dheireadh na tréimhse gréine.
+88|Luachanna a chinneadh go huathoibríoch
+89|Tomhaltas an tí ón bpróifíl fhoghlamtha (gan carr), deireadh na tréimhse gréine ó luí na gréine. Ní bhíonn feidhm ag na luachanna seasta thíos ach mar chúltaca.
+90|Tomhaltas an tí go dtí tráthnóna (cúltaca)
+91|In úsáid anois: <b>{0} kWh</b> ({1}).
+92|foghlamtha
+93|luach seasta
+94|, níl go leor sonraí ann go fóill – foghlaimíonn sé gach lá
+95|Deireadh na tréimhse gréine (cúltaca)
+96|In úsáid anois: <b>{0} a chlog</b> ({1}).
+97|ó luí na gréine
+98|a chlog
+99|Íosmhéid réamhaisnéise
+100|Rialacha clasaiceacha amháin: tosaigh ach amháin le réamhaisnéis fhágtha den mhéid seo.
+101|Eintitis, praghsanna, eatramh agus tomhaltóirí tosaíochta: Socruithe → Feistí &amp; seirbhísí → EV Home Charging → Cumraigh.
+102|Seisiúin luchtaithe is déanaí
+103|Grian {0} · Ceallra {1} · Greille {2} kWh
+104|Níl aon seisiún ann go fóill.
+105|Logleabhar
+106|Níl aon iontráil ann go fóill.
+107|Teicniúil: rialaitheoir
+108|(breathnaithe)
+109|Cinneadh {0} A · Barrachas {1} W
+110|Tagairt (Node-RED) {0} A
+111|Praghas measctha {0} €/kWh
+112|Luchtú tosaithe
+113|Cúis: {0}
+114|Léamh méadair {0} kWh
+115|Luchtú críochnaithe
+116|i
+117|{0} kWh scoilt anaithnid (bhí tomhas ar iarraidh)
+118|Staid ag an tús:
+119|Rialaitheoir curtha ar sos: tá tomhas ar iarraidh (PV, greille, ceallra nó SoC)
+120|Tá na tomhaiseanna ar ais, leanann an rialaitheoir ar aghaidh
+121|Chríochnaigh an diall ón tagairt
+122|Diall ón tagairt: shocródh an rialaitheoir {0} A, tagairt {1} A ({2} A)
+123|Ag luchtú san fhuinneog ama ag {0} A ón ngreille
+124|Ag luchtú go díreach ag {0} A{1}
+125|Ag luchtú ó bharrachas ag {0} A (PV {1} W)
+126|Ag fanacht le tomhaiseanna (PV, greille nó leibhéal ceallra ar iarraidh)
+127|Breathnú amháin – ní luchtódh an rialaitheoir
+128|Níl aon fheithicil plugáilte isteach
+129|Cosc §14a – 6 A ar a mhéad, gan tosú
+130|Sceideal – ag fanacht leis an bhfuinneog ama (níl aon fhuinneog ama socraithe)
+131|Ag luchtú san fhuinneog ama ag {0} A ón ngreille (go dtí {1})
+132|Sprioc {0} % bainte amach – críochnaithe
+133|, carr {0} % → sprioc {1} %
+134|Díreach – ag fanacht{0}
+135|Ag tosú go díreach ag {0} A – ag fanacht leis an wallbox{1}
+136| · fuinneog ama ó {0}
+137|Ag fanacht – tá tomhaltóir tosaíochta ag rith (PV {0} W){1}
+138|Ag fanacht le ceallra lán (ceallra {0} % → tosú ó {1} %, réamhaisnéis fágtha {2} kWh){3}
+139|Sos – cosaint cheallra (ceallra {0} %)
+140|Ag tarraingt thar scamaill – tá an ceallra ag soláthar (ceallra {0} %)
+141|Ag fanacht le ceallra lán (ceallra {0} % → {1} %){2}
+142|Ní luchtaíonn sé ach nuair a bhíothar ag súil le go leor PV inniu (réamhaisnéis fágtha {0} kWh, ag teastáil {1} kWh){2}
+143|Ag fanacht le barrachas (ar fáil {0} W, ag teastáil {1} W ar feadh 5 nóim){2}
+144|Ag fanacht le barrachas gréine (PV {0} W, tosú ó {1} W{2}){3}
+145|Cosc tosaithe – go gairid tar éis múchta
+146|PV rómhaoin ({0} W) – tá an t-amadóir múchta ag rith
+147|Sos (PV {0} W, ceallra {1} %)
+148|Ag tosú ag {0} A – ag fanacht leis an wallbox (PV {1} W)
+149|Breathnú amháin – shocródh an rialaitheoir {0} A
+150|Wallbox múchta
+151|Múchta – ní luchtaítear aon rud
+152|Sceideal – ag fanacht leis an bhfuinneog ama ({0}–{1})
+153|, réamhaisnéis fágtha {0} kWh
+154|Inniu
+155|Plean
+156|Stair
+157|Logáil
+158|Socruithe
+159|Gréine
+160|Díreach
+161|Sceideal
+162|Gréine (barrachas)
+163|ar siúl
+164|múchta
+165|Luchtú le barrachas
+166|Luchtú, ceallra ag tarraingt thar
+167|Sos: cosaint cheallra
+168|Ag fanacht leis an ngrian
+169|Sos: tá an ceallra ag líonadh
+170|Cosc tosaithe
+171|PV rómhaoin
+172|PV rómhaoin, amadóir múchta
+173|Cosc §14a
+174|Ag fanacht: réamhaisnéis rómhaoin
+175|Ag fanacht: ceallra a líonadh
+176|Ag fanacht: tomhaltóir tosaíochta
+177|Luchtú san fhuinneog ama
+178|Sceideal: ag fanacht leis an bhfuinneog ama
+179|Tuairiscíonn an wallbox deireadh
+180|Teorainn ama díomhaoin
+181|Méadar athshocraithe
+182|críochnaithe de láimh
+183|Seisiún luchtaithe
+184|Rialaitheoir barrachais (breathnaithe)
+185|Rialú luchtaithe
+186|Ceallra {0}% < {1}%
+187|Tá tomhaltóir tosaíochta ag rith
+188|Ceallra {0}% < tosú {1}%
+189|ar fáil {0}W < {1}W
+190|Tá an coinníoll tosaithe ag rith
+191|PV {0}W < {1}W
+192|Réamhaisnéis fágtha {0} kWh < {1} kWh
+193|Gréine stoptha
+194|Tá an t-amadóir múchta ag rith
+195|Tacaíonn an ceallra
+196|Barrachas rómhíchumasach ar feadh i bhfad
+197|Barrachas {0}W
+198|Sprioc {0}% bainte amach | Carr: {1}%
+199|Díreach {0}A
+200|Fuinneog ama {0}A
+201|lasmuigh den fhuinneog ama
+202|gan feithicil
+203|anaithnid
+204|gan plugáil isteach
+205|roghnú de láimh
+206|leibhéal luchta ag méadú
+207|plocóid
+208|suíomh
+209|an t-aon fheithicil
+210|Wallbox AR SIÚL ({0})
+211|Wallbox MÚCHTA ({0})
+212|Teorainn {0} A ({1})
+213|ceangal nua
+214|sprioc-luach athraithe
+215|Teorainn gan glacadh léi, ag triail arís
+216|Athdhéanamh sábháilteachta tar éis ceangail
+217|Ní thugann an wallbox sruth ar aghaidh in ainneoin teorann {0} A (ar sos): is dócha go bhfuil seanphróifíl luchtaithe greamaithe, scrios na próifílí luchtaithe le do thoil
+218|Feithicil aitheanta ina dhiaidh sin: {0} (d'ardaigh an leibhéal luchta)
+219|{0}: {1} (éifeachtach: {2})
+220|Rialú luchtaithe GNÍOMHACH: socraítear teorainn agus tosú
+221|Rialú luchtaithe MÚCHTA: breathnú amháin, ní shocraítear aon rud a thuilleadh
+222|Ní féidir rialú: níl aon eintiteas teorann cumraithe
+223|Theip ar an ordú ({0}): {1}

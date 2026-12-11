@@ -3,6 +3,11 @@
 All notable changes to EV Home Charging are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## Unreleased
+
+### Added
+- Panel in 35 languages (same mechanism as Drive Energy Doc: `www/i18n/<language>.json`, key = German text). Status text and logbook entries follow the Home Assistant system language.
+
 ## 0.1.0b1 (2026-12-11)
 
 First beta. The pure logic is covered by tests and the integration runs in the author's Home Assistant (one OCPP wallbox).

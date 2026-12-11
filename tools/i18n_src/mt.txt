@@ -1,0 +1,224 @@
+0|Batterija
+1|Grilja
+2|issa
+3|Għad m'hemmx data tal-pjan – ir-regolatur jeħtieġ valuri mkejla (PV, grilja, livell tal-batterija).
+4|Batterija attwali
+5|Pjan tal-batterija
+6|PV
+7|Qawwa taċ-ċarġ tal-karozza
+8|Bażi {0} %
+9|Ċarġ minimu għall-bidu tal-karozza {0} %
+10|Mira ta' kuljum {0} %
+11|Il-batterija hija ’l fuq miċ-ċarġ minimu – il-karozza tibda hekk kif ikun hemm {0} W ta' sovrappjù għal 5 min.
+12|Karozza minn madwar {0}
+13|Il-karozza tibda l-aktar kmieni madwar {0} (meta l-batterija tilħaq iċ-ċarġ minimu skont il-pjan).
+14|Il-batterija laħqet il-mira ta' kuljum – il-karozza tieħu s-sovrappjù.
+15|Perjodu ta' ħin {0}
+16|sa {0}
+17|Ippjanar taċ-ċarġ llum
+18|(pjan tal-previżjoni mitfi – regoli klassiċi)
+19|Previżjoni PV li fadal llum
+20|inqas konsum tad-dar {0} kWh = żieda {1} kWh
+21|Ċarġ minimu għall-bidu tal-karozza
+22|Batterija issa {0} % · Bażi {1} % · Mira {2} %
+23|Qawwa fil-mira tal-batterija
+24|{0} sigħat sa {1} · Kapaċità {2} kWh
+25|Grilja (+ ġbid)
+26|Batterija (+ tiskarġja)
+27|Livell tal-batterija
+28|Livell taċ-ċarġ tal-karozza
+29|{0} issa
+30|Qawwa taċ-ċarġ issa
+31|Perjodu
+32|Valuri attwali
+33|Qed jitgħabba l-istorja …
+34|Ma nstabu l-ebda entitajiet ta' EV Home Charging. L-integrazzjoni hija mwaqqfa?
+35|Din il-iskeda ma setgħetx tiġi ddisinjata.
+36|Menu
+37|Wallbox
+38|matul il-lejl
+39|Mitfi
+40|Mixgħul
+41|Qed iċċarġja · {0} kW
+42|Qed jiġi rikonoxxut il-vettura …
+43|Karozza
+44|rikonoxxut: {0}
+45|Dirett: iċċarġja minnufih b'{0} A sa {1} % – indipendenti mix-xemx u mill-iskeda.
+46|Solari: iċċarġja bis-sovrappjù tal-PV.
+47|Skeda: iċċarġja fil-perjodu ta' ħin {0} b'{1} A mill-grilja{2}.
+48|, jekk ix-xemx ma tkunx biżżejjed
+49|Skeda: għad m'hemm l-ebda perjodu ta' ħin impostat (skeda Settings).
+50|Kollox mitfi: ma jiġi ċċarġjat xejn.
+51|Logbuk taċ-ċarġ
+52|Wallbox mixgħul
+53|Wallbox mitfi
+54|Mira
+55|Naqqas il-mira taċ-ċarġ
+56|Żid il-mira taċ-ċarġ
+57|Qawwa
+58|Kurrent
+59|Sessjoni
+60|Xemx {0} W
+61|Batterija {0} W
+62|Grilja {0} W
+63|Iċċarġjar
+64|Kurrent taċ-ċarġ dirett
+65|Osserva biss: l-integrazzjoni ma tbiddel xejn fuq il-wallbox. Ixgħelha taħt Settings → Apparati &amp; servizzi → EV Home Charging → Ikkonfigura („Kontroll taċ-ċarġ attiv”).
+66|Perjodu ta' ħin
+67|L-iswiċċ <b>Skeda</b> iċċarġja mill-grilja f'dan il-perjodu. Flimkien ma' <b>Solari</b> jiġi kkumplimentat biss dak li x-xemx ma tistax tipprovdi.
+68|Perjodu ta' ħin taċ-ċarġ
+69|Bidu taċ-ċarġ
+70|Tmiem taċ-ċarġ
+71|Minn
+72|Sa
+73|Kurrent taċ-ċarġ
+74|Vettura
+75|Liema karozza qed iċċarġja jiġi rikonoxxut awtomatikament (livell taċ-ċarġ li jogħla, il-plakka, il-pożizzjoni). Il-vetturi jiġu minn Drive Energy Doc. Hawn tista' tistabbilixxiha b'idek.
+76|Issa: {0}
+77|għadu mhux magħruf
+78|Awtomatiku
+79|Mira taċ-ċarġ
+80|Minn hawn 'il quddiem ma jiġix iċċarġjat aktar (Dirett, perjodu ta' ħin).
+81|Pjan tal-previżjoni
+82|(il-pjan huwa mitfi – regoli klassiċi)
+83|Jikkontrolla meta l-karozza tista' tibda fix-xemx mingħajr ma tiġi traskurata l-batterija tad-dar.
+84|Bażi tal-batterija
+85|Taħt dan iċċarġja biss il-batterija, il-karozza qatt ma tibda.
+86|Mira ta' kuljum tal-batterija
+87|Il-batterija għandha tilħaq dan sa tmiem il-perjodu solari.
+88|Iddetermina l-valuri awtomatikament
+89|Konsum tad-dar mill-profil mitgħallem (mingħajr karozza), tmiem il-perjodu solari mill-inżul ix-xemx. Il-valuri fissi hawn taħt japplikaw biss bħala riżerva.
+90|Konsum tad-dar sal-għaxija (riżerva)
+91|Użat bħalissa: <b>{0} kWh</b> ({1}).
+92|mitgħallem
+93|valur fiss
+94|, għad m'hemmx biżżejjed data – jitgħallem kuljum
+95|Tmiem il-perjodu solari (riżerva)
+96|Użat bħalissa: <b>{0} sigħat</b> ({1}).
+97|mill-inżul ix-xemx
+98|sigħat
+99|Minimu tal-previżjoni
+100|Regoli klassiċi biss: tibda biss b'daqshekk previżjoni li fadal.
+101|Entitajiet, prezzijiet, intervall u konsumaturi bi prijorità: Settings → Apparati &amp; servizzi → EV Home Charging → Ikkonfigura.
+102|Sessjonijiet taċ-ċarġ riċenti
+103|Xemx {0} · Batterija {1} · Grilja {2} kWh
+104|Għad m'hemm l-ebda sessjoni.
+105|Logbuk
+106|Għad m'hemm l-ebda daħla.
+107|Tekniku: regolatur
+108|(osservat)
+109|Deċiżjoni {0} A · Sovrappjù {1} W
+110|Referenza (Node-RED) {0} A
+111|Prezz imħallat {0} €/kWh
+112|Iċċarġjar beda
+113|Raġuni: {0}
+114|Qari tal-kejl {0} kWh
+115|Iċċarġjar spiċċa
+116|f'
+117|{0} kWh qsim mhux magħruf (kien nieqes valur imkejjel)
+118|Stat fil-bidu:
+119|Ir-regolatur sospiż: nieqes valur imkejjel (PV, grilja, batterija jew SoC)
+120|Il-valuri mkejla reġgħu lura, ir-regolatur ikompli
+121|Id-devjazzjoni mir-referenza spiċċat
+122|Devjazzjoni mir-referenza: ir-regolatur kien jistabbilixxi {0} A, referenza {1} A ({2} A)
+123|Iċċarġja fil-perjodu ta' ħin b'{0} A mill-grilja
+124|Iċċarġja direttament b'{0} A{1}
+125|Iċċarġja mis-sovrappjù b'{0} A (PV {1} W)
+126|Qed jistenna valuri mkejla (nieqes PV, grilja jew livell tal-batterija)
+127|Osserva biss – ir-regolatur ma jiċċarġjax
+128|Ebda vettura mqabbda
+129|Imblukkar §14a – massimu 6 A, ebda bidu
+130|Skeda – qed tistenna l-perjodu ta' ħin (ebda perjodu ta' ħin impostat)
+131|Iċċarġja fil-perjodu ta' ħin b'{0} A mill-grilja (sa {1})
+132|Mira {0} % milħuqa – lest
+133|, karozza {0} % → mira {1} %
+134|Dirett – qed jistenna{0}
+135|Jibda direttament b'{0} A – qed jistenna l-wallbox{1}
+136| · perjodu ta' ħin minn {0}
+137|Qed jistenna – konsumatur bi prijorità qed jaħdem (PV {0} W){1}
+138|Qed jistenna batterija mimlija (batterija {0} % → bidu minn {1} %, previżjoni li fadal {2} kWh){3}
+139|Pawża – protezzjoni tal-batterija (batterija {0} %)
+140|Qed jgħaddi s-sħab – il-batterija qed tipprovdi (batterija {0} %)
+141|Qed jistenna batterija mimlija (batterija {0} % → {1} %){2}
+142|Iċċarġja biss meta jkun mistenni biżżejjed PV llum (previżjoni li fadal {0} kWh, meħtieġ {1} kWh){2}
+143|Qed jistenna sovrappjù (disponibbli {0} W, meħtieġ {1} W għal 5 min){2}
+144|Qed jistenna sovrappjù solari (PV {0} W, bidu minn {1} W{2}){3}
+145|Imblukkar il-bidu – ftit wara li jintefa
+146|PV dgħajjef wisq ({0} W) – il-ħin tat-tifi qed jaħdem
+147|Pawża (PV {0} W, batterija {1} %)
+148|Jibda b'{0} A – qed jistenna l-wallbox (PV {1} W)
+149|Osserva biss – ir-regolatur kien jistabbilixxi {0} A
+150|Wallbox mitfi
+151|Mitfi – ma jiġi ċċarġjat xejn
+152|Skeda – qed tistenna l-perjodu ta' ħin ({0}–{1})
+153|, previżjoni li fadal {0} kWh
+154|Illum
+155|Pjan
+156|Storja
+157|Reġistru
+158|Settings
+159|Solari
+160|Dirett
+161|Skeda
+162|Solari (sovrappjù)
+163|mixgħul
+164|mitfi
+165|Iċċarġjar bis-sovrappjù
+166|Iċċarġjar, il-batterija tgħaddi
+167|Pawża: protezzjoni tal-batterija
+168|Qed jistenna x-xemx
+169|Pawża: il-batterija qed timtela
+170|Imblukkar il-bidu
+171|PV dgħajjef wisq
+172|PV dgħajjef wisq, ħin tat-tifi
+173|Imblukkar §14a
+174|Stennija: previżjoni dgħajfa wisq
+175|Stennija: timtela l-batterija
+176|Stennija: konsumatur bi prijorità
+177|Iċċarġjar fil-perjodu ta' ħin
+178|Skeda: qed tistenna l-perjodu ta' ħin
+179|Il-wallbox jirrapporta t-tmiem
+180|Timeout ta' inattività
+181|Kejl reset
+182|spiċċa manwalment
+183|Sessjoni ta' ċċarġjar
+184|Regolatur tas-sovrappjù (osservat)
+185|Kontroll taċ-ċarġ
+186|Batterija {0}% < {1}%
+187|Konsumatur bi prijorità qed jaħdem
+188|Batterija {0}% < bidu {1}%
+189|disponibbli {0}W < {1}W
+190|Kundizzjoni tal-bidu qed taħdem
+191|PV {0}W < {1}W
+192|Previżjoni li fadal {0} kWh < {1} kWh
+193|Solari twaqqaf
+194|Il-ħin tat-tifi qed jaħdem
+195|Il-batterija tappoġġa
+196|Sovrappjù żgħir wisq għal żmien twil wisq
+197|Sovrappjù {0}W
+198|Mira {0}% milħuqa | Karozza: {1}%
+199|Dirett {0}A
+200|Perjodu ta' ħin {0}A
+201|barra mill-perjodu ta' ħin
+202|ebda vettura
+203|mhux magħruf
+204|mhux mqabbad
+205|għażla manwali
+206|livell taċ-ċarġ jogħla
+207|plakka
+208|pożizzjoni
+209|vettura waħdanija
+210|Wallbox MIXGĦUL ({0})
+211|Wallbox MITFI ({0})
+212|Limitu {0} A ({1})
+213|konnessjoni ġdida
+214|valur fil-mira nbidel
+215|Limitu mhux aċċettat, qed jerġa' jipprova
+216|Tentattiv ta' sigurtà wara l-konnessjoni
+217|Il-wallbox ma jagħtix kurrent minkejja l-limitu {0} A (sospiż): x'aktarx profil taċ-ċarġ qadim qed jinżamm, jekk jogħġbok ħassar il-profili taċ-ċarġ
+218|Vettura rikonoxxuta wara: {0} (il-livell taċ-ċarġ tela')
+219|{0}: {1} (effettiv: {2})
+220|Kontroll taċ-ċarġ ATTIV: il-limitu u l-bidu qed jiġu stabbiliti
+221|Kontroll taċ-ċarġ MITFI: osserva biss, xejn ma jiġi stabbilit aktar
+222|Ma jistax jirregola: ebda entità tal-limitu kkonfigurata
+223|Il-kmand falla ({0}): {1}

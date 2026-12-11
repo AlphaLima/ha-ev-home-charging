@@ -1,0 +1,224 @@
+0|Battery
+1|Grid
+2|now
+3|No plan data yet – the controller needs measurements (PV, grid, battery level).
+4|Battery actual
+5|Battery plan
+6|PV
+7|Car charging power
+8|Base {0} %
+9|Minimum charge for car start {0} %
+10|Daily target {0} %
+11|Battery is above the minimum charge – the car starts as soon as {0} W of surplus is available for 5 min.
+12|Car from approx. {0}
+13|Car starts at the earliest around {0} (when the battery reaches the minimum charge according to plan).
+14|Battery has reached the daily target – the car gets the surplus.
+15|Time window {0}
+16|until {0}
+17|Charging plan today
+18|(forecast plan off – classic rules)
+19|PV forecast remaining today
+20|minus house consumption {0} kWh = gain {1} kWh
+21|Minimum charge for car start
+22|Battery now {0} % · Base {1} % · Target {2} %
+23|Battery target power
+24|{0} h until {1} o'clock · Capacity {2} kWh
+25|Grid (+ import)
+26|Battery (+ discharging)
+27|Battery level
+28|Car level
+29|{0} now
+30|Charging power now
+31|Period
+32|Actual values
+33|Loading history …
+34|No entities of EV Home Charging found. Is the integration set up?
+35|This tab could not be drawn.
+36|Menu
+37|Wallbox
+38|overnight
+39|Off
+40|On
+41|Charging · {0} kW
+42|Detecting vehicle …
+43|Car
+44|detected: {0}
+45|Direct: charges immediately at {0} A up to {1} % – regardless of sun and schedule.
+46|Solar: charges with PV surplus.
+47|Schedule: charges in the time window {0} at {1} A from the grid{2}.
+48|, if the sun is not enough
+49|Schedule: no time window set yet (Settings tab).
+50|Everything off: nothing is charged.
+51|Charging log
+52|Wallbox on
+53|Wallbox off
+54|Target
+55|Lower charging target
+56|Raise charging target
+57|Power
+58|Current
+59|Session
+60|Sun {0} W
+61|Battery {0} W
+62|Grid {0} W
+63|Charging
+64|Direct charging current
+65|Observe only: the integration changes nothing on the wallbox. Turn it on under Settings → Devices &amp; services → EV Home Charging → Configure ("Charge control active").
+66|Time window
+67|The <b>Schedule</b> switch charges from the grid in this window. Together with <b>Solar</b>, only what the sun cannot provide is topped up.
+68|Charging time window
+69|Charging start
+70|Charging end
+71|From
+72|To
+73|Charging current
+74|Vehicle
+75|Which car is charging is detected automatically (rising charge level, plug, location). The vehicles come from Drive Energy Doc. Here you can set it by hand.
+76|Now: {0}
+77|still unknown
+78|Automatic
+79|Charging target
+80|Charging stops at this level (Direct, time window).
+81|Forecast plan
+82|(plan is off – classic rules)
+83|Controls when the car may start in sunshine without neglecting the home battery.
+84|Battery base
+85|Below this only the battery charges, the car never starts.
+86|Battery daily target
+87|The battery should reach this by the end of the solar period.
+88|Determine values automatically
+89|House consumption from the learned profile (without car), end of solar period from sunset. The fixed values below only act as a fallback.
+90|House consumption until evening (fallback)
+91|Currently used: <b>{0} kWh</b> ({1}).
+92|learned
+93|fixed value
+94|, not enough data yet – it learns daily
+95|End of solar period (fallback)
+96|Currently used: <b>{0} o'clock</b> ({1}).
+97|from sunset
+98|o'clock
+99|Forecast minimum
+100|Classic rules only: start only with this much remaining forecast.
+101|Entities, prices, interval and priority consumers: Settings → Devices &amp; services → EV Home Charging → Configure.
+102|Recent charging sessions
+103|Sun {0} · Battery {1} · Grid {2} kWh
+104|No session yet.
+105|Logbook
+106|No entries yet.
+107|Technical: controller
+108|(observed)
+109|Decision {0} A · Surplus {1} W
+110|Reference (Node-RED) {0} A
+111|Mixed price {0} €/kWh
+112|Charging started
+113|Reason: {0}
+114|Meter reading {0} kWh
+115|Charging finished
+116|in
+117|{0} kWh split unknown (measurement missing)
+118|State at start: 
+119|Controller paused: a measurement is missing (PV, grid, battery or SoC)
+120|Measurements are back, controller continues
+121|Deviation from reference ended
+122|Deviation from reference: controller would set {0} A, reference {1} A ({2} A)
+123|Charging in the time window at {0} A from the grid
+124|Charging directly at {0} A{1}
+125|Charging from surplus at {0} A (PV {1} W)
+126|Waiting for measurements (PV, grid or battery level missing)
+127|Observe only – controller would not charge
+128|No vehicle plugged in
+129|§14a lock – max. 6 A, no start
+130|Schedule – waiting for the time window (no time window set)
+131|Charging in the time window at {0} A from the grid (until {1})
+132|Target {0} % reached – done
+133|, car {0} % → target {1} %
+134|Direct – waiting{0}
+135|Starting directly at {0} A – waiting for wallbox{1}
+136| · time window from {0}
+137|Waiting – priority consumer is running (PV {0} W){1}
+138|Waiting for full battery (battery {0} % → start from {1} %, forecast remaining {2} kWh){3}
+139|Pause – battery protection (battery {0} %)
+140|Bridging clouds – battery is supplying (battery {0} %)
+141|Waiting for full battery (battery {0} % → {1} %){2}
+142|Charges only when enough PV is expected today (forecast remaining {0} kWh, needed {1} kWh){2}
+143|Waiting for surplus (available {0} W, needed {1} W for 5 min){2}
+144|Waiting for solar surplus (PV {0} W, start from {1} W{2}){3}
+145|Start lock – shortly after switching off
+146|PV too weak ({0} W) – switch-off timer running
+147|Pause (PV {0} W, battery {1} %)
+148|Starting at {0} A – waiting for wallbox (PV {1} W)
+149|Observe only – controller would set {0} A
+150|Wallbox switched off
+151|Off – nothing is charged
+152|Schedule – waiting for the time window ({0}–{1})
+153|, forecast remaining {0} kWh
+154|Today
+155|Plan
+156|History
+157|Log
+158|Settings
+159|Solar
+160|Direct
+161|Schedule
+162|Solar (surplus)
+163|on
+164|off
+165|Charging with surplus
+166|Charging, battery bridging
+167|Pause: battery protection
+168|Waiting for sun
+169|Pause: battery is filling
+170|Start lock
+171|PV too weak
+172|PV too weak, switch-off timer
+173|§14a lock
+174|Waiting: forecast too weak
+175|Waiting: fill battery
+176|Waiting: priority consumer
+177|Charging in time window
+178|Schedule: waiting for time window
+179|Wallbox reports end
+180|Idle timeout
+181|Meter reset
+182|ended manually
+183|Charging session
+184|Surplus controller (observed)
+185|Charge control
+186|Battery {0}% < {1}%
+187|Priority consumer is running
+188|Battery {0}% < start {1}%
+189|available {0}W < {1}W
+190|Start condition running
+191|PV {0}W < {1}W
+192|Forecast remaining {0} kWh < {1} kWh
+193|Solar stopped
+194|Switch-off timer running
+195|Battery supports
+196|Surplus too small for too long
+197|Surplus {0}W
+198|Target {0}% reached | Car: {1}%
+199|Direct {0}A
+200|Time window {0}A
+201|outside the time window
+202|no vehicle
+203|unknown
+204|not plugged in
+205|manual selection
+206|charge level rising
+207|plug
+208|location
+209|only vehicle
+210|Wallbox ON ({0})
+211|Wallbox OFF ({0})
+212|Limit {0} A ({1})
+213|new connection
+214|setpoint changed
+215|limit not accepted, retrying
+216|safety repeat after connection
+217|Wallbox gives no power despite limit {0} A (paused): an old charging profile is probably stuck, please clear the charging profiles
+218|Vehicle detected afterwards: {0} (charge level rose)
+219|{0}: {1} (effective: {2})
+220|Charge control ACTIVE: limit and start are being set
+221|Charge control OFF: observe only, nothing is set any more
+222|Cannot control: no limit entity configured
+223|Command failed ({0}): {1}

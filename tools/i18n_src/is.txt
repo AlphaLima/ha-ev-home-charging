@@ -1,0 +1,224 @@
+0|Rafhlaða
+1|Net
+2|núna
+3|Engin áætlunargögn enn – stýringin þarf mæligildi (PV, net, hleðslustaða rafhlöðu).
+4|Rafhlaða raun
+5|Rafhlaða áætlun
+6|PV
+7|Hleðsluafl bíls
+8|Gólf {0} %
+9|Lágmarkshleðsla bílræsingar {0} %
+10|Dagsmarkmið {0} %
+11|Rafhlaðan er yfir lágmarkshleðslu – bíllinn ræsist um leið og {0} W afgangur hefur verið til staðar í 5 mín.
+12|Bíll frá um kl. {0}
+13|Bíllinn ræsist í fyrsta lagi um kl. {0} (þegar rafhlaðan nær lágmarkshleðslu samkvæmt áætlun).
+14|Rafhlaðan hefur náð dagsmarkmiðinu – bíllinn fær afganginn.
+15|Tímabil {0}
+16|til {0}
+17|Hleðsluáætlun í dag
+18|(Spááætlun slökkt – hefðbundnar reglur)
+19|PV-spá fyrir afgang dagsins
+20|mínus heimilisnotkun {0} kWh = aukning {1} kWh
+21|Lágmarkshleðsla bílræsingar
+22|Rafhlaða núna {0} % · gólf {1} % · markmið {2} %
+23|Markafl rafhlöðu
+24|{0} klst. til kl. {1} · afkastageta {2} kWh
+25|Net (+ kaup)
+26|Rafhlaða (+ afhleðsla)
+27|Hleðslustaða rafhlöðu
+28|Hleðslustaða bíls
+29|{0} núna
+30|Hleðsluafl núna
+31|Tímabil
+32|Raungildi
+33|Hleð ferli …
+34|Engar einingar frá EV Home Charging fundust. Er samþættingin sett upp?
+35|Ekki tókst að teikna þennan flipa.
+36|Valmynd
+37|Wallbox
+38|yfir nóttina
+39|Slökkt
+40|Kveikt
+41|Hleður · {0} kW
+42|Auðkenni ökutækis er greint …
+43|Bíll
+44|greint: {0}
+45|Beint: hleður strax með {0} A upp í {1} % – óháð sól og tímaáætlun.
+46|Solar: hleður með PV-afgangi.
+47|Tímaáætlun: hleður á tímabilinu {0} með {1} A frá netinu{2}.
+48|, ef sólin nægir ekki
+49|Tímaáætlun: ekkert tímabil stillt enn (flipinn Stillingar).
+50|Allt slökkt: ekkert er hlaðið.
+51|Hleðsluskrá
+52|Wallbox kveikt
+53|Wallbox slökkt
+54|Markmið
+55|Lækka hleðslumarkmið
+56|Hækka hleðslumarkmið
+57|Afl
+58|Straumur
+59|Lota
+60|Sól {0} W
+61|Rafhlaða {0} W
+62|Net {0} W
+63|Hleðsla
+64|Beinn hleðslustraumur
+65|Aðeins vöktun: samþættingin breytir engu á wallbox. Kveikt undir Stillingar → Tæki &amp; þjónustur → EV Home Charging → Stilla („Hleðslustýring virk”).
+66|Tímabil
+67|Rofinn <b>Tímaáætlun</b> hleður á þessu tímabili frá netinu. Ásamt <b>Solar</b> er aðeins hlaðið það sem sólin nær ekki.
+68|Hleðslutímabil
+69|Hleðsla hefst
+70|Hleðslu lýkur
+71|Frá
+72|Til
+73|Hleðslustraumur
+74|Ökutæki
+75|Hvaða bíll hleður er greint sjálfkrafa (hækkandi hleðslustaða, tengi, staðsetning). Ökutækin koma úr Drive Energy Doc. Hér getur þú valið það handvirkt.
+76|Núna: {0}
+77|enn óþekkt
+78|Sjálfvirkt
+79|Hleðslumarkmið
+80|Eftir þetta er ekki hlaðið meira (Beint, tímabil).
+81|Spááætlun
+82|(Áætlun er slökkt – hefðbundnar reglur)
+83|Stýrir því hvenær bíllinn má ræsast í sól án þess að vanrækja heimilisrafhlöðuna.
+84|Gólf rafhlöðu
+85|Fyrir neðan það hleður aðeins rafhlaðan, bíllinn ræsist aldrei.
+86|Dagsmarkmið rafhlöðu
+87|Rafhlaðan á að ná þessu við lok sólartímans.
+88|Ákvarða gildi sjálfkrafa
+89|Heimilisnotkun úr lærðum ferli (án bíls), sólarlok frá sólsetri. Föstu gildin fyrir neðan gilda aðeins til vara.
+90|Heimilisnotkun fram á kvöld (varagildi)
+91|Notað núna: <b>{0} kWh</b> ({1}).
+92|lært
+93|fast gildi
+94|, enn of fá gögn – það lærir daglega
+95|Lok sólartíma (varagildi)
+96|Notað núna: <b>kl. {0}</b> ({1}).
+97|frá sólsetri
+98|kl.
+99|Lágmark spár
+100|Aðeins hefðbundnar reglur: ræsing ekki fyrr en spáð afgangsframleiðsla nær þessu.
+101|Einingar, verð, takt og forgangsnotendur: Stillingar → Tæki &amp; þjónustur → EV Home Charging → Stilla.
+102|Síðustu hleðslulotur
+103|Sól {0} · rafhlaða {1} · net {2} kWh
+104|Engin lota enn.
+105|Skrá
+106|Engar færslur enn.
+107|Tækni: stýring
+108|(vöktuð)
+109|Ákvörðun {0} A · afgangur {1} W
+110|Viðmið (Node-RED) {0} A
+111|Blandað verð {0} €/kWh
+112|Hleðsla hófst
+113|Ástæða: {0}
+114|Mælistaða {0} kWh
+115|Hleðslu lauk
+116|eftir
+117|{0} kWh skipting óþekkt (mæligildi vantaði)
+118|Staða í upphafi: 
+119|Stýring í bið: mæligildi vantar (PV, net, rafhlaða eða SoC)
+120|Mæligildi komin aftur, stýringin heldur áfram
+121|Frávik frá viðmiði lauk
+122|Frávik frá viðmiði: stýringin myndi stilla {0} A, viðmið {1} A ({2} A)
+123|Hleður á tímabilinu með {0} A frá netinu
+124|Hleður beint með {0} A{1}
+125|Hleður úr afgangi með {0} A (PV {1} W)
+126|Bíð eftir mæligildum (PV, net eða hleðslustöðu rafhlöðu vantar)
+127|Aðeins vöktun – stýringin myndi ekki hlaða
+128|Ekkert ökutæki tengt
+129|§14a-lokun – hámark 6 A, engin ræsing
+130|Tímaáætlun – bíður eftir tímabili (ekkert tímabil stillt)
+131|Hleður á tímabilinu með {0} A frá netinu (til {1})
+132|Markmiði {0} % náð – lokið
+133|, bíll {0} % → markmið {1} %
+134|Beint – bíður{0}
+135|Ræsist beint með {0} A – bíður eftir wallbox{1}
+136| · tímabil frá {0}
+137|Bíð – forgangsnotandi í gangi (PV {0} W){1}
+138|Bíð eftir fullri rafhlöðu (rafhlaða {0} % → ræsing frá {1} %, spá fyrir afgang {2} kWh){3}
+139|Hlé – vörn rafhlöðu (rafhlaða {0} %)
+140|Brúar skýjahulu – rafhlaðan gefur (rafhlaða {0} %)
+141|Bíð eftir fullri rafhlöðu (rafhlaða {0} % → {1} %){2}
+142|Hleður ekki fyrr en nægur PV er væntanlegur í dag (spá fyrir afgang {0} kWh, þarf {1} kWh){2}
+143|Bíð eftir afgangi (tiltækt {0} W, þarf {1} W í 5 mín){2}
+144|Bíð eftir sólarafgangi (PV {0} W, ræsing frá {1} W{2}){3}
+145|Innkveikjulæsing – stuttu eftir slökkvun
+146|PV of veikur ({0} W) – slökkvitímamælir í gangi
+147|Hlé (PV {0} W, rafhlaða {1} %)
+148|Ræsist með {0} A – bíður eftir wallbox (PV {1} W)
+149|Aðeins vöktun – stýringin myndi stilla {0} A
+150|Wallbox slökkt
+151|Slökkt – ekkert er hlaðið
+152|Tímaáætlun – bíður eftir tímabili ({0}–{1})
+153|, spá fyrir afgang {0} kWh
+154|Í dag
+155|Áætlun
+156|Ferill
+157|Skrá
+158|Stillingar
+159|Solar
+160|Beint
+161|Tímaáætlun
+162|Solar (afgangur)
+163|kveikt
+164|slökkt
+165|Hleðsla með afgangi
+166|Hleðsla, rafhlaða brúar
+167|Hlé: vörn rafhlöðu
+168|Bíð eftir sól
+169|Hlé: rafhlaðan fyllist
+170|Innkveikjulæsing
+171|PV of veikur
+172|PV of veikur, slökkvitímamælir
+173|§14a-lokun
+174|Bið: spá of veik
+175|Bið: fylla rafhlöðu
+176|Bið: forgangsnotandi
+177|Hleðsla á tímabili
+178|Tímaáætlun: bíður eftir tímabili
+179|Wallbox tilkynnir lok
+180|Aðgerðaleysis-tímamörk
+181|Teljari endurstilltur
+182|lokið handvirkt
+183|Hleðslulota
+184|Afgangsstýring (vöktuð)
+185|Hleðslustýring
+186|Rafhlaða {0}% < {1}%
+187|Forgangsnotandi í gangi
+188|Rafhlaða {0}% < ræsing {1}%
+189|tiltækt {0}W < {1}W
+190|Ræsiskilyrði í gangi
+191|PV {0}W < {1}W
+192|Spá fyrir afgang {0} kWh < {1} kWh
+193|Solar stöðvað
+194|Slökkvitímamælir í gangi
+195|Rafhlaða styður
+196|Afgangur of lítill of lengi
+197|Afgangur {0}W
+198|Markmiði {0}% náð | Bíll: {1}%
+199|Beint {0}A
+200|Tímabil {0}A
+201|utan tímabils
+202|ekkert ökutæki
+203|óþekkt
+204|ekki tengt
+205|Handvalið
+206|Hleðslustaða hækkar
+207|Tengi
+208|Staðsetning
+209|eina ökutækið
+210|Wallbox KVEIKT ({0})
+211|Wallbox SLÖKKT ({0})
+212|Mörk {0} A ({1})
+213|Tenging aftur
+214|Markgildi breytt
+215|Mörk ekki tekin upp, aftur
+216|Öryggisendurtekning eftir tengingu
+217|Wallbox veitir engan straum þrátt fyrir mörk {0} A (í hléi): gamalt hleðslusnið er líklega fast, eyddu hleðslusniðum
+218|Ökutæki greint eftir á: {0} (hleðslustaða hækkaði)
+219|{0}: {1} (virkar: {2})
+220|Hleðslustýring VIRK: mörk og ræsing eru stillt
+221|Hleðslustýring SLÖKKT: aðeins vöktun, ekkert er stillt lengur
+222|Get ekki stýrt: engin markaeining stillt
+223|Skipun mistókst ({0}): {1}

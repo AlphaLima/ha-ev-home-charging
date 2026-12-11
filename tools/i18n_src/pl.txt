@@ -1,0 +1,224 @@
+0|Akumulator
+1|Sieć
+2|teraz
+3|Brak jeszcze danych planu – regulator potrzebuje pomiarów (PV, sieć, poziom naładowania akumulatora).
+4|Akumulator rzecz.
+5|Akumulator plan
+6|PV
+7|Moc ładowania auta
+8|Podstawa {0} %
+9|Minimalne naładowanie do startu auta {0} %
+10|Cel dzienny {0} %
+11|Akumulator jest powyżej minimalnego naładowania – auto wystartuje, gdy nadwyżka {0} W utrzyma się przez 5 min.
+12|Auto od ok. {0}
+13|Auto wystartuje najwcześniej ok. {0} (gdy akumulator według planu osiągnie minimalne naładowanie).
+14|Akumulator osiągnął cel dzienny – auto dostaje nadwyżkę.
+15|Okno czasowe {0}
+16|do {0}
+17|Plan ładowania na dziś
+18|(plan z prognozą wyłączony – reguły klasyczne)
+19|Prognoza PV na resztę dnia
+20|minus zużycie domu {0} kWh = przyrost {1} kWh
+21|Minimalne naładowanie do startu auta
+22|Akumulator teraz {0} % · podstawa {1} % · cel {2} %
+23|Moc zadana akumulatora
+24|{0} h do godz. {1} · pojemność {2} kWh
+25|Sieć (+ pobór)
+26|Akumulator (+ rozładowuje)
+27|Poziom naładowania akumulatora
+28|Poziom naładowania auta
+29|{0} teraz
+30|Moc ładowania teraz
+31|Okres
+32|Wartości rzeczywiste
+33|Ładowanie przebiegu …
+34|Nie znaleziono encji EV Home Charging. Czy integracja jest skonfigurowana?
+35|Nie udało się narysować tej zakładki.
+36|Menu
+37|Wallbox
+38|przez noc
+39|Wył.
+40|Wł.
+41|Ładuje · {0} kW
+42|Rozpoznawanie pojazdu …
+43|Auto
+44|rozpoznano: {0}
+45|Bezpośrednio: ładuje od razu prądem {0} A do {1} % – niezależnie od słońca i harmonogramu.
+46|Solar: ładuje nadwyżką PV.
+47|Harmonogram: ładuje w oknie czasowym {0} prądem {1} A z sieci{2}.
+48|, gdy słońca nie wystarcza
+49|Harmonogram: nie ustawiono jeszcze okna czasowego (zakładka Ustawienia).
+50|Wszystko wyłączone: nie jest ładowane.
+51|Dziennik ładowania
+52|Wallbox wł.
+53|Wallbox wył.
+54|Cel
+55|Obniż cel ładowania
+56|Podwyższ cel ładowania
+57|Moc
+58|Prąd
+59|Sesja
+60|Słońce {0} W
+61|Akumulator {0} W
+62|Sieć {0} W
+63|Ładowanie
+64|Prąd ładowania bezpośredniego
+65|Tylko obserwacja: integracja niczego nie zmienia w Wallboxie. Włączenie w Ustawienia → Urządzenia i usługi → EV Home Charging → Konfiguruj („Sterowanie ładowaniem aktywne”).
+66|Okno czasowe
+67|Przełącznik <b>Harmonogram</b> ładuje w tym oknie z sieci. Razem z <b>Solar</b> doładowywane jest tylko to, czego nie dostarczy słońce.
+68|Okno czasowe ładowania
+69|Start ładowania
+70|Koniec ładowania
+71|Od
+72|Do
+73|Prąd ładowania
+74|Pojazd
+75|To, które auto się ładuje, jest rozpoznawane automatycznie (rosnący poziom naładowania, wtyczka, lokalizacja). Pojazdy pochodzą z Drive Energy Doc. Tutaj możesz wybrać je ręcznie.
+76|Teraz: {0}
+77|jeszcze nieznany
+78|Automatycznie
+79|Cel ładowania
+80|Po osiągnięciu tej wartości ładowanie się kończy (Bezpośrednio, okno czasowe).
+81|Plan z prognozą
+82|(plan wyłączony – reguły klasyczne)
+83|Określa, kiedy auto może wystartować przy słońcu, bez zaniedbywania domowego akumulatora.
+84|Podstawa akumulatora
+85|Poniżej tej wartości ładuje się tylko akumulator, auto nigdy nie startuje.
+86|Cel dzienny akumulatora
+87|Akumulator ma go osiągnąć do końca czasu słonecznego.
+88|Ustalaj wartości automatycznie
+89|Zużycie domu z wyuczonego przebiegu (bez auta), koniec słońca z zachodu słońca. Stałe wartości poniżej służą tylko jako rezerwa.
+90|Zużycie domu do wieczora (rezerwa)
+91|Obecnie używane: <b>{0} kWh</b> ({1}).
+92|wyuczone
+93|wartość stała
+94|, jeszcze za mało danych – uczy się codziennie
+95|Koniec czasu słonecznego (rezerwa)
+96|Obecnie używane: <b>godz. {0}</b> ({1}).
+97|z zachodu słońca
+98|godz.
+99|Minimum prognozy
+100|Tylko reguły klasyczne: start dopiero przy takiej prognozie na resztę dnia.
+101|Encje, ceny, takt i odbiorniki priorytetowe: Ustawienia → Urządzenia i usługi → EV Home Charging → Konfiguruj.
+102|Ostatnie sesje ładowania
+103|Słońce {0} · akumulator {1} · sieć {2} kWh
+104|Brak jeszcze sesji.
+105|Dziennik
+106|Brak jeszcze wpisów.
+107|Technika: regulator
+108|(obserwowany)
+109|Decyzja {0} A · nadwyżka {1} W
+110|Referencja (Node-RED) {0} A
+111|Cena mieszana {0} €/kWh
+112|Ładowanie rozpoczęte
+113|Powód: {0}
+114|Stan licznika {0} kWh
+115|Ładowanie zakończone
+116|za
+117|{0} kWh podział nieznany (brak wartości pomiaru)
+118|Stan na starcie: 
+119|Regulator wstrzymany: brak wartości pomiaru (PV, sieć, akumulator lub SoC)
+120|Pomiary znów dostępne, regulator pracuje dalej
+121|Odchylenie od referencji zakończone
+122|Odchylenie od referencji: regulator ustawiłby {0} A, referencja {1} A ({2} A)
+123|Ładuje w oknie czasowym prądem {0} A z sieci
+124|Ładuje bezpośrednio prądem {0} A{1}
+125|Ładuje z nadwyżki prądem {0} A (PV {1} W)
+126|Czekam na pomiary (brak PV, sieci lub poziomu naładowania akumulatora)
+127|Tylko obserwacja – regulator by nie ładował
+128|Brak podłączonego pojazdu
+129|Blokada §14a – maks. 6 A, bez startu
+130|Harmonogram – czeka na okno czasowe (nie ustawiono okna czasowego)
+131|Ładuje w oknie czasowym prądem {0} A z sieci (do {1})
+132|Cel {0} % osiągnięty – gotowe
+133|, auto {0} % → cel {1} %
+134|Bezpośrednio – czeka{0}
+135|Startuje bezpośrednio prądem {0} A – czeka na Wallbox{1}
+136| · okno czasowe od {0}
+137|Czeka – działa odbiornik priorytetowy (PV {0} W){1}
+138|Czeka na pełny akumulator (akumulator {0} % → start od {1} %, prognoza reszty {2} kWh){3}
+139|Pauza – ochrona akumulatora (akumulator {0} %)
+140|Przeczekuje chmury – akumulator zasila (akumulator {0} %)
+141|Czeka na pełny akumulator (akumulator {0} % → {1} %){2}
+142|Ładuje dopiero, gdy dziś spodziewane jest dość PV (prognoza reszty {0} kWh, potrzeba {1} kWh){2}
+143|Czeka na nadwyżkę (dostępne {0} W, potrzeba {1} W przez 5 min){2}
+144|Czeka na nadwyżkę solarną (PV {0} W, start od {1} W{2}){3}
+145|Blokada włączenia – krótko po wyłączeniu
+146|PV za słabe ({0} W) – timer wyłączenia działa
+147|Pauza (PV {0} W, akumulator {1} %)
+148|Startuje prądem {0} A – czeka na Wallbox (PV {1} W)
+149|Tylko obserwacja – regulator ustawiłby {0} A
+150|Wallbox wyłączony
+151|Wył. – nie jest ładowane
+152|Harmonogram – czeka na okno czasowe ({0}–{1})
+153|, prognoza reszty {0} kWh
+154|Dziś
+155|Plan
+156|Przebieg
+157|Dziennik
+158|Ustawienia
+159|Solar
+160|Bezpośrednio
+161|Harmonogram
+162|Solar (nadwyżka)
+163|wł.
+164|wył.
+165|Ładowanie nadwyżką
+166|Ładowanie, akumulator przeczekuje
+167|Pauza: ochrona akumulatora
+168|Czekanie na słońce
+169|Pauza: akumulator się ładuje
+170|Blokada włączenia
+171|PV za słabe
+172|PV za słabe, timer wyłączenia
+173|Blokada §14a
+174|Czekanie: prognoza za słaba
+175|Czekanie: ładowanie akumulatora
+176|Czekanie: odbiornik priorytetowy
+177|Ładowanie w oknie czasowym
+178|Harmonogram: czeka na okno czasowe
+179|Wallbox zgłasza koniec
+180|Przekroczenie czasu bezczynności
+181|Licznik wyzerowany
+182|zakończone ręcznie
+183|Sesja ładowania
+184|Regulator nadwyżki (obserwowany)
+185|Sterowanie ładowaniem
+186|Akumulator {0}% < {1}%
+187|Działa odbiornik priorytetowy
+188|Akumulator {0}% < start {1}%
+189|dostępne {0}W < {1}W
+190|Warunek startu trwa
+191|PV {0}W < {1}W
+192|Prognoza reszty {0} kWh < {1} kWh
+193|Solar zatrzymany
+194|Timer wyłączenia działa
+195|Akumulator wspiera
+196|Nadwyżka zbyt długo za mała
+197|Nadwyżka {0}W
+198|Cel {0}% osiągnięty | Auto: {1}%
+199|Bezpośrednio {0}A
+200|Okno czasowe {0}A
+201|poza oknem czasowym
+202|brak pojazdu
+203|nieznany
+204|niepodłączony
+205|Wybór ręczny
+206|Poziom naładowania rośnie
+207|Wtyczka
+208|Lokalizacja
+209|jedyny pojazd
+210|Wallbox WŁ. ({0})
+211|Wallbox WYŁ. ({0})
+212|Limit {0} A ({1})
+213|Ponowne połączenie
+214|Wartość zadana zmieniona
+215|Limit nie został przyjęty, ponownie
+216|Powtórzenie zabezpieczające po nawiązaniu połączenia
+217|Wallbox nie udostępnia prądu mimo limitu {0} A (wstrzymany): prawdopodobnie utknął stary profil ładowania, usuń profile ładowania
+218|Pojazd rozpoznany później: {0} (poziom naładowania wzrósł)
+219|{0}: {1} (działa: {2})
+220|Sterowanie ładowaniem AKTYWNE: limit i start są ustawiane
+221|Sterowanie ładowaniem WYŁ.: tylko obserwacja, nic nie jest już ustawiane
+222|Nie można regulować: nie skonfigurowano encji limitu
+223|Polecenie nie powiodło się ({0}): {1}

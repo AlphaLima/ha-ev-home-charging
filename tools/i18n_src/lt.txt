@@ -1,0 +1,224 @@
+0|Akumuliatorius
+1|Tinklas
+2|dabar
+3|Plano duomenų dar nėra – reguliatoriui reikia matavimo verčių (PV, tinklas, akumuliatoriaus įkrovos lygis).
+4|Akumuliatorius faktinis
+5|Akumuliatorius planas
+6|PV
+7|Automobilio įkrovimo galia
+8|Riba {0} %
+9|Minimali įkrova automobilio paleidimui {0} %
+10|Dienos tikslas {0} %
+11|Akumuliatorius viršija minimalią įkrovą – automobilis pradės krauti, kai 5 min. bus {0} W pertekliaus.
+12|Automobilis nuo apie {0}
+13|Automobilis pradeda krauti ne anksčiau kaip apie {0} (kai akumuliatorius pagal planą pasieks minimalią įkrovą).
+14|Akumuliatorius pasiekė dienos tikslą – automobilis gauna perteklių.
+15|Laiko langas {0}
+16|iki {0}
+17|Šiandienos įkrovimo planavimas
+18|(Prognozės planas išjungtas – klasikinės taisyklės)
+19|PV prognozė likusi šiandien
+20|minus namų suvartojimas {0} kWh = prieaugis {1} kWh
+21|Minimali įkrova automobilio paleidimui
+22|Akumuliatorius dabar {0} % · Riba {1} % · Tikslas {2} %
+23|Akumuliatoriaus tikslinė galia
+24|{0} val. iki {1} val. · Talpa {2} kWh
+25|Tinklas (+ paėmimas)
+26|Akumuliatorius (+ išsikrauna)
+27|Akumuliatoriaus įkrovos lygis
+28|Automobilio įkrovos lygis
+29|{0} dabar
+30|Įkrovimo galia dabar
+31|Laikotarpis
+32|Faktinės vertės
+33|Įkeliama istorija …
+34|EV Home Charging objektų nerasta. Ar integracija sukonfigūruota?
+35|Šio skirtuko nepavyko atvaizduoti.
+36|Meniu
+37|Wallbox
+38|per naktį
+39|Išjungta
+40|Įjungta
+41|Kraunama · {0} kW
+42|Atpažįstama transporto priemonė …
+43|Automobilis
+44|atpažinta: {0}
+45|Tiesiogiai: kraunama iš karto {0} A iki {1} % – nepriklausomai nuo saulės ir tvarkaraščio.
+46|Saulė: kraunama iš PV pertekliaus.
+47|Tvarkaraštis: kraunama laiko lange {0} iš tinklo {1} A srove{2}.
+48|, jei saulės nepakanka
+49|Tvarkaraštis: laiko langas dar nenustatytas (skirtukas Nustatymai).
+50|Viskas išjungta: nekraunama.
+51|Įkrovimo žurnalas
+52|Wallbox įjungtas
+53|Wallbox išjungtas
+54|Tikslas
+55|Sumažinti įkrovimo tikslą
+56|Padidinti įkrovimo tikslą
+57|Galia
+58|Srovė
+59|Seansas
+60|Saulė {0} W
+61|Akumuliatorius {0} W
+62|Tinklas {0} W
+63|Įkrovimas
+64|Tiesioginio įkrovimo srovė
+65|Tik stebėjimas: integracija nieko nekeičia wallbox įrenginyje. Įjungti: Nustatymai → Įrenginiai ir paslaugos → EV Home Charging → Konfigūruoti („Įkrovimo valdymas aktyvus”).
+66|Laiko langas
+67|Jungiklis <b>Tvarkaraštis</b> šiame lange kraunama iš tinklo. Kartu su <b>Saulė</b> papildomai kraunama tik tai, ko saulė nepajėgia.
+68|Įkrovimo laiko langas
+69|Įkrovimo pradžia
+70|Įkrovimo pabaiga
+71|Nuo
+72|Iki
+73|Įkrovimo srovė
+74|Transporto priemonė
+75|Koks automobilis kraunamas, atpažįstama automatiškai (kylantis įkrovos lygis, kištukas, vieta). Transporto priemonės gaunamos iš Drive Energy Doc. Čia gali nurodyti rankiniu būdu.
+76|Dabar: {0}
+77|dar nežinoma
+78|Automatiškai
+79|Įkrovimo tikslas
+80|Nuo čia nebekraunama (Tiesiogiai, laiko langas).
+81|Prognozės planas
+82|(Planas išjungtas – klasikinės taisyklės)
+83|Valdo, kada automobilis gali pradėti krauti saulėje, nepamiršdamas namų akumuliatoriaus.
+84|Akumuliatoriaus riba
+85|Žemiau jos kraunamas tik akumuliatorius, automobilis niekada nepradeda krauti.
+86|Akumuliatoriaus dienos tikslas
+87|Akumuliatorius turi jį pasiekti iki saulės laikotarpio pabaigos.
+88|Nustatyti vertes automatiškai
+89|Namų suvartojimas pagal išmoktą eigą (be automobilio), saulės laikotarpio pabaiga pagal saulėlydį. Žemiau nurodytos fiksuotos vertės taikomos tik kaip atsarginės.
+90|Namų suvartojimas iki vakaro (atsarginė)
+91|Dabar naudojama: <b>{0} kWh</b> ({1}).
+92|išmokta
+93|fiksuota vertė
+94|, dar per mažai duomenų – mokosi kasdien
+95|Saulės laikotarpio pabaiga (atsarginė)
+96|Dabar naudojama: <b>{0} val.</b> ({1}).
+97|pagal saulėlydį
+98|val.
+99|Prognozės minimumas
+100|Tik klasikinės taisyklės: pradėti tik nuo tokios likusios prognozės.
+101|Objektai, kainos, taktas ir pirmenybę turintys vartotojai: Nustatymai → Įrenginiai ir paslaugos → EV Home Charging → Konfigūruoti.
+102|Paskutiniai įkrovimo seansai
+103|Saulė {0} · Akumuliatorius {1} · Tinklas {2} kWh
+104|Seansų dar nėra.
+105|Žurnalas
+106|Įrašų dar nėra.
+107|Technika: reguliatorius
+108|(stebima)
+109|Sprendimas {0} A · Perteklius {1} W
+110|Nuoroda (Node-RED) {0} A
+111|Mišri kaina {0} €/kWh
+112|Įkrovimas pradėtas
+113|Priežastis: {0}
+114|Skaitiklio parodymai {0} kWh
+115|Įkrovimas baigtas
+116|po
+117|{0} kWh pasiskirstymas nežinomas (trūko matavimo vertės)
+118|Būsena pradžioje:
+119|Reguliatorius pristabdytas: trūksta matavimo vertės (PV, tinklas, akumuliatorius arba SoC)
+120|Matavimo vertės vėl yra, reguliatorius tęsia darbą
+121|Nuokrypis nuo nuorodos baigėsi
+122|Nuokrypis nuo nuorodos: reguliatorius nustatytų {0} A, nuoroda {1} A ({2} A)
+123|Kraunama laiko lange {0} A iš tinklo
+124|Kraunama tiesiogiai {0} A{1}
+125|Kraunama iš pertekliaus {0} A (PV {1} W)
+126|Laukiama matavimo verčių (trūksta PV, tinklo arba akumuliatoriaus įkrovos lygio)
+127|Tik stebėjimas – reguliatorius nekrautų
+128|Transporto priemonė neprijungta
+129|§14a blokada – maks. 6 A, be starto
+130|Tvarkaraštis – laukiama laiko lango (laiko langas nenustatytas)
+131|Kraunama laiko lange {0} A iš tinklo (iki {1})
+132|Tikslas {0} % pasiektas – baigta
+133|, automobilis {0} % → tikslas {1} %
+134|Tiesiogiai – laukiama{0}
+135|Pradeda tiesiogiai {0} A – laukiama wallbox{1}
+136| · Laiko langas nuo {0}
+137|Laukiama – veikia pirmenybę turintis vartotojas (PV {0} W){1}
+138|Laukiama pilno akumuliatoriaus (akumuliatorius {0} % → startas nuo {1} %, prognozė likusi {2} kWh){3}
+139|Pauzė – akumuliatoriaus apsauga (akumuliatorius {0} %)
+140|Peršoka debesis – akumuliatorius tiekia (akumuliatorius {0} %)
+141|Laukiama pilno akumuliatoriaus (akumuliatorius {0} % → {1} %){2}
+142|Kraunama tik tada, kai šiandien tikimasi pakankamai PV (prognozė likusi {0} kWh, reikia {1} kWh){2}
+143|Laukiama pertekliaus (prieinama {0} W, reikia {1} W 5 min.){2}
+144|Laukiama saulės pertekliaus (PV {0} W, startas nuo {1} W{2}){3}
+145|Įjungimo blokada – iškart po išjungimo
+146|PV per silpna ({0} W) – veikia išjungimo laikmatis
+147|Pauzė (PV {0} W, akumuliatorius {1} %)
+148|Pradeda {0} A – laukiama wallbox (PV {1} W)
+149|Tik stebėjimas – reguliatorius nustatytų {0} A
+150|Wallbox išjungtas
+151|Išjungta – nekraunama
+152|Tvarkaraštis – laukiama laiko lango ({0}–{1})
+153|, prognozė likusi {0} kWh
+154|Šiandien
+155|Planas
+156|Istorija
+157|Žurnalas
+158|Nustatymai
+159|Saulė
+160|Tiesiogiai
+161|Tvarkaraštis
+162|Saulė (perteklius)
+163|įjungta
+164|išjungta
+165|Įkrovimas iš pertekliaus
+166|Įkrovimas, akumuliatorius padeda
+167|Pauzė: akumuliatoriaus apsauga
+168|Laukiama saulės
+169|Pauzė: akumuliatorius pildosi
+170|Įjungimo blokada
+171|PV per silpna
+172|PV per silpna, išjungimo laikmatis
+173|§14a blokada
+174|Laukiama: prognozė per silpna
+175|Laukiama: akumuliatoriaus pildymas
+176|Laukiama: pirmenybę turintis vartotojas
+177|Įkrovimas laiko lange
+178|Tvarkaraštis: laukiama laiko lango
+179|Wallbox praneša apie pabaigą
+180|Neveiklumo laiko limitas
+181|Skaitiklis nustatytas iš naujo
+182|baigta rankiniu būdu
+183|Įkrovimo seansas
+184|Pertekliaus reguliatorius (stebima)
+185|Įkrovimo valdymas
+186|Akumuliatorius {0}% < {1}%
+187|Veikia pirmenybę turintis vartotojas
+188|Akumuliatorius {0}% < startas {1}%
+189|prieinama {0}W < {1}W
+190|Starto sąlyga vykdoma
+191|PV {0}W < {1}W
+192|Prognozė likusi {0} kWh < {1} kWh
+193|Saulė sustabdyta
+194|Veikia išjungimo laikmatis
+195|Akumuliatorius palaiko
+196|Perteklius per ilgai per mažas
+197|Perteklius {0}W
+198|Tikslas {0}% pasiektas | Automobilis: {1}%
+199|Tiesiogiai {0}A
+200|Laiko langas {0}A
+201|ne laiko lange
+202|nėra transporto priemonės
+203|nežinoma
+204|neprijungta
+205|Rankinis pasirinkimas
+206|Įkrovos lygis kyla
+207|Kištukas
+208|Vieta
+209|vienintelė transporto priemonė
+210|Wallbox ĮJUNGTAS ({0})
+211|Wallbox IŠJUNGTAS ({0})
+212|Riba {0} A ({1})
+213|Ryšys iš naujo
+214|Nustatyta vertė pakeista
+215|Riba nepriimta, dar kartą
+216|Saugos pakartojimas užmezgus ryšį
+217|Wallbox neleidžia srovės (pristabdyta) nepaisant {0} A ribos: tikriausiai užstrigo senas įkrovimo profilis, ištrinkite įkrovimo profilius
+218|Transporto priemonė atpažinta vėliau: {0} (įkrovos lygis pakilo)
+219|{0}: {1} (poveikis: {2})
+220|Įkrovimo valdymas AKTYVUS: riba ir startas nustatomi
+221|Įkrovimo valdymas IŠJUNGTAS: tik stebėjimas, nieko daugiau nenustatoma
+222|Negalima reguliuoti: nesukonfigūruotas ribos objektas
+223|Komanda nepavyko ({0}): {1}

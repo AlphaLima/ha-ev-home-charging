@@ -39,6 +39,7 @@ CONF_FEEDIN_PRICE_ENTITY = "feedin_price_entity"
 CONF_FEEDIN_PRICE_FIXED = "feedin_price_fixed"
 CONF_BATT_PRICE_ENTITY = "battery_price_entity"  # optional, sonst = Einspeisepreis
 CONF_BATT_PRICE_FIXED = "battery_price_fixed"
+CONF_BATT_PRICE_OFFSET = "battery_price_offset"  # EUR/kWh auf den Einspeisepreis, wenn kein eigener Akku-Wert gesetzt ist (z. B. -0,01 für Verschleiß)
 
 # Überschussregler (Stufe 3, nur beobachten)
 CONF_BATT_SOC = "battery_soc_entity"             # Akku-Ladestand in % (aktiviert den Beobachter)

@@ -11,7 +11,9 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any
 
-SOURCE_SESSION = "Heimladen Sitzung"
+from .i18n import DE, Translator
+
+SOURCE_SESSION = "Ladesitzung"
 SOURCE_CONTROLLER = "Überschussregler (beobachtet)"
 SOURCE_CONTROL = "Ladesteuerung"
 
@@ -60,53 +62,52 @@ def _duration(seconds: float) -> str:
     return f"{h} h {m} min" if h else f"{m} min"
 
 
-def _de(x: float, nd: int = 2) -> str:
-    return f"{x:.{nd}f}".replace(".", ",")
-
-
-def session_started(meter_kwh: float | None, power_w: float | None) -> Entry:
-    parts = ["Ladung gestartet"]
+def session_started(meter_kwh: float | None, power_w: float | None, tr: Translator = DE) -> Entry:
+    parts = [tr("Ladung gestartet")]
     if power_w:
-        parts.append(f"{power_w / 1000:.1f} kW".replace(".", ","))
+        parts.append(f"{tr.num(power_w / 1000, 1)} kW")
     if meter_kwh is not None:
-        parts.append(f"Zählerstand {_de(meter_kwh, 1)} kWh")
+        parts.append(tr("Zählerstand {0} kWh", tr.num(meter_kwh, 1)))
     return Entry(SOURCE_SESSION, " | ".join(parts))
 
 
-def session_finished(s: dict[str, Any]) -> Entry:
+def session_finished(s: dict[str, Any], tr: Translator = DE) -> Entry:
     """Aus Tracker `Session.summary()`."""
     e = s["energy_kwh"]
     dur = (s["end"] - s["start"]) if s.get("end") and s.get("start") else 0
     pv = round(s["sun_share"] * 100)
     akku = round((s["sun_share_incl_battery"] - s["sun_share"]) * 100)
     netz = max(0, 100 - pv - akku)
-    text = f"Ladung beendet{' (' + s['vehicle'] + ')' if s.get('vehicle') else ''}: {_de(e)} kWh in {_duration(dur)}, {_de(s['cost_eur'])} €"
+    who = f" ({s['vehicle']})" if s.get("vehicle") else ""
+    text = f"{tr('Ladung beendet')}{who}: {tr.num(e, 2)} kWh {tr('in')} {_duration(dur)}, {tr.num(s['cost_eur'], 2)} €"
     if s.get("avg_price_eur_kwh") is not None:
-        text += f" ({_de(s['avg_price_eur_kwh'], 3)} €/kWh)"
+        text += f" ({tr.num(s['avg_price_eur_kwh'], 3)} €/kWh)"
     text += f" | ☀ {pv} % 🔋 {akku} % ⚡ {netz} %"
     if s.get("unknown_kwh", 0) > 0.05:
-        text += f" | {_de(s['unknown_kwh'])} kWh Aufteilung unbekannt (Messwert fehlte)"
-    text += f" | Grund: {CLOSE_TEXT.get(s.get('close_reason', ''), s.get('close_reason', ''))}"
+        text += " | " + tr("{0} kWh Aufteilung unbekannt (Messwert fehlte)", tr.num(s["unknown_kwh"], 2))
+    reason = s.get("close_reason", "")
+    text += " | " + tr("Grund: {0}", tr(CLOSE_TEXT.get(reason, reason)))
     return Entry(SOURCE_SESSION, text)
 
 
-def _context(ctx: dict[str, Any] | None) -> str:
+def _context(ctx: dict[str, Any] | None, tr: Translator = DE) -> str:
     if not ctx:
         return ""
     bits = []
     if ctx.get("pv_w") is not None:
-        bits.append(f"PV {round(ctx['pv_w'])} W")
+        bits.append(f"{tr('PV')} {round(ctx['pv_w'])} W")
     if ctx.get("grid_w") is not None:
-        bits.append(f"Netz {round(ctx['grid_w'])} W")
+        bits.append(f"{tr('Netz')} {round(ctx['grid_w'])} W")
     if ctx.get("batt_soc") is not None:
-        bits.append(f"Akku {round(ctx['batt_soc'])} %")
+        bits.append(f"{tr('Akku')} {round(ctx['batt_soc'])} %")
     return " | " + ", ".join(bits) if bits else ""
 
 
 class ControllerJournal:
     """Entscheidet, wann aus den Reglertakten ein Logbucheintrag wird."""
 
-    def __init__(self) -> None:
+    def __init__(self, tr: Translator = DE) -> None:
+        self.tr = tr
         self._mode: str | None = None
         self._available: bool | None = None
         self._amps: int | None = None
@@ -117,6 +118,7 @@ class ControllerJournal:
     def observe(self, now_s: float, obs: dict[str, Any] | None) -> list[Entry]:
         """obs = coordinator-Reglerblock (available, decision, surplus_w, reference_a, inputs)."""
         out: list[Entry] = []
+        tr = self.tr
         if not obs:
             return out
         available = bool(obs.get("available"))
@@ -124,34 +126,35 @@ class ControllerJournal:
             first = self._available is None
             self._available = available
             if not available:
-                out.append(Entry(SOURCE_CONTROLLER, "Regler pausiert: ein Messwert fehlt (PV, Netz, Akku oder SoC)"))
+                out.append(Entry(SOURCE_CONTROLLER, tr("Regler pausiert: ein Messwert fehlt (PV, Netz, Akku oder SoC)")))
                 self._mode = None
                 return out
             if not first:
-                out.append(Entry(SOURCE_CONTROLLER, "Messwerte wieder da, Regler läuft weiter"))
+                out.append(Entry(SOURCE_CONTROLLER, tr("Messwerte wieder da, Regler läuft weiter")))
         if not available:
             return out
 
         d = obs["decision"]
-        ctx = _context(obs.get("inputs"))
-        label = MODE_TEXT.get(d.mode, d.mode)
+        ctx = _context(obs.get("inputs"), tr)
+        label = tr(MODE_TEXT.get(d.mode, d.mode))
+        reason = tr.match(d.reason)
 
         if d.mode != self._mode:
-            prefix = "Stand beim Start: " if self._mode is None else ""
+            prefix = tr("Stand beim Start: ") if self._mode is None else ""
             if d.action == "charge":
                 head = f"{prefix}{label} {d.amps} A"
             else:
                 head = f"{prefix}{label}"
             if d.wallbox_off:
-                head += " → Wallbox aus"
-            out.append(Entry(SOURCE_CONTROLLER, f"{head} – {d.reason}{ctx}"))
+                head += " → " + tr("Wallbox aus")
+            out.append(Entry(SOURCE_CONTROLLER, f"{head} – {reason}{ctx}"))
             self._mode = d.mode
             self._amps = d.amps
             self._amps_ts = now_s
         elif d.action == "charge" and d.amps != self._amps and now_s - self._amps_ts >= AMPS_MIN_INTERVAL_S:
             arrow = "↑" if (self._amps is not None and d.amps > self._amps) else "↓"
             out.append(Entry(SOURCE_CONTROLLER,
-                             f"Strom {self._amps} → {d.amps} A {arrow} – {d.reason}{ctx}"))
+                             f"{tr('Strom')} {self._amps} → {d.amps} A {arrow} – {reason}{ctx}"))
             self._amps = d.amps
             self._amps_ts = now_s
         elif d.action == "charge" and d.amps != self._amps:
@@ -164,12 +167,11 @@ class ControllerJournal:
                 self._dev_since = now_s
             if not self._dev_reported and now_s - self._dev_since >= DEVIATION_MIN_S:
                 out.append(Entry(SOURCE_CONTROLLER,
-                                 f"Abweichung zur Referenz: Regler würde {d.amps} A setzen, Referenz {ref:g} A"
-                                 f" ({dev:+g} A){ctx}"))
+                                 tr("Abweichung zur Referenz: Regler würde {0} A setzen, Referenz {1} A ({2} A)", d.amps, f"{ref:g}", f"{dev:+g}") + ctx))
                 self._dev_reported = True
         else:
             if self._dev_reported:
-                out.append(Entry(SOURCE_CONTROLLER, "Abweichung zur Referenz beendet"))
+                out.append(Entry(SOURCE_CONTROLLER, tr("Abweichung zur Referenz beendet")))
             self._dev_since = None
             self._dev_reported = False
         return out

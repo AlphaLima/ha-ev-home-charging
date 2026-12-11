@@ -1,0 +1,224 @@
+0|Aku
+1|Võrk
+2|praegu
+3|Plaaniandmeid veel pole – regulaator vajab mõõteväärtusi (PV, võrk, aku laetuse tase).
+4|Aku tegelik
+5|Aku plaan
+6|PV
+7|Auto laadimisvõimsus
+8|Alumine piir {0} %
+9|Auto käivitamise miinimumlaetus {0} %
+10|Päevaeesmärk {0} %
+11|Aku on üle miinimumlaetuse – auto käivitub, kui {0} W ülejääk püsib 5 min.
+12|Auto alates u {0}
+13|Auto käivitub kõige varem u {0} (kui aku saavutab plaani järgi miinimumlaetuse).
+14|Aku on päevaeesmärgil – auto saab ülejäägi.
+15|Ajaaken {0}
+16|kuni {0}
+17|Tänane laadimisplaan
+18|(Prognoosiplaan väljas – klassikalised reeglid)
+19|PV prognoos tänaseks jäänud
+20|miinus majapidamise tarbimine {0} kWh = juurdekasv {1} kWh
+21|Auto käivitamise miinimumlaetus
+22|Aku praegu {0} % · Alumine piir {1} % · Eesmärk {2} %
+23|Aku sihtvõimsus
+24|{0} h kuni kell {1} · Mahutavus {2} kWh
+25|Võrk (+ ost)
+26|Aku (+ tühjeneb)
+27|Aku laetuse tase
+28|Auto laetuse tase
+29|{0} praegu
+30|Laadimisvõimsus praegu
+31|Periood
+32|Tegelikud väärtused
+33|Ajalugu laaditakse …
+34|EV Home Charging olemeid ei leitud. Kas integratsioon on seadistatud?
+35|Seda vahekaarti ei õnnestunud kuvada.
+36|Menüü
+37|Wallbox
+38|öö läbi
+39|Väljas
+40|Sees
+41|Laeb · {0} kW
+42|Sõidukit tuvastatakse …
+43|Auto
+44|tuvastatud: {0}
+45|Otse: laeb kohe {0} A-ga kuni {1} %-ni – sõltumata päikesest ja ajakavast.
+46|Päike: laeb PV ülejäägist.
+47|Ajakava: laeb ajaaknas {0} võrgust {1} A-ga{2}.
+48|, kui päikesest ei piisa
+49|Ajakava: ajaakent pole veel seatud (vahekaart Seaded).
+50|Kõik väljas: laadimist ei toimu.
+51|Laadimislogi
+52|Wallbox sisse
+53|Wallbox välja
+54|Eesmärk
+55|Vähenda laadimiseesmärki
+56|Suurenda laadimiseesmärki
+57|Võimsus
+58|Vool
+59|Seanss
+60|Päike {0} W
+61|Aku {0} W
+62|Võrk {0} W
+63|Laadimine
+64|Otselaadimise vool
+65|Ainult jälgimine: integratsioon ei muuda wallboxil midagi. Sisselülitamine: Seaded → Seadmed ja teenused → EV Home Charging → Seadista („Laadimisjuhtimine aktiivne”).
+66|Ajaaken
+67|Lüliti <b>Ajakava</b> laeb selles aknas võrgust. Koos režiimiga <b>Päike</b> laetakse peale ainult see, mida päike ei jõua.
+68|Laadimise ajaaken
+69|Laadimise algus
+70|Laadimise lõpp
+71|Alates
+72|Kuni
+73|Laadimisvool
+74|Sõiduk
+75|Milline auto laeb, tuvastatakse automaatselt (kasvav laetuse tase, pistik, asukoht). Sõidukid pärinevad Drive Energy Docist. Siin saad selle käsitsi määrata.
+76|Praegu: {0}
+77|veel teadmata
+78|Automaatne
+79|Laadimiseesmärk
+80|Sellest piirist alates enam ei laeta (Otse, ajaaken).
+81|Prognoosiplaan
+82|(Plaan on väljas – klassikalised reeglid)
+83|Juhib, millal auto päikese käes käivituda tohib, jättes koduakut tähelepanuta.
+84|Aku alumine piir
+85|Sellest allpool laeb ainult aku, auto ei käivitu kunagi.
+86|Aku päevaeesmärk
+87|Aku peab selle saavutama päikeseperioodi lõpuks.
+88|Määra väärtused automaatselt
+89|Majapidamise tarbimine õpitud kulgemisest (ilma autota), päikeseperioodi lõpp päikeseloojangust. Allolevad fikseeritud väärtused kehtivad ainult varuna.
+90|Majapidamise tarbimine õhtuni (varu)
+91|Praegu kasutusel: <b>{0} kWh</b> ({1}).
+92|õpitud
+93|fikseeritud väärtus
+94|, veel liiga vähe andmeid – õpib iga päev
+95|Päikeseperioodi lõpp (varu)
+96|Praegu kasutusel: <b>kell {0}</b> ({1}).
+97|päikeseloojangust
+98|kell
+99|Prognoosi miinimum
+100|Ainult klassikalised reeglid: start alles nii suure prognoositud jäägi korral.
+101|Olemid, hinnad, takt ja eelisega tarbijad: Seaded → Seadmed ja teenused → EV Home Charging → Seadista.
+102|Viimased laadimisseansid
+103|Päike {0} · Aku {1} · Võrk {2} kWh
+104|Seansse veel pole.
+105|Logi
+106|Kirjeid veel pole.
+107|Tehnika: regulaator
+108|(jälgitav)
+109|Otsus {0} A · Ülejääk {1} W
+110|Võrdlus (Node-RED) {0} A
+111|Segahind {0} €/kWh
+112|Laadimine algas
+113|Põhjus: {0}
+114|Loenduri näit {0} kWh
+115|Laadimine lõppes
+116|sees
+117|{0} kWh jaotus teadmata (mõõteväärtus puudus)
+118|Seis alguses:
+119|Regulaator on pausil: mõõteväärtus puudub (PV, võrk, aku või SoC)
+120|Mõõteväärtused on tagasi, regulaator töötab edasi
+121|Kõrvalekalle võrdlusest lõppes
+122|Kõrvalekalle võrdlusest: regulaator seaks {0} A, võrdlus {1} A ({2} A)
+123|Laeb ajaaknas võrgust {0} A-ga
+124|Laeb otse {0} A-ga{1}
+125|Laeb ülejäägist {0} A-ga (PV {1} W)
+126|Ootab mõõteväärtusi (PV, võrk või aku laetuse tase puudub)
+127|Ainult jälgimine – regulaator ei laeks
+128|Sõidukit pole ühendatud
+129|§14a-piirang – maks 6 A, käivitust pole
+130|Ajakava – ootab ajaakent (ajaakent pole seatud)
+131|Laeb ajaaknas võrgust {0} A-ga (kuni {1})
+132|Eesmärk {0} % saavutatud – valmis
+133|, auto {0} % → eesmärk {1} %
+134|Otse – ootab{0}
+135|Käivitub otse {0} A-ga – ootab wallboxi{1}
+136| · Ajaaken alates {0}
+137|Ootab – eelisega tarbija töötab (PV {0} W){1}
+138|Ootab täis akut (aku {0} % → start alates {1} %, prognoos jääk {2} kWh){3}
+139|Paus – akukaitse (aku {0} %)
+140|Ületab pilved – aku toidab (aku {0} %)
+141|Ootab täis akut (aku {0} % → {1} %){2}
+142|Laeb alles siis, kui täna on oodata piisavalt PV-d (prognoos jääk {0} kWh, vaja {1} kWh){2}
+143|Ootab ülejääki (saadaval {0} W, vaja {1} W 5 min){2}
+144|Ootab päikese ülejääki (PV {0} W, start alates {1} W{2}){3}
+145|Sisselülituskeeld – vahetult pärast väljalülitamist
+146|PV liiga nõrk ({0} W) – väljalülituse taimer töötab
+147|Paus (PV {0} W, aku {1} %)
+148|Käivitub {0} A-ga – ootab wallboxi (PV {1} W)
+149|Ainult jälgimine – regulaator seaks {0} A
+150|Wallbox on välja lülitatud
+151|Väljas – ei laeta
+152|Ajakava – ootab ajaakent ({0}–{1})
+153|, prognoos jääk {0} kWh
+154|Täna
+155|Plaan
+156|Ajalugu
+157|Logi
+158|Seaded
+159|Päike
+160|Otse
+161|Ajakava
+162|Päike (ülejääk)
+163|sees
+164|väljas
+165|Laadimine ülejäägist
+166|Laadimine, aku ületab
+167|Paus: akukaitse
+168|Ootab päikest
+169|Paus: aku täitub
+170|Sisselülituskeeld
+171|PV liiga nõrk
+172|PV liiga nõrk, väljalülituse taimer
+173|§14a-piirang
+174|Ootab: prognoos liiga nõrk
+175|Ootab: aku täitmine
+176|Ootab: eelisega tarbija
+177|Laadimine ajaaknas
+178|Ajakava: ootab ajaakent
+179|Wallbox teatab lõpust
+180|Tühikäigu ajalõpp
+181|Loendur lähtestatud
+182|käsitsi lõpetatud
+183|Laadimissessioon
+184|Ülejäägiregulaator (jälgitav)
+185|Laadimisjuhtimine
+186|Aku {0}% < {1}%
+187|Eelisega tarbija töötab
+188|Aku {0}% < start {1}%
+189|saadaval {0}W < {1}W
+190|Käivitustingimus töötab
+191|PV {0}W < {1}W
+192|Prognoos jääk {0} kWh < {1} kWh
+193|Päike peatatud
+194|Väljalülituse taimer töötab
+195|Aku toetab
+196|Ülejääk liiga kaua liiga väike
+197|Ülejääk {0}W
+198|Eesmärk {0}% saavutatud | Auto: {1}%
+199|Otse {0}A
+200|Ajaaken {0}A
+201|väljaspool ajaakent
+202|sõidukit pole
+203|teadmata
+204|pole ühendatud
+205|Käsitsi valik
+206|Laetuse tase tõuseb
+207|Pistik
+208|Asukoht
+209|ainus sõiduk
+210|Wallbox SEES ({0})
+211|Wallbox VÄLJAS ({0})
+212|Piir {0} A ({1})
+213|Ühendus uuesti
+214|Sihtväärtust muudeti
+215|Piiri ei võetud üle, uuesti
+216|Turvakordus pärast ühenduse loomist
+217|Wallbox ei anna piirist {0} A hoolimata voolu (pausil): ilmselt on vana laadimisprofiil kinni jäänud, palun kustuta laadimisprofiilid
+218|Sõiduk tuvastati tagantjärele: {0} (laetuse tase tõusis)
+219|{0}: {1} (mõju: {2})
+220|Laadimisjuhtimine AKTIIVNE: piir ja start seatakse
+221|Laadimisjuhtimine VÄLJAS: ainult jälgimine, midagi enam ei seata
+222|Ei saa reguleerida: piiri olemit pole seadistatud
+223|Käsk ebaõnnestus ({0}): {1}

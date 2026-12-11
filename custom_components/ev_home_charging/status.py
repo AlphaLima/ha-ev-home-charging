@@ -7,6 +7,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from .i18n import DE, Translator
+
 HOLD = "hold"
 CHARGE = "charge"
 
@@ -43,80 +45,82 @@ def _n(v: float | None) -> str:
     return "–" if v is None else str(round(v))
 
 
-def _f(v: float | None) -> str:
-    return "–" if v is None else f"{v:.1f}".replace(".", ",")
+def status_line(i: StatusInput, tr: Translator = DE) -> str:
+    """Status in der Sprache von ``tr`` (Schlüssel = deutscher Text, siehe i18n.py)."""
+    def f(v: float | None) -> str:
+        return "–" if v is None else tr.num(v, 1)
 
-
-def status_line(i: StatusInput) -> str:
     if not i.available:
-        return "Warte auf Messwerte (PV, Netz oder Akku-Ladestand fehlt)"
+        return tr("Warte auf Messwerte (PV, Netz oder Akku-Ladestand fehlt)")
     if not i.control_active:
         if i.action == CHARGE and i.amps:
-            return f"Nur beobachten – Regler würde {i.amps} A setzen"
-        return "Nur beobachten – Regler würde nicht laden"
+            return tr("Nur beobachten – Regler würde {0} A setzen", i.amps)
+        return tr("Nur beobachten – Regler würde nicht laden")
     if i.mode == "off":
-        return "Wallbox ausgeschaltet" if i.wallbox_off else "Aus – es wird nicht geladen"
+        return tr("Wallbox ausgeschaltet") if i.wallbox_off else tr("Aus – es wird nicht geladen")
     if not i.car_connected:
-        return "Kein Fahrzeug angesteckt"
+        return tr("Kein Fahrzeug angesteckt")
     if i.dmode == "p14a":
-        return "§14a-Sperre – max. 6 A, kein Start"
+        return tr("§14a-Sperre – max. 6 A, kein Start")
     if i.mode == "direct":
-        return _direct(i)
+        return _direct(i, tr)
     if i.mode == "timed":
         if i.dmode == "timed":
-            return (f"Lädt im Zeitfenster mit {i.amps} A aus dem Netz"
-                    f"{f' (bis {i.window_end})' if i.window_end else ''}")
-        win = f" ({i.window_start}–{i.window_end})" if i.window_start and i.window_end else " (kein Zeitfenster gesetzt)"
-        return f"Zeitplan – wartet auf das Zeitfenster{win}"
-    return _solar(i)
+            return _timed(i, tr)
+        if i.window_start and i.window_end:
+            return tr("Zeitplan – wartet auf das Zeitfenster ({0}–{1})", i.window_start, i.window_end)
+        return tr("Zeitplan – wartet auf das Zeitfenster (kein Zeitfenster gesetzt)")
+    return _solar(i, tr, f)
 
 
-def _direct(i: StatusInput) -> str:
+def _timed(i: StatusInput, tr: Translator) -> str:
+    if i.window_end:
+        return tr("Lädt im Zeitfenster mit {0} A aus dem Netz (bis {1})", i.amps, i.window_end)
+    return tr("Lädt im Zeitfenster mit {0} A aus dem Netz", i.amps)
+
+
+def _direct(i: StatusInput, tr: Translator) -> str:
     if i.dmode == "off":
-        return f"Ziel {_n(i.target_soc)} % erreicht – fertig"
+        return tr("Ziel {0} % erreicht – fertig", _n(i.target_soc))
     car = ""
     if i.car_soc is not None and i.target_soc is not None:
-        car = f", Auto {_n(i.car_soc)} % → Ziel {_n(i.target_soc)} %"
+        car = tr(", Auto {0} % → Ziel {1} %", _n(i.car_soc), _n(i.target_soc))
     if i.action != CHARGE:
-        return f"Direkt – wartet{car}"
+        return tr("Direkt – wartet{0}", car)
     if i.charge_w < i.min_charge_w:
-        return f"Startet direkt mit {i.amps} A – wartet auf Wallbox{car}"
-    return f"Lädt direkt mit {i.amps} A{car}"
+        return tr("Startet direkt mit {0} A – wartet auf Wallbox{1}", i.amps, car)
+    return tr("Lädt direkt mit {0} A{1}", i.amps, car)
 
 
-def _solar(i: StatusInput) -> str:
+def _solar(i: StatusInput, tr: Translator, f) -> str:
     pv, soc = _n(i.pv_w), _n(i.batt_soc)
     m = i.dmode
-    win = f" · Zeitfenster ab {i.window_start}" if i.window_start and i.window_end else ""
+    win = tr(" · Zeitfenster ab {0}", i.window_start) if i.window_start and i.window_end else ""
     if m == "timed":
-        return (f"Lädt im Zeitfenster mit {i.amps} A aus dem Netz"
-                f"{f' (bis {i.window_end})' if i.window_end else ''}")
+        return _timed(i, tr)
     if m == "priority_wait":
-        return f"Wartet – Verbraucher mit Vorrang läuft (PV {pv} W){win}"
+        return tr("Wartet – Verbraucher mit Vorrang läuft (PV {0} W){1}", pv, win)
     if m == "plan_soc_wait":
-        return (f"Wartet auf vollen Akku (Akku {soc} % → Start ab {_n(i.min_start_soc)} %, "
-                f"Prognose Rest {_f(i.forecast_kwh)} kWh){win}")
+        return tr("Wartet auf vollen Akku (Akku {0} % → Start ab {1} %, Prognose Rest {2} kWh){3}", soc, _n(i.min_start_soc), f(i.forecast_kwh), win)
     if m == "batt_protect":
-        return f"Pause – Akku-Schutz (Akku {soc} %)"
+        return tr("Pause – Akku-Schutz (Akku {0} %)", soc)
     if m == "solar_bridge":
-        return f"Überbrückt Wolken – Akku speist (Akku {soc} %)"
+        return tr("Überbrückt Wolken – Akku speist (Akku {0} %)", soc)
     if m == "solar_batt_wait":
-        return f"Wartet auf vollen Akku (Akku {soc} % → {_n(i.bridge_soc_resume)} %){win}"
+        return tr("Wartet auf vollen Akku (Akku {0} % → {1} %){2}", soc, _n(i.bridge_soc_resume), win)
     if m == "forecast_low":
-        return (f"Lädt erst, wenn heute genug PV zu erwarten ist "
-                f"(Prognose Rest {_f(i.forecast_kwh)} kWh, nötig {_n(i.forecast_min_kwh)} kWh){win}")
+        return tr("Lädt erst, wenn heute genug PV zu erwarten ist (Prognose Rest {0} kWh, nötig {1} kWh){2}", f(i.forecast_kwh), _n(i.forecast_min_kwh), win)
     if m == "solar_wait" and i.plan:
-        return (f"Wartet auf Überschuss (verfügbar {_n(i.surplus_w)} W, nötig "
-                f"{_n(i.start_avail_w)} W für 5 min){win}")
+        return tr("Wartet auf Überschuss (verfügbar {0} W, nötig {1} W für 5 min){2}", _n(i.surplus_w), _n(i.start_avail_w), win)
     if m == "solar_wait":
-        fc = f", Prognose Rest {_f(i.forecast_kwh)} kWh" if i.forecast_kwh is not None else ""
-        return f"Wartet auf Solarüberschuss (PV {pv} W, Start ab {_n(i.start_pv_w)} W{fc}){win}"
+        fc = tr(", Prognose Rest {0} kWh", f(i.forecast_kwh)) if i.forecast_kwh is not None else ""
+        return tr("Wartet auf Solarüberschuss (PV {0} W, Start ab {1} W{2}){3}", pv, _n(i.start_pv_w), fc, win)
     if m == "restart_guard":
-        return "Einschaltsperre – kurz nach dem Abschalten"
+        return tr("Einschaltsperre – kurz nach dem Abschalten")
     if m == "pv_off_timer":
-        return f"PV zu schwach ({pv} W) – Abschalt-Timer läuft"
+        return tr("PV zu schwach ({0} W) – Abschalt-Timer läuft", pv)
     if i.action != CHARGE:
-        return f"Pause (PV {pv} W, Akku {soc} %)"
+        return tr("Pause (PV {0} W, Akku {1} %)", pv, soc)
     if i.charge_w < i.min_charge_w:
-        return f"Startet mit {i.amps} A – wartet auf Wallbox (PV {pv} W)"
-    return f"Lädt aus Überschuss mit {i.amps} A (PV {pv} W)"
+        return tr("Startet mit {0} A – wartet auf Wallbox (PV {1} W)", i.amps, pv)
+    return tr("Lädt aus Überschuss mit {0} A (PV {1} W)", i.amps, pv)

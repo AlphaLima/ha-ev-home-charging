@@ -1,0 +1,224 @@
+0|Bateria
+1|Rede
+2|agora
+3|Ainda sem dados de planeamento – o regulador precisa de valores medidos (PV, rede, nível de carga da bateria).
+4|Bateria real
+5|Bateria plano
+6|PV
+7|Potência de carga do carro
+8|Base {0} %
+9|Carga mínima para arranque do carro {0} %
+10|Meta do dia {0} %
+11|A bateria está acima da carga mínima – o carro arranca assim que houver {0} W de excedente durante 5 min.
+12|Carro a partir de aprox. {0}
+13|O carro arranca o mais cedo por volta das {0} (quando a bateria atingir a carga mínima segundo o plano).
+14|A bateria atingiu a meta do dia – o carro recebe o excedente.
+15|Janela horária {0}
+16|até {0}
+17|Planeamento de carga de hoje
+18|(Plano de previsão desligado – regras clássicas)
+19|Previsão PV restante hoje
+20|menos consumo da casa {0} kWh = aumento {1} kWh
+21|Carga mínima para arranque do carro
+22|Bateria agora {0} % · Base {1} % · Meta {2} %
+23|Potência alvo da bateria
+24|{0} h até às {1} · Capacidade {2} kWh
+25|Rede (+ consumo)
+26|Bateria (+ descarrega)
+27|Nível de carga da bateria
+28|Nível de carga do carro
+29|{0} agora
+30|Potência de carga agora
+31|Período
+32|Valores reais
+33|A carregar histórico …
+34|Não foram encontradas entidades do EV Home Charging. A integração está configurada?
+35|Não foi possível desenhar este separador.
+36|Menu
+37|Wallbox
+38|durante a noite
+39|Desligado
+40|Ligado
+41|A carregar · {0} kW
+42|A reconhecer o veículo …
+43|Carro
+44|reconhecido: {0}
+45|Direto: carrega de imediato com {0} A até {1} % – independentemente do sol e do horário.
+46|Solar: carrega com o excedente de PV.
+47|Horário: carrega na janela horária {0} com {1} A da rede{2}.
+48|, quando o sol não chega
+49|Horário: ainda não há janela horária definida (separador Definições).
+50|Tudo desligado: não se carrega.
+51|Registo de carregamentos
+52|Wallbox ligada
+53|Wallbox desligada
+54|Meta
+55|Baixar meta de carga
+56|Aumentar meta de carga
+57|Potência
+58|Corrente
+59|Sessão
+60|Sol {0} W
+61|Bateria {0} W
+62|Rede {0} W
+63|Carga
+64|Corrente de carga direta
+65|Só observar: a integração não altera nada na Wallbox. Ativar em Definições → Dispositivos e serviços → EV Home Charging → Configurar («Controlo de carga ativo»).
+66|Janela horária
+67|O interruptor <b>Horário</b> carrega da rede nesta janela. Em conjunto com <b>Solar</b>, só se completa o que o sol não consegue fornecer.
+68|Janela horária de carga
+69|Início da carga
+70|Fim da carga
+71|De
+72|Até
+73|Corrente de carga
+74|Veículo
+75|O carro que está a carregar é reconhecido automaticamente (nível de carga a subir, ficha, localização). Os veículos vêm do Drive Energy Doc. Aqui podes defini-lo manualmente.
+76|Agora: {0}
+77|ainda desconhecido
+78|Automático
+79|Meta de carga
+80|A partir daqui já não se carrega (Direto, janela horária).
+81|Plano de previsão
+82|(O plano está desligado – regras clássicas)
+83|Controla quando o carro pode arrancar com sol, sem descurar a bateria da casa.
+84|Base da bateria
+85|Abaixo deste nível só a bateria carrega, o carro nunca arranca.
+86|Meta diária da bateria
+87|A bateria deve atingi-la até ao fim do período solar.
+88|Determinar valores automaticamente
+89|Consumo da casa a partir do perfil aprendido (sem carro), fim do período solar a partir do pôr do sol. Os valores fixos abaixo servem apenas de recurso.
+90|Consumo da casa até à noite (recurso)
+91|Em uso agora: <b>{0} kWh</b> ({1}).
+92|aprendido
+93|valor fixo
+94|, ainda poucos dados – aprende diariamente
+95|Fim do período solar (recurso)
+96|Em uso agora: <b>{0} h</b> ({1}).
+97|a partir do pôr do sol
+98|h
+99|Previsão mínima
+100|Só regras clássicas: arranque apenas a partir desta previsão restante.
+101|Entidades, preços, ciclo e consumidores prioritários: Definições → Dispositivos e serviços → EV Home Charging → Configurar.
+102|Últimas sessões de carga
+103|Sol {0} · Bateria {1} · Rede {2} kWh
+104|Ainda sem sessões.
+105|Registo
+106|Ainda sem entradas.
+107|Técnica: regulador
+108|(observado)
+109|Decisão {0} A · Excedente {1} W
+110|Referência (Node-RED) {0} A
+111|Preço misto {0} €/kWh
+112|Carga iniciada
+113|Motivo: {0}
+114|Leitura do contador {0} kWh
+115|Carga terminada
+116|em
+117|{0} kWh distribuição desconhecida (faltava um valor medido)
+118|Estado no início:
+119|Regulador em pausa: falta um valor medido (PV, rede, bateria ou SoC)
+120|Valores medidos de volta, o regulador continua
+121|Desvio em relação à referência terminado
+122|Desvio em relação à referência: o regulador definiria {0} A, referência {1} A ({2} A)
+123|Carrega na janela horária com {0} A da rede
+124|Carrega diretamente com {0} A{1}
+125|Carrega com excedente a {0} A (PV {1} W)
+126|A aguardar valores medidos (falta PV, rede ou nível de carga da bateria)
+127|Só observar – o regulador não carregaria
+128|Nenhum veículo ligado
+129|Bloqueio §14a – máx. 6 A, sem arranque
+130|Horário – aguarda a janela horária (nenhuma janela definida)
+131|Carrega na janela horária com {0} A da rede (até {1})
+132|Meta {0} % atingida – concluído
+133|, carro {0} % → meta {1} %
+134|Direto – a aguardar{0}
+135|Arranca diretamente com {0} A – aguarda a Wallbox{1}
+136| · Janela horária a partir de {0}
+137|A aguardar – um consumidor prioritário está a funcionar (PV {0} W){1}
+138|Aguarda bateria cheia (bateria {0} % → arranque a partir de {1} %, previsão restante {2} kWh){3}
+139|Pausa – proteção da bateria (bateria {0} %)
+140|Atravessa nuvens – a bateria fornece (bateria {0} %)
+141|Aguarda bateria cheia (bateria {0} % → {1} %){2}
+142|Só carrega quando se espera PV suficiente hoje (previsão restante {0} kWh, necessário {1} kWh){2}
+143|Aguarda excedente (disponível {0} W, necessário {1} W durante 5 min){2}
+144|Aguarda excedente solar (PV {0} W, arranque a partir de {1} W{2}){3}
+145|Bloqueio de ligação – logo após desligar
+146|PV demasiado fraco ({0} W) – temporizador de desligamento em curso
+147|Pausa (PV {0} W, bateria {1} %)
+148|Arranca com {0} A – aguarda a Wallbox (PV {1} W)
+149|Só observar – o regulador definiria {0} A
+150|Wallbox desligada
+151|Desligado – não se carrega
+152|Horário – aguarda a janela horária ({0}–{1})
+153|, previsão restante {0} kWh
+154|Hoje
+155|Plano
+156|Histórico
+157|Registo
+158|Definições
+159|Solar
+160|Direto
+161|Horário
+162|Solar (excedente)
+163|ligado
+164|desligado
+165|Carga com excedente
+166|Carga, bateria em apoio
+167|Pausa: proteção da bateria
+168|A aguardar o sol
+169|Pausa: a bateria está a encher
+170|Bloqueio de ligação
+171|PV demasiado fraco
+172|PV demasiado fraco, temporizador de desligamento
+173|Bloqueio §14a
+174|Espera: previsão demasiado fraca
+175|Espera: encher a bateria
+176|Espera: consumidor prioritário
+177|Carga na janela horária
+178|Horário: aguarda a janela horária
+179|A Wallbox indica o fim
+180|Tempo limite de inatividade
+181|Contador reposto
+182|terminado manualmente
+183|Sessão de carregamento
+184|Regulador de excedente (observado)
+185|Controlo de carga
+186|Bateria {0}% < {1}%
+187|Consumidor prioritário em funcionamento
+188|Bateria {0}% < arranque {1}%
+189|disponível {0}W < {1}W
+190|Condição de arranque em curso
+191|PV {0}W < {1}W
+192|Previsão restante {0} kWh < {1} kWh
+193|Solar parado
+194|Temporizador de desligamento em curso
+195|A bateria apoia
+196|Excedente demasiado pequeno durante demasiado tempo
+197|Excedente {0}W
+198|Meta {0}% atingida | Carro: {1}%
+199|Direto {0}A
+200|Janela horária {0}A
+201|fora da janela horária
+202|nenhum veículo
+203|desconhecido
+204|não ligado
+205|Seleção manual
+206|Nível de carga a subir
+207|Ficha
+208|Localização
+209|único veículo
+210|Wallbox LIGADA ({0})
+211|Wallbox DESLIGADA ({0})
+212|Limite {0} A ({1})
+213|Nova ligação
+214|Valor de referência alterado
+215|Limite não aplicado, novamente
+216|Repetição de segurança após restabelecer a ligação
+217|A Wallbox não liberta corrente apesar do limite de {0} A (em pausa): provavelmente há um perfil de carga antigo preso, por favor elimina os perfis de carga
+218|Veículo reconhecido posteriormente: {0} (nível de carga subiu)
+219|{0}: {1} (efeito: {2})
+220|Controlo de carga ATIVO: limite e arranque são definidos
+221|Controlo de carga DESLIGADO: só observar, nada é definido
+222|Não é possível regular: nenhuma entidade de limite configurada
+223|Comando falhou ({0}): {1}

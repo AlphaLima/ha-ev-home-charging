@@ -65,7 +65,8 @@
               "feedin_price_entity": "Feed-in price entity",
               "feedin_price_fixed": "Fixed feed-in price (EUR/kWh) if no entity",
               "battery_price_entity": "Battery valuation entity (optional, default = feed-in price)",
-              "battery_price_fixed": "Fixed battery valuation (EUR/kWh, optional)"
+              "battery_price_fixed": "Fixed battery valuation (EUR/kWh, optional)",
+              "battery_price_offset": "Battery valuation: offset to the feed-in price (EUR/kWh)"
             },
             "data_description": {
               "grid_price_entity": "Entity with the grid price (EUR/kWh or ct/kWh). Takes priority over the fixed price below.",
@@ -73,7 +74,8 @@
               "feedin_price_entity": "Entity with the feed-in tariff (EUR/kWh or ct/kWh). Values the PV share of a charge (lost feed-in).",
               "feedin_price_fixed": "Fixed feed-in tariff in EUR/kWh, used if no entity is set.",
               "battery_price_entity": "Entity with the value of one kWh from the battery. Optional. Without it the feed-in price is used.",
-              "battery_price_fixed": "Fixed value of one kWh from the battery in EUR/kWh. Optional. Without it the feed-in price is used."
+              "battery_price_fixed": "Fixed value of one kWh from the battery in EUR/kWh. Optional. Without it the feed-in price is used.",
+              "battery_price_offset": "Added to the feed-in price when neither an entity nor a fixed value is set for the battery, e.g. -0.01 = 1 ct below feed-in (battery wear). Default 0."
             }
           },
           "car": {
@@ -219,7 +221,8 @@
               "feedin_price_entity": "Feed-in price entity",
               "feedin_price_fixed": "Fixed feed-in price (EUR/kWh) if no entity",
               "battery_price_entity": "Battery valuation entity (optional, default = feed-in price)",
-              "battery_price_fixed": "Fixed battery valuation (EUR/kWh, optional)"
+              "battery_price_fixed": "Fixed battery valuation (EUR/kWh, optional)",
+              "battery_price_offset": "Battery valuation: offset to the feed-in price (EUR/kWh)"
             },
             "data_description": {
               "grid_price_entity": "Entity with the grid price (EUR/kWh or ct/kWh). Takes priority over the fixed price below.",
@@ -227,7 +230,8 @@
               "feedin_price_entity": "Entity with the feed-in tariff (EUR/kWh or ct/kWh). Values the PV share of a charge (lost feed-in).",
               "feedin_price_fixed": "Fixed feed-in tariff in EUR/kWh, used if no entity is set.",
               "battery_price_entity": "Entity with the value of one kWh from the battery. Optional. Without it the feed-in price is used.",
-              "battery_price_fixed": "Fixed value of one kWh from the battery in EUR/kWh. Optional. Without it the feed-in price is used."
+              "battery_price_fixed": "Fixed value of one kWh from the battery in EUR/kWh. Optional. Without it the feed-in price is used.",
+              "battery_price_offset": "Added to the feed-in price when neither an entity nor a fixed value is set for the battery, e.g. -0.01 = 1 ct below feed-in (battery wear). Default 0."
             }
           },
           "car": {

@@ -1,0 +1,224 @@
+0|Batterie
+1|Réseau
+2|maintenant
+3|Pas encore de données de planification – le régulateur a besoin de mesures (PV, réseau, niveau de charge de la batterie).
+4|Batterie réel
+5|Batterie prévu
+6|PV
+7|Puissance de charge voiture
+8|Plancher {0} %
+9|Charge minimale démarrage voiture {0} %
+10|Objectif du jour {0} %
+11|La batterie est au-dessus de la charge minimale – la voiture démarre dès que {0} W de surplus sont disponibles pendant 5 min.
+12|Voiture dès env. {0}
+13|La voiture démarre au plus tôt vers {0} (quand la batterie atteint la charge minimale selon le plan).
+14|La batterie a atteint l'objectif du jour – la voiture reçoit le surplus.
+15|Plage horaire {0}
+16|jusqu'à {0}
+17|Planification de charge aujourd'hui
+18|(Plan prévisionnel désactivé – règles classiques)
+19|Prévision PV restante aujourd'hui
+20|moins consommation de la maison {0} kWh = gain {1} kWh
+21|Charge minimale démarrage voiture
+22|Batterie maintenant {0} % · Plancher {1} % · Objectif {2} %
+23|Puissance cible batterie
+24|{0} h jusqu'à {1} h · Capacité {2} kWh
+25|Réseau (+ soutirage)
+26|Batterie (+ décharge)
+27|Niveau de charge batterie
+28|Niveau de charge voiture
+29|{0} maintenant
+30|Puissance de charge maintenant
+31|Période
+32|Valeurs réelles
+33|Chargement de l'historique …
+34|Aucune entité d'EV Home Charging trouvée. L'intégration est-elle configurée ?
+35|Cet onglet n'a pas pu être affiché.
+36|Menu
+37|Wallbox
+38|pendant la nuit
+39|Arrêt
+40|Marche
+41|En charge · {0} kW
+42|Reconnaissance du véhicule …
+43|Voiture
+44|reconnu : {0}
+45|Direct : charge immédiatement à {0} A jusqu'à {1} % – indépendamment du soleil et du programme.
+46|Solaire : charge avec le surplus PV.
+47|Programme : charge dans la plage horaire {0} avec {1} A depuis le réseau{2}.
+48|, quand le soleil ne suffit pas
+49|Programme : aucune plage horaire définie (onglet Réglages).
+50|Tout est éteint : aucune charge.
+51|Journal de charge
+52|Wallbox allumée
+53|Wallbox éteinte
+54|Objectif
+55|Baisser l'objectif de charge
+56|Augmenter l'objectif de charge
+57|Puissance
+58|Courant
+59|Session
+60|Soleil {0} W
+61|Batterie {0} W
+62|Réseau {0} W
+63|Charge
+64|Courant de charge direct
+65|Observation seule : l'intégration ne modifie rien sur la Wallbox. Activation sous Réglages → Appareils et services → EV Home Charging → Configurer (« Contrôle de charge actif »).
+66|Plage horaire
+67|Le commutateur <b>Programme</b> charge depuis le réseau dans cette plage. Combiné avec <b>Solaire</b>, seul ce que le soleil ne fournit pas est complété.
+68|Plage horaire de charge
+69|Début de charge
+70|Fin de charge
+71|De
+72|À
+73|Courant de charge
+74|Véhicule
+75|La voiture en charge est reconnue automatiquement (niveau de charge en hausse, prise, position). Les véhicules proviennent de Drive Energy Doc. Ici, tu peux la définir manuellement.
+76|Maintenant : {0}
+77|encore inconnu
+78|Automatique
+79|Objectif de charge
+80|Au-delà, plus de charge (Direct, plage horaire).
+81|Plan prévisionnel
+82|(Plan désactivé – règles classiques)
+83|Détermine quand la voiture peut démarrer au soleil, sans négliger la batterie de la maison.
+84|Plancher batterie
+85|En dessous, seule la batterie se charge, la voiture ne démarre jamais.
+86|Objectif du jour batterie
+87|La batterie doit l'atteindre avant la fin de la période solaire.
+88|Déterminer les valeurs automatiquement
+89|Consommation de la maison d'après le profil appris (sans voiture), fin du solaire d'après le coucher du soleil. Les valeurs fixes ci-dessous ne servent que de repli.
+90|Consommation de la maison jusqu'au soir (repli)
+91|Utilisé actuellement : <b>{0} kWh</b> ({1}).
+92|appris
+93|valeur fixe
+94|, pas encore assez de données – apprentissage quotidien
+95|Fin de la période solaire (repli)
+96|Utilisé actuellement : <b>{0} h</b> ({1}).
+97|d'après le coucher du soleil
+98|h
+99|Prévision minimale
+100|Règles classiques uniquement : démarrage seulement à partir de cette prévision restante.
+101|Entités, prix, cadence et consommateurs prioritaires : Réglages → Appareils et services → EV Home Charging → Configurer.
+102|Dernières sessions de charge
+103|Soleil {0} · Batterie {1} · Réseau {2} kWh
+104|Aucune session pour l'instant.
+105|Journal
+106|Aucune entrée pour l'instant.
+107|Technique : régulateur
+108|(observé)
+109|Décision {0} A · Surplus {1} W
+110|Référence (Node-RED) {0} A
+111|Prix mixte {0} €/kWh
+112|Charge démarrée
+113|Raison : {0}
+114|Index du compteur {0} kWh
+115|Charge terminée
+116|dans
+117|{0} kWh répartition inconnue (mesure manquante)
+118|État au démarrage :
+119|Régulateur en pause : une mesure manque (PV, réseau, batterie ou SoC)
+120|Mesures de retour, le régulateur reprend
+121|Écart par rapport à la référence terminé
+122|Écart par rapport à la référence : le régulateur réglerait {0} A, référence {1} A ({2} A)
+123|Charge dans la plage horaire à {0} A depuis le réseau
+124|Charge directe à {0} A{1}
+125|Charge avec le surplus à {0} A (PV {1} W)
+126|En attente de mesures (PV, réseau ou niveau de charge de la batterie manquant)
+127|Observation seule – le régulateur ne chargerait pas
+128|Aucun véhicule branché
+129|Blocage §14a – max. 6 A, pas de démarrage
+130|Programme – attend la plage horaire (aucune plage définie)
+131|Charge dans la plage horaire à {0} A depuis le réseau (jusqu'à {1})
+132|Objectif {0} % atteint – terminé
+133|, voiture {0} % → objectif {1} %
+134|Direct – en attente{0}
+135|Démarre en direct à {0} A – attend la Wallbox{1}
+136| · Plage horaire dès {0}
+137|En attente – un consommateur prioritaire fonctionne (PV {0} W){1}
+138|Attend que la batterie soit pleine (batterie {0} % → démarrage dès {1} %, prévision restante {2} kWh){3}
+139|Pause – protection de la batterie (batterie {0} %)
+140|Franchit les nuages – la batterie alimente (batterie {0} %)
+141|Attend que la batterie soit pleine (batterie {0} % → {1} %){2}
+142|Ne charge que si assez de PV est attendu aujourd'hui (prévision restante {0} kWh, nécessaire {1} kWh){2}
+143|Attend le surplus (disponible {0} W, nécessaire {1} W pendant 5 min){2}
+144|Attend le surplus solaire (PV {0} W, démarrage dès {1} W{2}){3}
+145|Blocage de mise en marche – juste après l'arrêt
+146|PV trop faible ({0} W) – minuterie d'arrêt en cours
+147|Pause (PV {0} W, batterie {1} %)
+148|Démarre à {0} A – attend la Wallbox (PV {1} W)
+149|Observation seule – le régulateur réglerait {0} A
+150|Wallbox éteinte
+151|Arrêt – aucune charge
+152|Programme – attend la plage horaire ({0}–{1})
+153|, prévision restante {0} kWh
+154|Aujourd'hui
+155|Plan
+156|Historique
+157|Journal
+158|Réglages
+159|Solaire
+160|Direct
+161|Programme
+162|Solaire (surplus)
+163|marche
+164|arrêt
+165|Charge avec le surplus
+166|Charge, batterie en relais
+167|Pause : protection de la batterie
+168|Attente du soleil
+169|Pause : la batterie se remplit
+170|Blocage de mise en marche
+171|PV trop faible
+172|PV trop faible, minuterie d'arrêt
+173|Blocage §14a
+174|Attente : prévision trop faible
+175|Attente : remplir la batterie
+176|Attente : consommateur prioritaire
+177|Charge dans la plage horaire
+178|Programme : attend la plage horaire
+179|La Wallbox signale la fin
+180|Délai d'inactivité
+181|Compteur réinitialisé
+182|terminé manuellement
+183|Session de charge
+184|Régulateur de surplus (observé)
+185|Contrôle de charge
+186|Batterie {0}% < {1}%
+187|Consommateur prioritaire en marche
+188|Batterie {0}% < démarrage {1}%
+189|disponible {0}W < {1}W
+190|Condition de démarrage en cours
+191|PV {0}W < {1}W
+192|Prévision restante {0} kWh < {1} kWh
+193|Solaire arrêté
+194|Minuterie d'arrêt en cours
+195|La batterie soutient
+196|Surplus trop faible trop longtemps
+197|Surplus {0}W
+198|Objectif {0}% atteint | Voiture : {1}%
+199|Direct {0}A
+200|Plage horaire {0}A
+201|en dehors de la plage horaire
+202|aucun véhicule
+203|inconnu
+204|non branché
+205|Sélection manuelle
+206|Niveau de charge en hausse
+207|Prise
+208|Position
+209|seul véhicule
+210|Wallbox ALLUMÉE ({0})
+211|Wallbox ÉTEINTE ({0})
+212|Limite {0} A ({1})
+213|Nouvelle connexion
+214|Consigne modifiée
+215|Limite non appliquée, nouvel essai
+216|Répétition de sécurité après rétablissement de la connexion
+217|La Wallbox ne libère pas de courant malgré la limite de {0} A (en pause) : un ancien profil de charge est probablement bloqué, veuillez supprimer les profils de charge
+218|Véhicule reconnu après coup : {0} (niveau de charge en hausse)
+219|{0} : {1} (effet : {2})
+220|Contrôle de charge ACTIF : la limite et le démarrage sont définis
+221|Contrôle de charge DÉSACTIVÉ : observation seule, plus rien n'est défini
+222|Impossible de réguler : aucune entité de limite configurée
+223|Échec de la commande ({0}) : {1}

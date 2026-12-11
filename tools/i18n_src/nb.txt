@@ -1,0 +1,224 @@
+0|Batteri
+1|Nett
+2|nå
+3|Ingen plandata ennå – regulatoren trenger måleverdier (PV, nett, batterinivå).
+4|Batteri faktisk
+5|Batteri plan
+6|PV
+7|Ladeeffekt bil
+8|Bunn {0} %
+9|Minimumslading bilstart {0} %
+10|Dagsmål {0} %
+11|Batteriet er over minimumsladingen – bilen starter så snart det er {0} W overskudd i 5 min.
+12|Bil fra ca. {0}
+13|Bilen starter tidligst ca. {0} (når batteriet ifølge planen når minimumsladingen).
+14|Batteriet har dagsmålet – bilen får overskuddet.
+15|Tidsvindu {0}
+16|til {0}
+17|Ladeplanlegging i dag
+18|(Prognoseplan av – klassiske regler)
+19|PV-prognose resten av i dag
+20|minus husforbruk {0} kWh = tilvekst {1} kWh
+21|Minimumslading bilstart
+22|Batteri nå {0} % · bunn {1} % · mål {2} %
+23|Batteri-børeffekt
+24|{0} t til kl. {1} · kapasitet {2} kWh
+25|Nett (+ kjøp)
+26|Batteri (+ utlading)
+27|Batterinivå
+28|Bilens ladenivå
+29|{0} nå
+30|Ladeeffekt nå
+31|Periode
+32|Faktiske verdier
+33|Laster forløp …
+34|Fant ingen entiteter fra EV Home Charging. Er integrasjonen satt opp?
+35|Denne fanen kunne ikke tegnes.
+36|Meny
+37|Wallbox
+38|over natten
+39|Av
+40|På
+41|Lader · {0} kW
+42|Kjøretøy gjenkjennes …
+43|Bil
+44|gjenkjent: {0}
+45|Direkte: lader umiddelbart med {0} A til {1} % – uavhengig av sol og tidsplan.
+46|Solar: lader med PV-overskudd.
+47|Tidsplan: lader i tidsvinduet {0} med {1} A fra nettet{2}.
+48|, hvis solen ikke strekker til
+49|Tidsplan: ingen tidsvindu angitt ennå (fanen Innstillinger).
+50|Alt av: det lades ikke.
+51|Ladelogg
+52|Wallbox på
+53|Wallbox av
+54|Mål
+55|Senk lademål
+56|Øk lademål
+57|Effekt
+58|Strøm
+59|Økt
+60|Sol {0} W
+61|Batteri {0} W
+62|Nett {0} W
+63|Lading
+64|Direkte ladestrøm
+65|Kun observasjon: integrasjonen endrer ingenting på wallboxen. Slå på under Innstillinger → Enheter &amp; tjenester → EV Home Charging → Konfigurer («Ladestyring aktiv»).
+66|Tidsvindu
+67|Bryteren <b>Tidsplan</b> lader i dette vinduet fra nettet. Sammen med <b>Solar</b> lades det bare på det solen ikke klarer.
+68|Lade-tidsvindu
+69|Ladestart
+70|Ladeslutt
+71|Fra
+72|Til
+73|Ladestrøm
+74|Kjøretøy
+75|Hvilken bil som lader, gjenkjennes automatisk (stigende ladenivå, plugg, posisjon). Kjøretøyene kommer fra Drive Energy Doc. Her kan du angi det manuelt.
+76|Nå: {0}
+77|ennå ukjent
+78|Automatisk
+79|Lademål
+80|Herfra lades det ikke mer (Direkte, tidsvindu).
+81|Prognoseplan
+82|(Plan er av – klassiske regler)
+83|Styrer når bilen kan starte ved sol, uten å forsømme husbatteriet.
+84|Batteribunn
+85|Under dette lader bare batteriet, bilen starter aldri.
+86|Batteri-dagsmål
+87|Batteriet skal nå dette ved slutten av soltiden.
+88|Bestem verdier automatisk
+89|Husforbruk fra den lærte kurven (uten bil), solslutt fra solnedgangen. De faste verdiene under gjelder bare som reserve.
+90|Husforbruk til kvelden (reserve)
+91|Brukes nå: <b>{0} kWh</b> ({1}).
+92|lært
+93|fast verdi
+94|, fortsatt for lite data – den lærer daglig
+95|Slutt på soltiden (reserve)
+96|Brukes nå: <b>kl. {0}</b> ({1}).
+97|fra solnedgangen
+98|kl.
+99|Prognoseminimum
+100|Bare klassiske regler: start først fra så mye gjenstående prognose.
+101|Entiteter, priser, takt og prioriterte forbrukere: Innstillinger → Enheter &amp; tjenester → EV Home Charging → Konfigurer.
+102|Siste ladeøkter
+103|Sol {0} · batteri {1} · nett {2} kWh
+104|Ingen økt ennå.
+105|Logg
+106|Ingen oppføringer ennå.
+107|Teknikk: regulator
+108|(observert)
+109|Beslutning {0} A · overskudd {1} W
+110|Referanse (Node-RED) {0} A
+111|Blandingspris {0} €/kWh
+112|Lading startet
+113|Årsak: {0}
+114|Målerstand {0} kWh
+115|Lading avsluttet
+116|om
+117|{0} kWh fordeling ukjent (måleverdi manglet)
+118|Nivå ved start: 
+119|Regulator satt på pause: en måleverdi mangler (PV, nett, batteri eller SoC)
+120|Måleverdier tilbake, regulatoren kjører videre
+121|Avvik fra referansen avsluttet
+122|Avvik fra referansen: regulatoren ville satt {0} A, referanse {1} A ({2} A)
+123|Lader i tidsvinduet med {0} A fra nettet
+124|Lader direkte med {0} A{1}
+125|Lader fra overskudd med {0} A (PV {1} W)
+126|Venter på måleverdier (PV, nett eller batterinivå mangler)
+127|Kun observasjon – regulatoren ville ikke lade
+128|Ingen kjøretøy tilkoblet
+129|§14a-sperre – maks. 6 A, ingen start
+130|Tidsplan – venter på tidsvinduet (ingen tidsvindu satt)
+131|Lader i tidsvinduet med {0} A fra nettet (til {1})
+132|Mål {0} % nådd – ferdig
+133|, bil {0} % → mål {1} %
+134|Direkte – venter{0}
+135|Starter direkte med {0} A – venter på wallbox{1}
+136| · tidsvindu fra {0}
+137|Venter – prioritert forbruker går (PV {0} W){1}
+138|Venter på fullt batteri (batteri {0} % → start fra {1} %, prognose rest {2} kWh){3}
+139|Pause – batteribeskyttelse (batteri {0} %)
+140|Overbrygger skyer – batteriet leverer (batteri {0} %)
+141|Venter på fullt batteri (batteri {0} % → {1} %){2}
+142|Lader først når det i dag forventes nok PV (prognose rest {0} kWh, nødvendig {1} kWh){2}
+143|Venter på overskudd (tilgjengelig {0} W, nødvendig {1} W i 5 min){2}
+144|Venter på solcelleoverskudd (PV {0} W, start fra {1} W{2}){3}
+145|Innkoblingssperre – kort tid etter frakobling
+146|PV for svak ({0} W) – frakoblingstimer går
+147|Pause (PV {0} W, batteri {1} %)
+148|Starter med {0} A – venter på wallbox (PV {1} W)
+149|Kun observasjon – regulatoren ville satt {0} A
+150|Wallbox slått av
+151|Av – det lades ikke
+152|Tidsplan – venter på tidsvinduet ({0}–{1})
+153|, prognose rest {0} kWh
+154|I dag
+155|Plan
+156|Forløp
+157|Logg
+158|Innstillinger
+159|Solar
+160|Direkte
+161|Tidsplan
+162|Solar (overskudd)
+163|på
+164|av
+165|Lader med overskudd
+166|Lader, batteri overbrygger
+167|Pause: batteribeskyttelse
+168|Venter på sol
+169|Pause: batteriet fylles
+170|Innkoblingssperre
+171|PV for svak
+172|PV for svak, frakoblingstimer
+173|§14a-sperre
+174|Venter: prognose for svak
+175|Venter: fyll batteri
+176|Venter: prioritert forbruker
+177|Lader i tidsvindu
+178|Tidsplan: venter på tidsvindu
+179|Wallbox melder slutt
+180|Tomgangs-tidsavbrudd
+181|Teller tilbakestilt
+182|avsluttet manuelt
+183|Ladeøkt
+184|Overskuddsregulator (observert)
+185|Ladestyring
+186|Batteri {0}% < {1}%
+187|Prioritert forbruker går
+188|Batteri {0}% < start {1}%
+189|tilgjengelig {0}W < {1}W
+190|Startbetingelse går
+191|PV {0}W < {1}W
+192|Prognose rest {0} kWh < {1} kWh
+193|Solar stoppet
+194|Frakoblingstimer går
+195|Batteri støtter
+196|Overskudd for lite for lenge
+197|Overskudd {0}W
+198|Mål {0}% nådd | Bil: {1}%
+199|Direkte {0}A
+200|Tidsvindu {0}A
+201|utenfor tidsvinduet
+202|ingen kjøretøy
+203|ukjent
+204|ikke tilkoblet
+205|Manuelt valg
+206|Ladenivå stiger
+207|Plugg
+208|Posisjon
+209|eneste kjøretøy
+210|Wallbox PÅ ({0})
+211|Wallbox AV ({0})
+212|Grense {0} A ({1})
+213|Tilkobling på nytt
+214|Børverdi endret
+215|Grense ikke overtatt, på nytt
+216|Sikkerhetsgjentakelse etter tilkoblingsoppbygging
+217|Wallbox slipper ikke ut strøm til tross for grense {0} A (pause): en gammel ladeprofil henger trolig, slett ladeprofilene
+218|Kjøretøy gjenkjent i etterkant: {0} (ladenivå økt)
+219|{0}: {1} (virker: {2})
+220|Ladestyring AKTIV: grense og start settes
+221|Ladestyring AV: kun observasjon, ingenting settes lenger
+222|Kan ikke regulere: ingen grense-entitet konfigurert
+223|Kommando mislyktes ({0}): {1}

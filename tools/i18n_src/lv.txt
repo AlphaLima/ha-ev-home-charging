@@ -1,0 +1,224 @@
+0|Akumulators
+1|Tīkls
+2|tagad
+3|Plāna datu vēl nav – regulatoram vajadzīgas mērījumu vērtības (PV, tīkls, akumulatora uzlādes līmenis).
+4|Akumulators faktiskais
+5|Akumulators plāns
+6|PV
+7|Auto uzlādes jauda
+8|Slieksnis {0} %
+9|Minimālā uzlāde auto palaišanai {0} %
+10|Dienas mērķis {0} %
+11|Akumulators ir virs minimālās uzlādes – auto sāks uzlādi, tiklīdz 5 min ir pieejami {0} W pārpalikuma.
+12|Auto no apm. {0}
+13|Auto sāk uzlādi agrākais apm. {0} (kad akumulators pēc plāna sasniedz minimālo uzlādi).
+14|Akumulators ir sasniedzis dienas mērķi – auto saņem pārpalikumu.
+15|Laika logs {0}
+16|līdz {0}
+17|Šodienas uzlādes plānošana
+18|(Prognozes plāns izslēgts – klasiskie noteikumi)
+19|PV prognoze atlikusī šodien
+20|mīnus mājas patēriņš {0} kWh = pieaugums {1} kWh
+21|Minimālā uzlāde auto palaišanai
+22|Akumulators tagad {0} % · Slieksnis {1} % · Mērķis {2} %
+23|Akumulatora mērķa jauda
+24|{0} h līdz plkst. {1} · Ietilpība {2} kWh
+25|Tīkls (+ patēriņš)
+26|Akumulators (+ izlādējas)
+27|Akumulatora uzlādes līmenis
+28|Auto uzlādes līmenis
+29|{0} tagad
+30|Uzlādes jauda tagad
+31|Periods
+32|Faktiskās vērtības
+33|Ielādē vēsturi …
+34|EV Home Charging entītijas nav atrastas. Vai integrācija ir iestatīta?
+35|Šo cilni nevarēja attēlot.
+36|Izvēlne
+37|Wallbox
+38|pa nakti
+39|Izslēgts
+40|Ieslēgts
+41|Lādē · {0} kW
+42|Transportlīdzeklis tiek atpazīts …
+43|Auto
+44|atpazīts: {0}
+45|Tieši: lādē uzreiz ar {0} A līdz {1} % – neatkarīgi no saules un grafika.
+46|Saule: lādē ar PV pārpalikumu.
+47|Grafiks: lādē laika logā {0} ar {1} A no tīkla{2}.
+48|, ja saule nepietiek
+49|Grafiks: laika logs vēl nav iestatīts (cilne Iestatījumi).
+50|Viss izslēgts: uzlāde nenotiek.
+51|Uzlādes žurnāls
+52|Wallbox ieslēgts
+53|Wallbox izslēgts
+54|Mērķis
+55|Samazināt uzlādes mērķi
+56|Palielināt uzlādes mērķi
+57|Jauda
+58|Strāva
+59|Sesija
+60|Saule {0} W
+61|Akumulators {0} W
+62|Tīkls {0} W
+63|Uzlāde
+64|Tiešās uzlādes strāva
+65|Tikai novērošana: integrācija neko nemaina wallbox ierīcē. Ieslēgšana: Iestatījumi → Ierīces un pakalpojumi → EV Home Charging → Konfigurēt („Uzlādes vadība aktīva”).
+66|Laika logs
+67|Slēdzis <b>Grafiks</b> šajā logā lādē no tīkla. Kopā ar <b>Saule</b> tiek piepildīts tikai tas, ko saule nespēj.
+68|Uzlādes laika logs
+69|Uzlādes sākums
+70|Uzlādes beigas
+71|No
+72|Līdz
+73|Uzlādes strāva
+74|Transportlīdzeklis
+75|Kurš auto lādējas, tiek atpazīts automātiski (augošs uzlādes līmenis, spraudnis, atrašanās vieta). Transportlīdzekļi nāk no Drive Energy Doc. Šeit to vari norādīt manuāli.
+76|Tagad: {0}
+77|vēl nav zināms
+78|Automātiski
+79|Uzlādes mērķis
+80|No šī līmeņa vairs nelādē (Tieši, laika logs).
+81|Prognozes plāns
+82|(Plāns ir izslēgts – klasiskie noteikumi)
+83|Vada, kad auto saulē drīkst sākt uzlādi, neaizmirstot mājas akumulatoru.
+84|Akumulatora slieksnis
+85|Zem tā lādējas tikai akumulators, auto nekad nesāk uzlādi.
+86|Akumulatora dienas mērķis
+87|Akumulatoram tas jāsasniedz līdz saules perioda beigām.
+88|Noteikt vērtības automātiski
+89|Mājas patēriņš no apgūtā gaitas (bez auto), saules perioda beigas no saulrieta. Tālāk norādītās fiksētās vērtības tiek izmantotas tikai kā rezerve.
+90|Mājas patēriņš līdz vakaram (rezerve)
+91|Pašlaik izmanto: <b>{0} kWh</b> ({1}).
+92|apgūts
+93|fiksēta vērtība
+94|, vēl par maz datu – mācās katru dienu
+95|Saules perioda beigas (rezerve)
+96|Pašlaik izmanto: <b>plkst. {0}</b> ({1}).
+97|no saulrieta
+98|plkst.
+99|Prognozes minimums
+100|Tikai klasiskie noteikumi: sākums tikai no tik lielas atlikušās prognozes.
+101|Entītijas, cenas, takts un prioritārie patērētāji: Iestatījumi → Ierīces un pakalpojumi → EV Home Charging → Konfigurēt.
+102|Pēdējās uzlādes sesijas
+103|Saule {0} · Akumulators {1} · Tīkls {2} kWh
+104|Sesiju vēl nav.
+105|Žurnāls
+106|Ierakstu vēl nav.
+107|Tehnika: regulators
+108|(novērots)
+109|Lēmums {0} A · Pārpalikums {1} W
+110|Atsauce (Node-RED) {0} A
+111|Jauktā cena {0} €/kWh
+112|Uzlāde sākta
+113|Iemesls: {0}
+114|Skaitītāja rādījums {0} kWh
+115|Uzlāde beigusies
+116|pēc
+117|{0} kWh sadalījums nav zināms (trūka mērījuma vērtības)
+118|Stāvoklis sākumā:
+119|Regulators ir apturēts: trūkst mērījuma vērtības (PV, tīkls, akumulators vai SoC)
+120|Mērījumu vērtības atkal ir pieejamas, regulators turpina darbu
+121|Novirze no atsauces beigusies
+122|Novirze no atsauces: regulators iestatītu {0} A, atsauce {1} A ({2} A)
+123|Lādē laika logā ar {0} A no tīkla
+124|Lādē tieši ar {0} A{1}
+125|Lādē no pārpalikuma ar {0} A (PV {1} W)
+126|Gaida mērījumu vērtības (trūkst PV, tīkla vai akumulatora uzlādes līmeņa)
+127|Tikai novērošana – regulators nelādētu
+128|Transportlīdzeklis nav pievienots
+129|§14a bloķēšana – maks. 6 A, bez starta
+130|Grafiks – gaida laika logu (laika logs nav iestatīts)
+131|Lādē laika logā ar {0} A no tīkla (līdz {1})
+132|Mērķis {0} % sasniegts – gatavs
+133|, auto {0} % → mērķis {1} %
+134|Tieši – gaida{0}
+135|Sāk tieši ar {0} A – gaida wallbox{1}
+136| · Laika logs no {0}
+137|Gaida – darbojas prioritārs patērētājs (PV {0} W){1}
+138|Gaida pilnu akumulatoru (akumulators {0} % → starts no {1} %, prognoze atlikusī {2} kWh){3}
+139|Pauze – akumulatora aizsardzība (akumulators {0} %)
+140|Pārvar mākoņus – akumulators baro (akumulators {0} %)
+141|Gaida pilnu akumulatoru (akumulators {0} % → {1} %){2}
+142|Lādē tikai tad, ja šodien gaidāms pietiekami PV (prognoze atlikusī {0} kWh, nepieciešams {1} kWh){2}
+143|Gaida pārpalikumu (pieejams {0} W, nepieciešams {1} W 5 min){2}
+144|Gaida saules pārpalikumu (PV {0} W, starts no {1} W{2}){3}
+145|Ieslēgšanas bloķēšana – īsi pēc izslēgšanas
+146|PV pārāk vājš ({0} W) – izslēgšanas taimeris darbojas
+147|Pauze (PV {0} W, akumulators {1} %)
+148|Sāk ar {0} A – gaida wallbox (PV {1} W)
+149|Tikai novērošana – regulators iestatītu {0} A
+150|Wallbox izslēgts
+151|Izslēgts – uzlāde nenotiek
+152|Grafiks – gaida laika logu ({0}–{1})
+153|, prognoze atlikusī {0} kWh
+154|Šodien
+155|Plāns
+156|Vēsture
+157|Žurnāls
+158|Iestatījumi
+159|Saule
+160|Tieši
+161|Grafiks
+162|Saule (pārpalikums)
+163|ieslēgts
+164|izslēgts
+165|Uzlāde ar pārpalikumu
+166|Uzlāde, akumulators pārvar
+167|Pauze: akumulatora aizsardzība
+168|Gaida sauli
+169|Pauze: akumulators piepildās
+170|Ieslēgšanas bloķēšana
+171|PV pārāk vājš
+172|PV pārāk vājš, izslēgšanas taimeris
+173|§14a bloķēšana
+174|Gaida: prognoze pārāk vāja
+175|Gaida: akumulatora piepildīšana
+176|Gaida: prioritārs patērētājs
+177|Uzlāde laika logā
+178|Grafiks: gaida laika logu
+179|Wallbox ziņo par beigām
+180|Dīkstāves noildze
+181|Skaitītājs atiestatīts
+182|beigts manuāli
+183|Uzlādes sesija
+184|Pārpalikuma regulators (novērots)
+185|Uzlādes vadība
+186|Akumulators {0}% < {1}%
+187|Darbojas prioritārs patērētājs
+188|Akumulators {0}% < starts {1}%
+189|pieejams {0}W < {1}W
+190|Starta nosacījums darbojas
+191|PV {0}W < {1}W
+192|Prognoze atlikusī {0} kWh < {1} kWh
+193|Saule apturēta
+194|Izslēgšanas taimeris darbojas
+195|Akumulators atbalsta
+196|Pārpalikums pārāk ilgi pārāk mazs
+197|Pārpalikums {0}W
+198|Mērķis {0}% sasniegts | Auto: {1}%
+199|Tieši {0}A
+200|Laika logs {0}A
+201|ārpus laika loga
+202|nav transportlīdzekļa
+203|nezināms
+204|nav pievienots
+205|Manuāla izvēle
+206|Uzlādes līmenis aug
+207|Spraudnis
+208|Atrašanās vieta
+209|vienīgais transportlīdzeklis
+210|Wallbox IESLĒGTS ({0})
+211|Wallbox IZSLĒGTS ({0})
+212|Limits {0} A ({1})
+213|Savienojums no jauna
+214|Mērķa vērtība mainīta
+215|Limits nav pārņemts, vēlreiz
+216|Drošības atkārtojums pēc savienojuma izveides
+217|Wallbox nedod strāvu (pauzē) neskatoties uz limitu {0} A: iespējams, iestrēdzis vecs uzlādes profils, lūdzu, dzēs uzlādes profilus
+218|Transportlīdzeklis atpazīts vēlāk: {0} (uzlādes līmenis pieaudzis)
+219|{0}: {1} (iedarbība: {2})
+220|Uzlādes vadība AKTĪVA: limits un starts tiek iestatīti
+221|Uzlādes vadība IZSLĒGTA: tikai novērošana, nekas vairs netiek iestatīts
+222|Nevar regulēt: nav konfigurēta limita entītija
+223|Komanda neizdevās ({0}): {1}

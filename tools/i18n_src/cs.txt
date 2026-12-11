@@ -1,0 +1,224 @@
+0|Baterie
+1|Síť
+2|nyní
+3|Zatím žádná data plánu – regulátor potřebuje naměřené hodnoty (PV, síť, stav nabití baterie).
+4|Baterie skutečně
+5|Baterie plán
+6|PV
+7|Nabíjecí výkon auta
+8|Základ {0} %
+9|Minimální nabití pro start auta {0} %
+10|Denní cíl {0} %
+11|Baterie je nad minimálním nabitím – auto se rozjede, jakmile přebytek {0} W vydrží 5 min.
+12|Auto od cca {0}
+13|Auto se rozjede nejdříve cca {0} (až baterie podle plánu dosáhne minimálního nabití).
+14|Baterie dosáhla denního cíle – auto dostává přebytek.
+15|Časové okno {0}
+16|do {0}
+17|Plán nabíjení dnes
+18|(plán s předpovědí vypnut – klasická pravidla)
+19|Předpověď PV zbytek dne
+20|minus spotřeba domu {0} kWh = přírůstek {1} kWh
+21|Minimální nabití pro start auta
+22|Baterie nyní {0} % · základ {1} % · cíl {2} %
+23|Cílový výkon baterie
+24|{0} h do {1} h · kapacita {2} kWh
+25|Síť (+ odběr)
+26|Baterie (+ vybíjí)
+27|Stav nabití baterie
+28|Stav nabití auta
+29|{0} nyní
+30|Nabíjecí výkon nyní
+31|Období
+32|Skutečné hodnoty
+33|Načítám průběh …
+34|Nebyly nalezeny žádné entity EV Home Charging. Je integrace nastavena?
+35|Tuto kartu se nepodařilo vykreslit.
+36|Menu
+37|Wallbox
+38|přes noc
+39|Vyp.
+40|Zap.
+41|Nabíjí · {0} kW
+42|Rozpoznávání vozidla …
+43|Auto
+44|rozpoznáno: {0}
+45|Přímo: nabíjí okamžitě proudem {0} A do {1} % – nezávisle na slunci a časovém plánu.
+46|Solár: nabíjí z přebytku PV.
+47|Časový plán: nabíjí v časovém okně {0} proudem {1} A ze sítě{2}.
+48|, když slunce nestačí
+49|Časový plán: zatím není nastaveno časové okno (karta Nastavení).
+50|Vše vypnuto: nenabíjí se.
+51|Deník nabíjení
+52|Wallbox zap.
+53|Wallbox vyp.
+54|Cíl
+55|Snížit cíl nabíjení
+56|Zvýšit cíl nabíjení
+57|Výkon
+58|Proud
+59|Relace
+60|Slunce {0} W
+61|Baterie {0} W
+62|Síť {0} W
+63|Nabíjení
+64|Proud přímého nabíjení
+65|Pouze sledování: integrace na wallboxu nic nemění. Zapnutí v Nastavení → Zařízení a služby → EV Home Charging → Konfigurovat („Řízení nabíjení aktivní“).
+66|Časové okno
+67|Přepínač <b>Časový plán</b> nabíjí v tomto okně ze sítě. Spolu se <b>Solár</b> se dobíjí jen to, co slunce nezvládne.
+68|Časové okno nabíjení
+69|Začátek nabíjení
+70|Konec nabíjení
+71|Od
+72|Do
+73|Nabíjecí proud
+74|Vozidlo
+75|Které auto se nabíjí, se rozpoznává automaticky (rostoucí stav nabití, konektor, poloha). Vozidla pocházejí z Drive Energy Doc. Zde je můžete zadat ručně.
+76|Nyní: {0}
+77|zatím neznámé
+78|Automaticky
+79|Cíl nabití
+80|Od této hodnoty se už nenabíjí (Přímo, časové okno).
+81|Plán s předpovědí
+82|(plán je vypnut – klasická pravidla)
+83|Řídí, kdy smí auto při slunci startovat, aniž by se zanedbala domácí baterie.
+84|Základ baterie
+85|Pod touto hodnotou nabíjí jen baterie, auto nikdy nestartuje.
+86|Denní cíl baterie
+87|Baterie by ho měla dosáhnout do konce solárního času.
+88|Zjišťovat hodnoty automaticky
+89|Spotřeba domu z naučeného průběhu (bez auta), konec slunce ze západu slunce. Pevné hodnoty níže platí jen jako záloha.
+90|Spotřeba domu do večera (záloha)
+91|Nyní použito: <b>{0} kWh</b> ({1}).
+92|naučeno
+93|pevná hodnota
+94|, zatím málo dat – učí se denně
+95|Konec solárního času (záloha)
+96|Nyní použito: <b>{0} h</b> ({1}).
+97|ze západu slunce
+98|h
+99|Minimum předpovědi
+100|Pouze klasická pravidla: start až od takto vysoké předpovědi na zbytek dne.
+101|Entity, ceny, takt a přednostní spotřebiče: Nastavení → Zařízení a služby → EV Home Charging → Konfigurovat.
+102|Poslední nabíjecí relace
+103|Slunce {0} · baterie {1} · síť {2} kWh
+104|Zatím žádná relace.
+105|Deník
+106|Zatím žádné záznamy.
+107|Technika: regulátor
+108|(sledováno)
+109|Rozhodnutí {0} A · přebytek {1} W
+110|Reference (Node-RED) {0} A
+111|Smíšená cena {0} €/kWh
+112|Nabíjení zahájeno
+113|Důvod: {0}
+114|Stav počítadla {0} kWh
+115|Nabíjení ukončeno
+116|za
+117|{0} kWh rozdělení neznámé (chyběla naměřená hodnota)
+118|Stav při startu: 
+119|Regulátor pozastaven: chybí naměřená hodnota (PV, síť, baterie nebo SoC)
+120|Naměřené hodnoty jsou zpět, regulátor pokračuje
+121|Odchylka od reference skončila
+122|Odchylka od reference: regulátor by nastavil {0} A, reference {1} A ({2} A)
+123|Nabíjí v časovém okně proudem {0} A ze sítě
+124|Nabíjí přímo proudem {0} A{1}
+125|Nabíjí z přebytku proudem {0} A (PV {1} W)
+126|Čekám na naměřené hodnoty (chybí PV, síť nebo stav nabití baterie)
+127|Pouze sledování – regulátor by nenabíjel
+128|Není připojeno žádné vozidlo
+129|Blokace §14a – max. 6 A, bez startu
+130|Časový plán – čeká na časové okno (není nastaveno časové okno)
+131|Nabíjí v časovém okně proudem {0} A ze sítě (do {1})
+132|Cíl {0} % dosažen – hotovo
+133|, auto {0} % → cíl {1} %
+134|Přímo – čeká{0}
+135|Startuje přímo proudem {0} A – čeká na wallbox{1}
+136| · časové okno od {0}
+137|Čeká – běží přednostní spotřebič (PV {0} W){1}
+138|Čeká na plnou baterii (baterie {0} % → start od {1} %, předpověď zbytku {2} kWh){3}
+139|Pauza – ochrana baterie (baterie {0} %)
+140|Přečkává mraky – baterie dodává (baterie {0} %)
+141|Čeká na plnou baterii (baterie {0} % → {1} %){2}
+142|Nabíjí až když se dnes očekává dost PV (předpověď zbytku {0} kWh, potřeba {1} kWh){2}
+143|Čeká na přebytek (k dispozici {0} W, potřeba {1} W po dobu 5 min){2}
+144|Čeká na solární přebytek (PV {0} W, start od {1} W{2}){3}
+145|Blokace zapnutí – krátce po vypnutí
+146|PV příliš slabé ({0} W) – běží časovač vypnutí
+147|Pauza (PV {0} W, baterie {1} %)
+148|Startuje proudem {0} A – čeká na wallbox (PV {1} W)
+149|Pouze sledování – regulátor by nastavil {0} A
+150|Wallbox vypnut
+151|Vyp. – nenabíjí se
+152|Časový plán – čeká na časové okno ({0}–{1})
+153|, předpověď zbytku {0} kWh
+154|Dnes
+155|Plán
+156|Průběh
+157|Protokol
+158|Nastavení
+159|Solár
+160|Přímo
+161|Časový plán
+162|Solár (přebytek)
+163|zap.
+164|vyp.
+165|Nabíjení z přebytku
+166|Nabíjení, baterie přemosťuje
+167|Pauza: ochrana baterie
+168|Čekání na slunce
+169|Pauza: baterie se plní
+170|Blokace zapnutí
+171|PV příliš slabé
+172|PV příliš slabé, časovač vypnutí
+173|Blokace §14a
+174|Čekání: předpověď příliš slabá
+175|Čekání: plnění baterie
+176|Čekání: přednostní spotřebič
+177|Nabíjení v časovém okně
+178|Časový plán: čeká na časové okno
+179|Wallbox hlásí konec
+180|Časový limit nečinnosti
+181|Počítadlo vynulováno
+182|ukončeno ručně
+183|Nabíjecí relace
+184|Regulátor přebytku (sledováno)
+185|Řízení nabíjení
+186|Baterie {0}% < {1}%
+187|Běží přednostní spotřebič
+188|Baterie {0}% < start {1}%
+189|k dispozici {0}W < {1}W
+190|Startovní podmínka běží
+191|PV {0}W < {1}W
+192|Předpověď zbytku {0} kWh < {1} kWh
+193|Solár zastaven
+194|Běží časovač vypnutí
+195|Baterie podporuje
+196|Přebytek příliš dlouho příliš malý
+197|Přebytek {0}W
+198|Cíl {0}% dosažen | Auto: {1}%
+199|Přímo {0}A
+200|Časové okno {0}A
+201|mimo časové okno
+202|žádné vozidlo
+203|neznámé
+204|nepřipojeno
+205|Ruční výběr
+206|Stav nabití roste
+207|Konektor
+208|Poloha
+209|jediné vozidlo
+210|Wallbox ZAP ({0})
+211|Wallbox VYP ({0})
+212|Limit {0} A ({1})
+213|Nové připojení
+214|Cílová hodnota změněna
+215|Limit nepřevzat, znovu
+216|Bezpečnostní opakování po navázání spojení
+217|Wallbox nepouští proud navzdory limitu {0} A (pozastaveno): pravděpodobně uvízl starý nabíjecí profil, smažte nabíjecí profily
+218|Vozidlo rozpoznáno dodatečně: {0} (stav nabití vzrostl)
+219|{0}: {1} (účinek: {2})
+220|Řízení nabíjení AKTIVNÍ: limit a start se nastavují
+221|Řízení nabíjení VYP.: pouze sledování, nic se už nenastavuje
+222|Nelze regulovat: není nakonfigurována entita limitu
+223|Příkaz selhal ({0}): {1}

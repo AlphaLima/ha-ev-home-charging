@@ -1,0 +1,224 @@
+0|Accu
+1|Net
+2|nu
+3|Nog geen plangegevens – de regelaar heeft meetwaarden nodig (PV, net, accuniveau).
+4|Accu werkelijk
+5|Accu plan
+6|PV
+7|Laadvermogen auto
+8|Ondergrens {0} %
+9|Minimale lading autostart {0} %
+10|Dagdoel {0} %
+11|Accu zit boven de minimale lading – de auto start zodra er 5 min lang {0} W overschot is.
+12|Auto vanaf ca. {0}
+13|Auto start op zijn vroegst ca. {0} (wanneer de accu volgens plan de minimale lading bereikt).
+14|Accu heeft het dagdoel – de auto krijgt het overschot.
+15|Tijdvenster {0}
+16|tot {0}
+17|Laadplanning vandaag
+18|(Prognoseplan uit – klassieke regels)
+19|PV-prognose rest van vandaag
+20|min huisverbruik {0} kWh = toename {1} kWh
+21|Minimale lading autostart
+22|Accu nu {0} % · ondergrens {1} % · doel {2} %
+23|Accu-streefvermogen
+24|{0} u tot {1} uur · capaciteit {2} kWh
+25|Net (+ afname)
+26|Accu (+ ontlaadt)
+27|Accuniveau
+28|Laadniveau auto
+29|{0} nu
+30|Laadvermogen nu
+31|Periode
+32|Werkelijke waarden
+33|Verloop laden …
+34|Geen entiteiten van EV Home Charging gevonden. Is de integratie ingesteld?
+35|Dit tabblad kon niet worden weergegeven.
+36|Menu
+37|Wallbox
+38|'s nachts
+39|Uit
+40|Aan
+41|Laadt · {0} kW
+42|Voertuig wordt herkend …
+43|Auto
+44|herkend: {0}
+45|Direct: laadt meteen met {0} A tot {1} % – onafhankelijk van zon en schema.
+46|Solar: laadt met PV-overschot.
+47|Schema: laadt in het tijdvenster {0} met {1} A van het net{2}.
+48|, als de zon niet volstaat
+49|Schema: nog geen tijdvenster ingesteld (tabblad Instellingen).
+50|Alles uit: er wordt niet geladen.
+51|Laadlogboek
+52|Wallbox aan
+53|Wallbox uit
+54|Doel
+55|Laaddoel verlagen
+56|Laaddoel verhogen
+57|Vermogen
+58|Stroom
+59|Sessie
+60|Zon {0} W
+61|Accu {0} W
+62|Net {0} W
+63|Laden
+64|Directe laadstroom
+65|Alleen observeren: de integratie verandert niets aan de wallbox. Inschakelen onder Instellingen → Apparaten &amp; diensten → EV Home Charging → Configureren („Laadsturing actief”).
+66|Tijdvenster
+67|De schakelaar <b>Schema</b> laadt in dit venster van het net. Samen met <b>Solar</b> wordt alleen bijgeladen wat de zon niet haalt.
+68|Laadtijdvenster
+69|Laadstart
+70|Laadeinde
+71|Van
+72|Tot
+73|Laadstroom
+74|Voertuig
+75|Welke auto laadt, wordt automatisch herkend (stijgend laadniveau, stekker, locatie). De voertuigen komen uit Drive Energy Doc. Hier kun je het handmatig vastleggen.
+76|Nu: {0}
+77|nog onbekend
+78|Automatisch
+79|Laaddoel
+80|Vanaf hier wordt niet meer geladen (Direct, tijdvenster).
+81|Prognoseplan
+82|(Plan is uit – klassieke regels)
+83|Bepaalt wanneer de auto bij zon mag starten, zonder de huisaccu te verwaarlozen.
+84|Accu-ondergrens
+85|Daaronder laadt alleen de accu, de auto start nooit.
+86|Accu-dagdoel
+87|Moet de accu aan het einde van de zonne-uren bereiken.
+88|Waarden automatisch bepalen
+89|Huisverbruik uit het geleerde verloop (zonder auto), zonne-einde uit de zonsondergang. De vaste waarden eronder gelden alleen als terugval.
+90|Huisverbruik tot de avond (terugval)
+91|Nu gebruikt: <b>{0} kWh</b> ({1}).
+92|geleerd
+93|vaste waarde
+94|, nog te weinig gegevens – het leert dagelijks
+95|Einde van de zonne-uren (terugval)
+96|Nu gebruikt: <b>{0} uur</b> ({1}).
+97|uit de zonsondergang
+98|uur
+99|Prognoseminimum
+100|Alleen klassieke regels: start pas vanaf zoveel resterende prognose.
+101|Entiteiten, prijzen, interval en voorrangsverbruikers: Instellingen → Apparaten &amp; diensten → EV Home Charging → Configureren.
+102|Laatste laadsessies
+103|Zon {0} · accu {1} · net {2} kWh
+104|Nog geen sessie.
+105|Logboek
+106|Nog geen vermeldingen.
+107|Techniek: regelaar
+108|(geobserveerd)
+109|Besluit {0} A · overschot {1} W
+110|Referentie (Node-RED) {0} A
+111|Mengprijs {0} €/kWh
+112|Laden gestart
+113|Reden: {0}
+114|Meterstand {0} kWh
+115|Laden beëindigd
+116|in
+117|{0} kWh verdeling onbekend (meetwaarde ontbrak)
+118|Stand bij start: 
+119|Regelaar gepauzeerd: een meetwaarde ontbreekt (PV, net, accu of SoC)
+120|Meetwaarden weer beschikbaar, regelaar draait verder
+121|Afwijking van de referentie beëindigd
+122|Afwijking van de referentie: regelaar zou {0} A instellen, referentie {1} A ({2} A)
+123|Laadt in het tijdvenster met {0} A van het net
+124|Laadt direct met {0} A{1}
+125|Laadt uit overschot met {0} A (PV {1} W)
+126|Wacht op meetwaarden (PV, net of accuniveau ontbreekt)
+127|Alleen observeren – regelaar zou niet laden
+128|Geen voertuig aangesloten
+129|§14a-blokkade – max. 6 A, geen start
+130|Schema – wacht op het tijdvenster (geen tijdvenster ingesteld)
+131|Laadt in het tijdvenster met {0} A van het net (tot {1})
+132|Doel {0} % bereikt – klaar
+133|, auto {0} % → doel {1} %
+134|Direct – wacht{0}
+135|Start direct met {0} A – wacht op wallbox{1}
+136| · tijdvenster vanaf {0}
+137|Wacht – voorrangsverbruiker draait (PV {0} W){1}
+138|Wacht op volle accu (accu {0} % → start vanaf {1} %, prognose rest {2} kWh){3}
+139|Pauze – accubescherming (accu {0} %)
+140|Overbrugt wolken – accu levert (accu {0} %)
+141|Wacht op volle accu (accu {0} % → {1} %){2}
+142|Laadt pas als er vandaag genoeg PV te verwachten is (prognose rest {0} kWh, nodig {1} kWh){2}
+143|Wacht op overschot (beschikbaar {0} W, nodig {1} W gedurende 5 min){2}
+144|Wacht op zonne-overschot (PV {0} W, start vanaf {1} W{2}){3}
+145|Inschakelblokkade – kort na het uitschakelen
+146|PV te zwak ({0} W) – uitschakeltimer loopt
+147|Pauze (PV {0} W, accu {1} %)
+148|Start met {0} A – wacht op wallbox (PV {1} W)
+149|Alleen observeren – regelaar zou {0} A instellen
+150|Wallbox uitgeschakeld
+151|Uit – er wordt niet geladen
+152|Schema – wacht op het tijdvenster ({0}–{1})
+153|, prognose rest {0} kWh
+154|Vandaag
+155|Plan
+156|Verloop
+157|Logboek
+158|Instellingen
+159|Solar
+160|Direct
+161|Schema
+162|Solar (overschot)
+163|aan
+164|uit
+165|Laden met overschot
+166|Laden, accu overbrugt
+167|Pauze: accubescherming
+168|Wachten op zon
+169|Pauze: accu vult zich
+170|Inschakelblokkade
+171|PV te zwak
+172|PV te zwak, uitschakeltimer
+173|§14a-blokkade
+174|Wachten: prognose te zwak
+175|Wachten: accu vullen
+176|Wachten: voorrangsverbruiker
+177|Laden in tijdvenster
+178|Schema: wacht op tijdvenster
+179|Wallbox meldt einde
+180|Time-out bij inactiviteit
+181|Teller gereset
+182|handmatig beëindigd
+183|Laadsessie
+184|Overschotregelaar (geobserveerd)
+185|Laadsturing
+186|Accu {0}% < {1}%
+187|Voorrangsverbruiker draait
+188|Accu {0}% < start {1}%
+189|beschikbaar {0}W < {1}W
+190|Startvoorwaarde loopt
+191|PV {0}W < {1}W
+192|Prognose rest {0} kWh < {1} kWh
+193|Solar gestopt
+194|Uitschakeltimer loopt
+195|Accu ondersteunt
+196|Overschot te lang te klein
+197|Overschot {0}W
+198|Doel {0}% bereikt | Auto: {1}%
+199|Direct {0}A
+200|Tijdvenster {0}A
+201|buiten het tijdvenster
+202|geen voertuig
+203|onbekend
+204|niet aangesloten
+205|Handmatige keuze
+206|Laadniveau stijgt
+207|Stekker
+208|Locatie
+209|enige voertuig
+210|Wallbox AAN ({0})
+211|Wallbox UIT ({0})
+212|Limiet {0} A ({1})
+213|Verbinding opnieuw
+214|Streefwaarde gewijzigd
+215|Limiet niet overgenomen, opnieuw
+216|Veiligheidsherhaling na verbindingsopbouw
+217|Wallbox geeft ondanks limiet {0} A geen stroom vrij (gepauzeerd): waarschijnlijk hangt een oud laadprofiel, wis de laadprofielen
+218|Voertuig achteraf herkend: {0} (laadniveau gestegen)
+219|{0}: {1} (werkt: {2})
+220|Laadsturing ACTIEF: limiet en start worden ingesteld
+221|Laadsturing UIT: alleen observeren, er wordt niets meer ingesteld
+222|Kan niet regelen: geen limiet-entiteit geconfigureerd
+223|Opdracht mislukt ({0}): {1}

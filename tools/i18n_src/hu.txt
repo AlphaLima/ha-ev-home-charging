@@ -1,0 +1,224 @@
+0|Akkumulátor
+1|Hálózat
+2|most
+3|Még nincsenek tervadatok – a szabályozónak mérési értékekre van szüksége (PV, hálózat, akku töltöttsége).
+4|Akku tényleges
+5|Akku terv
+6|PV
+7|Autó töltési teljesítménye
+8|Alapszint {0} %
+9|Minimális töltöttség autóindításhoz {0} %
+10|Napi cél {0} %
+11|Az akku a minimális töltöttség felett van – az autó elindul, amint {0} W többlet 5 percig fennáll.
+12|Autó kb. {0}-tól
+13|Az autó legkorábban kb. {0} körül indul (amikor az akku a terv szerint eléri a minimális töltöttséget).
+14|Az akku elérte a napi célt – az autó kapja a többletet.
+15|Időablak {0}
+16|eddig: {0}
+17|Mai töltéstervezés
+18|(Előrejelzéses terv kikapcsolva – klasszikus szabályok)
+19|PV-előrejelzés mára hátralévő
+20|mínusz a ház fogyasztása {0} kWh = növekmény {1} kWh
+21|Minimális töltöttség autóindításhoz
+22|Akku most {0} % · Alapszint {1} % · Cél {2} %
+23|Akku célteljesítmény
+24|{0} óra {1} óráig · Kapacitás {2} kWh
+25|Hálózat (+ vétel)
+26|Akku (+ kisül)
+27|Akku töltöttsége
+28|Autó töltöttsége
+29|{0} most
+30|Töltési teljesítmény most
+31|Időszak
+32|Tényleges értékek
+33|Előzmények betöltése …
+34|Nem találhatók EV Home Charging entitások. Be van állítva az integráció?
+35|Ez a lap nem rajzolható ki.
+36|Menü
+37|Wallbox
+38|éjszakára
+39|Ki
+40|Be
+41|Tölt · {0} kW
+42|Jármű felismerése …
+43|Autó
+44|felismerve: {0}
+45|Közvetlen: azonnal tölt {0} A-rel {1} %-ig – naptól és időzítéstől függetlenül.
+46|Napelemes: PV-többletből tölt.
+47|Időzítés: a(z) {0} időablakban tölt {1} A-rel a hálózatból{2}.
+48|, ha a nap nem elég
+49|Időzítés: még nincs időablak beállítva (Beállítások lap).
+50|Minden kikapcsolva: nem töltünk.
+51|Töltési napló
+52|Wallbox be
+53|Wallbox ki
+54|Cél
+55|Töltési cél csökkentése
+56|Töltési cél növelése
+57|Teljesítmény
+58|Áram
+59|Munkamenet
+60|Nap {0} W
+61|Akku {0} W
+62|Hálózat {0} W
+63|Töltés
+64|Közvetlen töltőáram
+65|Csak megfigyelés: az integráció nem módosít semmit a wallboxon. Bekapcsolás: Beállítások → Eszközök és szolgáltatások → EV Home Charging → Konfigurálás („Töltésvezérlés aktív”).
+66|Időablak
+67|Az <b>Időzítés</b> kapcsoló ebben az ablakban a hálózatból tölt. A <b>Napelemes</b> móddal együtt csak azt tölti utána, amit a nap nem tud.
+68|Töltési időablak
+69|Töltés kezdete
+70|Töltés vége
+71|Ettől
+72|Eddig
+73|Töltőáram
+74|Jármű
+75|Hogy melyik autó tölt, automatikusan felismeri (emelkedő töltöttség, csatlakozó, helyszín). A járművek a Drive Energy Doc-ból származnak. Itt kézzel is megadhatod.
+76|Most: {0}
+77|még ismeretlen
+78|Automatikus
+79|Töltési cél
+80|Innen már nem töltünk tovább (Közvetlen, időablak).
+81|Előrejelzéses terv
+82|(A terv ki van kapcsolva – klasszikus szabályok)
+83|Szabályozza, mikor indulhat az autó napsütésben, anélkül hogy elhanyagolná a házi akkut.
+84|Akku alapszint
+85|Ez alatt csak az akku tölt, az autó soha nem indul.
+86|Akku napi cél
+87|Ezt kell az akkunak elérnie a napos időszak végéig.
+88|Értékek automatikus meghatározása
+89|A ház fogyasztása a tanult lefutásból (autó nélkül), a napos időszak vége a napnyugtából. Az alábbi fix értékek csak tartaléknak számítanak.
+90|Házi fogyasztás estig (tartalék)
+91|Jelenleg használt: <b>{0} kWh</b> ({1}).
+92|tanult
+93|fix érték
+94|, még túl kevés adat – naponta tanul
+95|A napos időszak vége (tartalék)
+96|Jelenleg használt: <b>{0} óra</b> ({1}).
+97|a napnyugtából
+98|óra
+99|Előrejelzési minimum
+100|Csak klasszikus szabályok: indítás csak ennyi hátralévő előrejelzéstől.
+101|Entitások, árak, ütemezés és elsőbbségi fogyasztók: Beállítások → Eszközök és szolgáltatások → EV Home Charging → Konfigurálás.
+102|Legutóbbi töltések
+103|Nap {0} · Akku {1} · Hálózat {2} kWh
+104|Még nincs munkamenet.
+105|Napló
+106|Még nincsenek bejegyzések.
+107|Technika: szabályozó
+108|(megfigyelt)
+109|Döntés {0} A · Többlet {1} W
+110|Referencia (Node-RED) {0} A
+111|Vegyes ár {0} €/kWh
+112|Töltés elindult
+113|Ok: {0}
+114|Mérőállás {0} kWh
+115|Töltés befejeződött
+116|ekkor:
+117|{0} kWh megoszlása ismeretlen (hiányzott a mérési érték)
+118|Állapot induláskor:
+119|A szabályozó szünetel: hiányzik egy mérési érték (PV, hálózat, akku vagy SoC)
+120|A mérési értékek újra megvannak, a szabályozó tovább fut
+121|Az eltérés a referenciától megszűnt
+122|Eltérés a referenciától: a szabályozó {0} A-t állítana be, a referencia {1} A ({2} A)
+123|Az időablakban tölt {0} A-rel a hálózatból
+124|Közvetlenül tölt {0} A-rel{1}
+125|Többletből tölt {0} A-rel (PV {1} W)
+126|Várakozás a mérési értékekre (hiányzik a PV, a hálózat vagy az akku töltöttsége)
+127|Csak megfigyelés – a szabályozó nem töltene
+128|Nincs csatlakoztatott jármű
+129|§14a-zárolás – max. 6 A, nincs indítás
+130|Időzítés – várakozik az időablakra (nincs időablak beállítva)
+131|Az időablakban tölt {0} A-rel a hálózatból (eddig: {1})
+132|A {0} % cél elérve – kész
+133|, autó {0} % → cél {1} %
+134|Közvetlen – várakozik{0}
+135|Közvetlenül indul {0} A-rel – várakozik a wallboxra{1}
+136| · Időablak innen: {0}
+137|Várakozik – elsőbbségi fogyasztó működik (PV {0} W){1}
+138|Várakozik a teli akkura (akku {0} % → indulás {1} %-tól, előrejelzés hátralévő {2} kWh){3}
+139|Szünet – akkuvédelem (akku {0} %)
+140|Felhők áthidalása – az akku táplál (akku {0} %)
+141|Várakozik a teli akkura (akku {0} % → {1} %){2}
+142|Csak akkor tölt, ha ma elég PV várható (előrejelzés hátralévő {0} kWh, szükséges {1} kWh){2}
+143|Várakozik a többletre (elérhető {0} W, szükséges {1} W 5 percig){2}
+144|Várakozik a napelemes többletre (PV {0} W, indulás {1} W-tól{2}){3}
+145|Bekapcsolási tilalom – közvetlenül a lekapcsolás után
+146|A PV túl gyenge ({0} W) – a kikapcsolási időzítő fut
+147|Szünet (PV {0} W, akku {1} %)
+148|Indul {0} A-rel – várakozik a wallboxra (PV {1} W)
+149|Csak megfigyelés – a szabályozó {0} A-t állítana be
+150|A wallbox kikapcsolva
+151|Ki – nem töltünk
+152|Időzítés – várakozik az időablakra ({0}–{1})
+153|, előrejelzés hátralévő {0} kWh
+154|Ma
+155|Terv
+156|Előzmények
+157|Napló
+158|Beállítások
+159|Napelemes
+160|Közvetlen
+161|Időzítés
+162|Napelemes (többlet)
+163|be
+164|ki
+165|Töltés többletből
+166|Töltés, akku áthidal
+167|Szünet: akkuvédelem
+168|Várakozás a napra
+169|Szünet: az akku töltődik
+170|Bekapcsolási tilalom
+171|A PV túl gyenge
+172|A PV túl gyenge, kikapcsolási időzítő
+173|§14a-zárolás
+174|Várakozás: az előrejelzés túl gyenge
+175|Várakozás: akku töltése
+176|Várakozás: elsőbbségi fogyasztó
+177|Töltés az időablakban
+178|Időzítés: várakozik az időablakra
+179|A wallbox véget jelez
+180|Üresjárati időtúllépés
+181|Számláló visszaállítva
+182|kézzel leállítva
+183|Töltési munkamenet
+184|Többletszabályozó (megfigyelt)
+185|Töltésvezérlés
+186|Akku {0}% < {1}%
+187|Elsőbbségi fogyasztó működik
+188|Akku {0}% < indulás {1}%
+189|elérhető {0}W < {1}W
+190|Az indítási feltétel fut
+191|PV {0}W < {1}W
+192|Előrejelzés hátralévő {0} kWh < {1} kWh
+193|Napelemes leállítva
+194|A kikapcsolási időzítő fut
+195|Az akku támogat
+196|A többlet túl sokáig túl kicsi
+197|Többlet {0}W
+198|A {0}% cél elérve | Autó: {1}%
+199|Közvetlen {0}A
+200|Időablak {0}A
+201|az időablakon kívül
+202|nincs jármű
+203|ismeretlen
+204|nincs csatlakoztatva
+205|Kézi választás
+206|A töltöttség emelkedik
+207|Csatlakozó
+208|Helyszín
+209|egyetlen jármű
+210|Wallbox BE ({0})
+211|Wallbox KI ({0})
+212|Limit {0} A ({1})
+213|Kapcsolat újra
+214|Alapérték megváltoztatva
+215|A limit nem lett átvéve, újra
+216|Biztonsági ismétlés a kapcsolat felépítése után
+217|A wallbox a(z) {0} A limit ellenére sem enged áramot (szünetel): valószínűleg egy régi töltési profil akadt be, kérjük, töröld a töltési profilokat
+218|Jármű utólag felismerve: {0} (a töltöttség emelkedett)
+219|{0}: {1} (hatás: {2})
+220|Töltésvezérlés AKTÍV: a limit és az indítás beállításra kerül
+221|Töltésvezérlés KI: csak megfigyelés, semmi sem kerül beállításra
+222|Nem tud szabályozni: nincs limit-entitás konfigurálva
+223|A parancs sikertelen ({0}): {1}

@@ -1,0 +1,224 @@
+0|Batteria
+1|Rete
+2|ora
+3|Ancora nessun dato di pianificazione – il regolatore ha bisogno di valori misurati (PV, rete, livello di carica della batteria).
+4|Batteria reale
+5|Batteria piano
+6|PV
+7|Potenza di ricarica auto
+8|Soglia base {0} %
+9|Carica minima avvio auto {0} %
+10|Obiettivo giornaliero {0} %
+11|La batteria è sopra la carica minima – l'auto parte appena sono disponibili {0} W di surplus per 5 min.
+12|Auto dalle ca. {0}
+13|L'auto parte al più presto verso le {0} (quando la batteria raggiunge la carica minima secondo il piano).
+14|La batteria ha raggiunto l'obiettivo giornaliero – l'auto riceve il surplus.
+15|Fascia oraria {0}
+16|fino alle {0}
+17|Pianificazione della ricarica di oggi
+18|(Piano previsionale disattivato – regole classiche)
+19|Previsione PV restante oggi
+20|meno consumo della casa {0} kWh = aumento {1} kWh
+21|Carica minima avvio auto
+22|Batteria ora {0} % · Soglia base {1} % · Obiettivo {2} %
+23|Potenza target batteria
+24|{0} h fino alle {1} · Capacità {2} kWh
+25|Rete (+ prelievo)
+26|Batteria (+ scarica)
+27|Livello di carica batteria
+28|Livello di carica auto
+29|{0} ora
+30|Potenza di ricarica ora
+31|Periodo
+32|Valori reali
+33|Caricamento dello storico …
+34|Nessuna entità di EV Home Charging trovata. L'integrazione è configurata?
+35|Impossibile disegnare questa scheda.
+36|Menu
+37|Wallbox
+38|durante la notte
+39|Spento
+40|Acceso
+41|In carica · {0} kW
+42|Riconoscimento del veicolo …
+43|Auto
+44|riconosciuto: {0}
+45|Diretto: ricarica subito con {0} A fino al {1} % – indipendentemente da sole e programma.
+46|Solare: ricarica con il surplus PV.
+47|Programma: ricarica nella fascia oraria {0} con {1} A dalla rete{2}.
+48|, quando il sole non basta
+49|Programma: nessuna fascia oraria impostata (scheda Impostazioni).
+50|Tutto spento: non si ricarica.
+51|Registro ricariche
+52|Wallbox accesa
+53|Wallbox spenta
+54|Obiettivo
+55|Riduci obiettivo di carica
+56|Aumenta obiettivo di carica
+57|Potenza
+58|Corrente
+59|Sessione
+60|Sole {0} W
+61|Batteria {0} W
+62|Rete {0} W
+63|Ricarica
+64|Corrente di ricarica diretta
+65|Solo osservazione: l'integrazione non modifica nulla sulla Wallbox. Attivazione in Impostazioni → Dispositivi e servizi → EV Home Charging → Configura («Controllo di ricarica attivo»).
+66|Fascia oraria
+67|L'interruttore <b>Programma</b> ricarica dalla rete in questa fascia. Insieme a <b>Solare</b> viene integrato solo ciò che il sole non riesce a fornire.
+68|Fascia oraria di ricarica
+69|Inizio ricarica
+70|Fine ricarica
+71|Da
+72|A
+73|Corrente di ricarica
+74|Veicolo
+75|L'auto in carica viene riconosciuta automaticamente (livello di carica in aumento, spina, posizione). I veicoli provengono da Drive Energy Doc. Qui puoi impostarla manualmente.
+76|Ora: {0}
+77|ancora sconosciuto
+78|Automatico
+79|Obiettivo di carica
+80|Oltre questo valore non si ricarica più (Diretto, fascia oraria).
+81|Piano previsionale
+82|(Il piano è disattivato – regole classiche)
+83|Controlla quando l'auto può partire con il sole, senza trascurare la batteria di casa.
+84|Soglia base batteria
+85|Sotto questo livello si carica solo la batteria, l'auto non parte mai.
+86|Obiettivo giornaliero batteria
+87|La batteria deve raggiungerlo entro la fine del periodo solare.
+88|Determina i valori automaticamente
+89|Consumo della casa dal profilo appreso (senza auto), fine del periodo solare dal tramonto. I valori fissi qui sotto valgono solo come ripiego.
+90|Consumo della casa fino a sera (ripiego)
+91|Attualmente usato: <b>{0} kWh</b> ({1}).
+92|appreso
+93|valore fisso
+94|, ancora pochi dati – impara ogni giorno
+95|Fine del periodo solare (ripiego)
+96|Attualmente usato: <b>{0} h</b> ({1}).
+97|dal tramonto
+98|h
+99|Previsione minima
+100|Solo regole classiche: avvio solo da questa previsione restante.
+101|Entità, prezzi, ciclo e utenze prioritarie: Impostazioni → Dispositivi e servizi → EV Home Charging → Configura.
+102|Ultime sessioni di ricarica
+103|Sole {0} · Batteria {1} · Rete {2} kWh
+104|Ancora nessuna sessione.
+105|Registro
+106|Ancora nessuna voce.
+107|Tecnica: regolatore
+108|(osservato)
+109|Decisione {0} A · Surplus {1} W
+110|Riferimento (Node-RED) {0} A
+111|Prezzo misto {0} €/kWh
+112|Ricarica avviata
+113|Motivo: {0}
+114|Lettura contatore {0} kWh
+115|Ricarica terminata
+116|tra
+117|{0} kWh ripartizione sconosciuta (valore misurato mancante)
+118|Stato all'avvio:
+119|Regolatore in pausa: manca un valore misurato (PV, rete, batteria o SoC)
+120|Valori misurati di nuovo disponibili, il regolatore prosegue
+121|Scostamento dal riferimento terminato
+122|Scostamento dal riferimento: il regolatore imposterebbe {0} A, riferimento {1} A ({2} A)
+123|Ricarica nella fascia oraria con {0} A dalla rete
+124|Ricarica diretta con {0} A{1}
+125|Ricarica con il surplus a {0} A (PV {1} W)
+126|In attesa di valori misurati (mancano PV, rete o livello di carica della batteria)
+127|Solo osservazione – il regolatore non ricaricherebbe
+128|Nessun veicolo collegato
+129|Blocco §14a – max. 6 A, nessun avvio
+130|Programma – attende la fascia oraria (nessuna fascia impostata)
+131|Ricarica nella fascia oraria con {0} A dalla rete (fino alle {1})
+132|Obiettivo {0} % raggiunto – fatto
+133|, auto {0} % → obiettivo {1} %
+134|Diretto – in attesa{0}
+135|Parte in diretta con {0} A – attende la Wallbox{1}
+136| · Fascia oraria dalle {0}
+137|In attesa – è in funzione un'utenza prioritaria (PV {0} W){1}
+138|Attende che la batteria sia piena (batteria {0} % → avvio da {1} %, previsione restante {2} kWh){3}
+139|Pausa – protezione della batteria (batteria {0} %)
+140|Supera le nuvole – la batteria alimenta (batteria {0} %)
+141|Attende che la batteria sia piena (batteria {0} % → {1} %){2}
+142|Ricarica solo se oggi è attesa abbastanza PV (previsione restante {0} kWh, necessari {1} kWh){2}
+143|Attende il surplus (disponibile {0} W, necessari {1} W per 5 min){2}
+144|Attende il surplus solare (PV {0} W, avvio da {1} W{2}){3}
+145|Blocco di accensione – subito dopo lo spegnimento
+146|PV troppo debole ({0} W) – timer di spegnimento in corso
+147|Pausa (PV {0} W, batteria {1} %)
+148|Parte con {0} A – attende la Wallbox (PV {1} W)
+149|Solo osservazione – il regolatore imposterebbe {0} A
+150|Wallbox spenta
+151|Spento – non si ricarica
+152|Programma – attende la fascia oraria ({0}–{1})
+153|, previsione restante {0} kWh
+154|Oggi
+155|Piano
+156|Storico
+157|Registro
+158|Impostazioni
+159|Solare
+160|Diretto
+161|Programma
+162|Solare (surplus)
+163|on
+164|off
+165|Ricarica con surplus
+166|Ricarica, batteria in supporto
+167|Pausa: protezione della batteria
+168|In attesa del sole
+169|Pausa: la batteria si riempie
+170|Blocco di accensione
+171|PV troppo debole
+172|PV troppo debole, timer di spegnimento
+173|Blocco §14a
+174|Attesa: previsione troppo debole
+175|Attesa: riempire la batteria
+176|Attesa: utenza prioritaria
+177|Ricarica nella fascia oraria
+178|Programma: attende la fascia oraria
+179|La Wallbox segnala la fine
+180|Timeout di inattività
+181|Contatore azzerato
+182|terminato manualmente
+183|Sessione di ricarica
+184|Regolatore del surplus (osservato)
+185|Controllo di ricarica
+186|Batteria {0}% < {1}%
+187|Utenza prioritaria in funzione
+188|Batteria {0}% < avvio {1}%
+189|disponibile {0}W < {1}W
+190|Condizione di avvio in corso
+191|PV {0}W < {1}W
+192|Previsione restante {0} kWh < {1} kWh
+193|Solare fermato
+194|Timer di spegnimento in corso
+195|La batteria sostiene
+196|Surplus troppo piccolo troppo a lungo
+197|Surplus {0}W
+198|Obiettivo {0}% raggiunto | Auto: {1}%
+199|Diretto {0}A
+200|Fascia oraria {0}A
+201|fuori dalla fascia oraria
+202|nessun veicolo
+203|sconosciuto
+204|non collegato
+205|Selezione manuale
+206|Livello di carica in aumento
+207|Spina
+208|Posizione
+209|unico veicolo
+210|Wallbox ACCESA ({0})
+211|Wallbox SPENTA ({0})
+212|Limite {0} A ({1})
+213|Riconnessione
+214|Valore impostato modificato
+215|Limite non applicato, di nuovo
+216|Ripetizione di sicurezza dopo il ripristino della connessione
+217|La Wallbox non eroga corrente nonostante il limite di {0} A (in pausa): probabilmente c'è un vecchio profilo di ricarica bloccato, elimina i profili di ricarica
+218|Veicolo riconosciuto in seguito: {0} (livello di carica aumentato)
+219|{0}: {1} (effetto: {2})
+220|Controllo di ricarica ATTIVO: vengono impostati limite e avvio
+221|Controllo di ricarica DISATTIVATO: solo osservazione, non viene più impostato nulla
+222|Impossibile regolare: nessuna entità limite configurata
+223|Comando non riuscito ({0}): {1}

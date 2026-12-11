@@ -1,0 +1,224 @@
+0|Baterie
+1|Rețea
+2|acum
+3|Încă nu există date de plan – regulatorul are nevoie de valori măsurate (PV, rețea, nivelul bateriei).
+4|Baterie real
+5|Baterie plan
+6|PV
+7|Putere de încărcare auto
+8|Prag {0} %
+9|Încărcare minimă pentru pornirea mașinii {0} %
+10|Țintă zilnică {0} %
+11|Bateria este peste încărcarea minimă – mașina pornește imediat ce există {0} W excedent timp de 5 min.
+12|Mașina de la ≈ {0}
+13|Mașina pornește cel mai devreme la ≈ {0} (când bateria atinge, conform planului, încărcarea minimă).
+14|Bateria are ținta zilnică – mașina primește excedentul.
+15|Interval orar {0}
+16|până la {0}
+17|Planificarea încărcării azi
+18|(Plan de prognoză oprit – reguli clasice)
+19|Prognoză PV rămasă azi
+20|minus consum casă {0} kWh = creștere {1} kWh
+21|Încărcare minimă pornire mașină
+22|Baterie acum {0} % · Prag {1} % · Țintă {2} %
+23|Putere țintă baterie
+24|{0} h până la ora {1} · Capacitate {2} kWh
+25|Rețea (+ consum)
+26|Baterie (+ se descarcă)
+27|Nivel baterie
+28|Nivel de încărcare mașină
+29|{0} acum
+30|Putere de încărcare acum
+31|Perioadă
+32|Valori reale
+33|Se încarcă istoricul …
+34|Nu s-au găsit entități EV Home Charging. Este integrarea configurată?
+35|Această filă nu a putut fi afișată.
+36|Meniu
+37|Wallbox
+38|peste noapte
+39|Oprit
+40|Pornit
+41|Se încarcă · {0} kW
+42|Se recunoaște vehiculul …
+43|Mașină
+44|recunoscut: {0}
+45|Direct: se încarcă imediat cu {0} A până la {1} % – independent de soare și de program.
+46|Solar: se încarcă din excedentul PV.
+47|Program: se încarcă în intervalul orar {0} cu {1} A din rețea{2}.
+48|, dacă soarele nu ajunge
+49|Program: nu este setat încă niciun interval orar (fila Setări).
+50|Totul oprit: nu se încarcă.
+51|Jurnal de încărcare
+52|Wallbox pornit
+53|Wallbox oprit
+54|Țintă
+55|Redu ținta de încărcare
+56|Crește ținta de încărcare
+57|Putere
+58|Curent
+59|Sesiune
+60|Soare {0} W
+61|Baterie {0} W
+62|Rețea {0} W
+63|Încărcare
+64|Curent de încărcare direct
+65|Doar observare: integrarea nu modifică nimic la wallbox. Activare în Setări → Dispozitive și servicii → EV Home Charging → Configurare („Control încărcare activ”).
+66|Interval orar
+67|Comutatorul <b>Program</b> încarcă din rețea în acest interval. Împreună cu <b>Solar</b> se completează doar ce nu reușește soarele.
+68|Interval orar de încărcare
+69|Început încărcare
+70|Sfârșit încărcare
+71|De la
+72|Până la
+73|Curent de încărcare
+74|Vehicul
+75|Mașina care se încarcă este recunoscută automat (nivel de încărcare în creștere, ștecher, locație). Vehiculele provin din Drive Energy Doc. Aici îl poți stabili manual.
+76|Acum: {0}
+77|încă necunoscut
+78|Automat
+79|Țintă de încărcare
+80|De la acest nivel nu se mai încarcă (Direct, interval orar).
+81|Plan de prognoză
+82|(Planul este oprit – reguli clasice)
+83|Controlează când poate porni mașina pe soare, fără a neglija bateria casei.
+84|Prag baterie
+85|Sub acesta se încarcă doar bateria, mașina nu pornește niciodată.
+86|Țintă zilnică baterie
+87|Nivelul pe care bateria trebuie să-l atingă până la sfârșitul orelor solare.
+88|Determină valorile automat
+89|Consumul casei din evoluția învățată (fără mașină), sfârșitul solar din apusul soarelui. Valorile fixe de mai jos se aplică doar ca rezervă.
+90|Consum casă până seara (rezervă)
+91|Utilizat acum: <b>{0} kWh</b> ({1}).
+92|învățat
+93|valoare fixă
+94|, încă prea puține date – învață zilnic
+95|Sfârșitul orelor solare (rezervă)
+96|Utilizat acum: <b>ora {0}</b> ({1}).
+97|din apusul soarelui
+98|ora
+99|Minim prognoză
+100|Doar reguli clasice: pornire abia de la această prognoză rămasă.
+101|Entități, prețuri, ritm și consumatori prioritari: Setări → Dispozitive și servicii → EV Home Charging → Configurare.
+102|Ultimele sesiuni de încărcare
+103|Soare {0} · Baterie {1} · Rețea {2} kWh
+104|Încă nicio sesiune.
+105|Jurnal
+106|Încă nicio înregistrare.
+107|Tehnic: regulator
+108|(observat)
+109|Decizie {0} A · Excedent {1} W
+110|Referință (Node-RED) {0} A
+111|Preț mixt {0} €/kWh
+112|Încărcare pornită
+113|Motiv: {0}
+114|Index contor {0} kWh
+115|Încărcare terminată
+116|în
+117|{0} kWh repartizare necunoscută (lipsea valoarea măsurată)
+118|Nivel la pornire:
+119|Regulator în pauză: lipsește o valoare măsurată (PV, rețea, baterie sau SoC)
+120|Valorile măsurate sunt din nou disponibile, regulatorul continuă
+121|Abaterea de la referință s-a încheiat
+122|Abatere de la referință: regulatorul ar seta {0} A, referința {1} A ({2} A)
+123|Se încarcă în intervalul orar cu {0} A din rețea
+124|Se încarcă direct cu {0} A{1}
+125|Se încarcă din excedent cu {0} A (PV {1} W)
+126|Se așteaptă valorile măsurate (lipsește PV, rețea sau nivelul bateriei)
+127|Doar observare – regulatorul nu ar încărca
+128|Niciun vehicul conectat
+129|Blocare §14a – max. 6 A, fără pornire
+130|Program – așteaptă intervalul orar (niciun interval orar setat)
+131|Se încarcă în intervalul orar cu {0} A din rețea (până la {1})
+132|Ținta {0} % atinsă – gata
+133|, mașina {0} % → țintă {1} %
+134|Direct – așteaptă{0}
+135|Pornește direct cu {0} A – așteaptă wallbox-ul{1}
+136| · Interval orar de la {0}
+137|Așteaptă – rulează un consumator prioritar (PV {0} W){1}
+138|Așteaptă bateria plină (baterie {0} % → pornire de la {1} %, prognoză rămasă {2} kWh){3}
+139|Pauză – protecția bateriei (baterie {0} %)
+140|Trece peste nori – bateria alimentează (baterie {0} %)
+141|Așteaptă bateria plină (baterie {0} % → {1} %){2}
+142|Se încarcă doar dacă azi se așteaptă suficient PV (prognoză rămasă {0} kWh, necesar {1} kWh){2}
+143|Așteaptă excedent (disponibil {0} W, necesar {1} W timp de 5 min){2}
+144|Așteaptă excedent solar (PV {0} W, pornire de la {1} W{2}){3}
+145|Blocare la pornire – imediat după oprire
+146|PV prea slab ({0} W) – cronometrul de oprire rulează
+147|Pauză (PV {0} W, baterie {1} %)
+148|Pornește cu {0} A – așteaptă wallbox-ul (PV {1} W)
+149|Doar observare – regulatorul ar seta {0} A
+150|Wallbox oprit
+151|Oprit – nu se încarcă
+152|Program – așteaptă intervalul orar ({0}–{1})
+153|, prognoză rămasă {0} kWh
+154|Azi
+155|Plan
+156|Istoric
+157|Jurnal
+158|Setări
+159|Solar
+160|Direct
+161|Program
+162|Solar (excedent)
+163|pornit
+164|oprit
+165|Încărcare din excedent
+166|Încărcare, baterie în sprijin
+167|Pauză: protecția bateriei
+168|Se așteaptă soarele
+169|Pauză: bateria se umple
+170|Blocare la pornire
+171|PV prea slab
+172|PV prea slab, cronometru de oprire
+173|Blocare §14a
+174|Așteptare: prognoză prea slabă
+175|Așteptare: umplere baterie
+176|Așteptare: consumator prioritar
+177|Încărcare în intervalul orar
+178|Program: așteaptă intervalul orar
+179|Wallbox raportează sfârșitul
+180|Timeout de inactivitate
+181|Contor resetat
+182|oprit manual
+183|Sesiune de încărcare
+184|Regulator de excedent (observat)
+185|Control încărcare
+186|Baterie {0}% < {1}%
+187|Rulează un consumator prioritar
+188|Baterie {0}% < pornire {1}%
+189|disponibil {0}W < {1}W
+190|Condiția de pornire rulează
+191|PV {0}W < {1}W
+192|Prognoză rămasă {0} kWh < {1} kWh
+193|Solar oprit
+194|Cronometrul de oprire rulează
+195|Bateria susține
+196|Excedent prea mic prea mult timp
+197|Excedent {0}W
+198|Ținta {0}% atinsă | Mașină: {1}%
+199|Direct {0}A
+200|Interval orar {0}A
+201|în afara intervalului orar
+202|niciun vehicul
+203|necunoscut
+204|neconectat
+205|Selecție manuală
+206|Nivelul de încărcare crește
+207|Ștecher
+208|Locație
+209|singurul vehicul
+210|Wallbox PORNIT ({0})
+211|Wallbox OPRIT ({0})
+212|Limită {0} A ({1})
+213|Conexiune nouă
+214|Valoare țintă modificată
+215|Limita nu a fost preluată, din nou
+216|Repetare de siguranță după stabilirea conexiunii
+217|Wallbox-ul nu eliberează curent (în pauză) în ciuda limitei de {0} A: probabil un profil de încărcare vechi este blocat, șterge profilurile de încărcare
+218|Vehicul recunoscut ulterior: {0} (nivelul de încărcare a crescut)
+219|{0}: {1} (efect: {2})
+220|Control încărcare ACTIV: limita și pornirea sunt setate
+221|Control încărcare OPRIT: doar observare, nu se mai setează nimic
+222|Nu se poate regla: nicio entitate de limită configurată
+223|Comanda a eșuat ({0}): {1}

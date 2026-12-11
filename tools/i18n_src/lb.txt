@@ -1,0 +1,224 @@
+0|Batterie
+1|Netz
+2|elo
+3|Nach keng Planungsdaten – de Reegler brauch Messwäerter (PV, Netz, Luedstand vun der Batterie).
+4|Batterie Ist
+5|Batterie Plang
+6|PV
+7|Luedleeschtung Auto
+8|Sockel {0} %
+9|Mindestluedung Autostart {0} %
+10|Tagesziel {0} %
+11|D'Batterie ass iwwer der Mindestluedung – d'Auto start, soubal {0} W Iwwerschoss 5 min do sinn.
+12|Auto ab ca. {0}
+13|D'Auto start fréistens ca. {0} (wann d'Batterie no Plang d'Mindestluedung erreecht).
+14|D'Batterie huet d'Tagesziel – d'Auto kritt den Iwwerschoss.
+15|Zäitfënster {0}
+16|bis {0}
+17|Luedplanung haut
+18|(Prognose-Plang aus – klassesch Reegelen)
+19|PV-Prognose Rescht haut
+20|minus Haushaltsverbrauch {0} kWh = Zouwuess {1} kWh
+21|Mindestluedung Autostart
+22|Batterie elo {0} % · Sockel {1} % · Ziel {2} %
+23|Batterie-Sollleeschtung
+24|{0} h bis {1} Auer · Kapazitéit {2} kWh
+25|Netz (+ Bezuch)
+26|Batterie (+ entlued)
+27|Batterie-Luedstand
+28|Auto-Luedstand
+29|{0} elo
+30|Luedleeschtung elo
+31|Zäitraum
+32|Ist-Wäerter
+33|Verlaf gëtt gelueden …
+34|Keng Entitéite vun EV Home Charging fonnt. Ass d'Integratioun ageriicht?
+35|Dëse Reider konnt net gezeechent ginn.
+36|Menü
+37|Wallbox
+38|iwwer Nuecht
+39|Aus
+40|Un
+41|Lued · {0} kW
+42|Gefier gëtt erkannt …
+43|Auto
+44|erkannt: {0}
+45|Direkt: lued direkt mat {0} A bis {1} % – onofhängeg vu Sonn a Zäitplang.
+46|Solar: lued mat PV-Iwwerschoss.
+47|Zäitplang: lued am Zäitfënster {0} mat {1} A aus dem Netz{2}.
+48|, wann d'Sonn net duergeet
+49|Zäitplang: nach kee Zäitfënster agestallt (Reider Astellungen).
+50|Alles aus: et gëtt net gelueden.
+51|Luedlogbuch
+52|Wallbox un
+53|Wallbox aus
+54|Ziel
+55|Luedziel erofsetzen
+56|Luedziel erhéijen
+57|Leeschtung
+58|Stroum
+59|Sëtzung
+60|Sonn {0} W
+61|Batterie {0} W
+62|Netz {0} W
+63|Lueden
+64|Direkt-Luedstroum
+65|Nëmmen observéieren: D'Integratioun ännert näischt un der Wallbox. Aschalten ënner Astellungen → Apparater & Servicer → EV Home Charging → Konfiguréieren („Luedsteierung aktiv“).
+66|Zäitfënster
+67|De Schalter <b>Zäitplang</b> lued an dësem Fënster aus dem Netz. Zesumme mat <b>Solar</b> gëtt just nogelueden, wat d'Sonn net schaaft.
+68|Lued-Zäitfënster
+69|Lued-Start
+70|Lued-Enn
+71|Vun
+72|Bis
+73|Luedstroum
+74|Gefier
+75|Wéi eng Auto lued, gëtt automatesch erkannt (eropgaangene Luedstand, Stecker, Standuert). D'Gefierer kommen aus Drive Energy Doc. Hei kanns du et vun Hand festleeën.
+76|Elo: {0}
+77|nach onbekannt
+78|Automatesch
+79|Luedziel
+80|Vun hei un gëtt net méi gelueden (Direkt, Zäitfënster).
+81|Prognose-Plang
+82|(Plang ass aus – klassesch Reegelen)
+83|Steiert, wéini d'Auto bei Sonn dierf starten, ouni d'Hausbatterie ze vernoléissegen.
+84|Batterie-Sockel
+85|Drënner lued just d'Batterie, d'Auto start ni.
+86|Batterie-Tagesziel
+87|Soll d'Batterie bis zum Enn vun der Solarzäit erreechen.
+88|Wäerter automatesch ermëttelen
+89|Haushaltsverbrauch aus dem geléierte Verlaf (ouni Auto), Solar-Enn aus dem Sonnenënnergang. Déi fest Wäerter drënner gëllen just als Réckfall.
+90|Haushaltsverbrauch bis owes (Réckfall)
+91|Elo benotzt: <b>{0} kWh</b> ({1}).
+92|geléiert
+93|festen Wäert
+94|, nach ze wéineg Daten – et léiert deeglech
+95|Enn vun der Solarzäit (Réckfall)
+96|Elo benotzt: <b>{0} Auer</b> ({1}).
+97|aus dem Sonnenënnergang
+98|Auer
+99|Prognose-Minimum
+100|Nëmme klassesch Reegelen: Start eréischt ab sou vill Rescht-Prognose.
+101|Entitéiten, Präisser, Taakt a Virrang-Verbraucher: Astellungen → Apparater & Servicer → EV Home Charging → Konfiguréieren.
+102|Lescht Luedsëtzungen
+103|Sonn {0} · Batterie {1} · Netz {2} kWh
+104|Nach keng Sëtzung.
+105|Logbuch
+106|Nach keng Androg.
+107|Technik: Reegler
+108|(observéiert)
+109|Entscheedung {0} A · Iwwerschoss {1} W
+110|Referenz (Node-RED) {0} A
+111|Mëschpräis {0} €/kWh
+112|Luedung gestart
+113|Grond: {0}
+114|Zielerstand {0} kWh
+115|Luedung beendegt
+116|an
+117|{0} kWh Opdeelung onbekannt (Messwäert huet gefeelt)
+118|Stand beim Start:
+119|Reegler gestoppt: e Messwäert feelt (PV, Netz, Batterie oder SoC)
+120|Messwäerter erëm do, Reegler leeft weider
+121|Ofwäichung vun der Referenz beendegt
+122|Ofwäichung vun der Referenz: Reegler géif {0} A setzen, Referenz {1} A ({2} A)
+123|Lued am Zäitfënster mat {0} A aus dem Netz
+124|Lued direkt mat {0} A{1}
+125|Lued aus Iwwerschoss mat {0} A (PV {1} W)
+126|Waart op Messwäerter (PV, Netz oder Batterie-Luedstand feelt)
+127|Nëmmen observéieren – Reegler géif net lueden
+128|Kee Gefier ugestach
+129|§14a-Spär – max. 6 A, kee Start
+130|Zäitplang – waart op d'Zäitfënster (kee Zäitfënster gesat)
+131|Lued am Zäitfënster mat {0} A aus dem Netz (bis {1})
+132|Ziel {0} % erreecht – fäerdeg
+133|, Auto {0} % → Ziel {1} %
+134|Direkt – waart{0}
+135|Start direkt mat {0} A – waart op d'Wallbox{1}
+136| · Zäitfënster ab {0}
+137|Waart – Verbraucher mat Virrang leeft (PV {0} W){1}
+138|Waart op voll Batterie (Batterie {0} % → Start ab {1} %, Prognose Rescht {2} kWh){3}
+139|Paus – Batterie-Schutz (Batterie {0} %)
+140|Iwwerbréckt Wolleken – Batterie speist (Batterie {0} %)
+141|Waart op voll Batterie (Batterie {0} % → {1} %){2}
+142|Lued eréischt, wann haut genuch PV z'erwaarden ass (Prognose Rescht {0} kWh, néideg {1} kWh){2}
+143|Waart op Iwwerschoss (verfügbar {0} W, néideg {1} W fir 5 min){2}
+144|Waart op Solariwwerschoss (PV {0} W, Start ab {1} W{2}){3}
+145|Aschaltspär – kuerz nom Ausschalten
+146|PV ze schwaach ({0} W) – Ausschalt-Timer leeft
+147|Paus (PV {0} W, Batterie {1} %)
+148|Start mat {0} A – waart op d'Wallbox (PV {1} W)
+149|Nëmmen observéieren – Reegler géif {0} A setzen
+150|Wallbox ausgeschalt
+151|Aus – et gëtt net gelueden
+152|Zäitplang – waart op d'Zäitfënster ({0}–{1})
+153|, Prognose Rescht {0} kWh
+154|Haut
+155|Plang
+156|Verlaf
+157|Protokoll
+158|Astellungen
+159|Solar
+160|Direkt
+161|Zäitplang
+162|Solar (Iwwerschoss)
+163|un
+164|aus
+165|Lueden mat Iwwerschoss
+166|Lueden, Batterie iwwerbréckt
+167|Paus: Batterie-Schutz
+168|Waarden op Sonn
+169|Paus: Batterie fëllt sech
+170|Aschaltspär
+171|PV ze schwaach
+172|PV ze schwaach, Ausschalt-Timer
+173|§14a-Spär
+174|Waarden: Prognose ze schwaach
+175|Waarden: Batterie fëllen
+176|Waarden: Verbraucher mat Virrang
+177|Lueden am Zäitfënster
+178|Zäitplang: waart op Zäitfënster
+179|Wallbox mellt Enn
+180|Leerlafftimeout
+181|Zieler zerécksat
+182|manuell beendegt
+183|Luedsessioun
+184|Iwwerschossreegler (observéiert)
+185|Luedsteierung
+186|Batterie {0}% < {1}%
+187|Verbraucher mat Virrang leeft
+188|Batterie {0}% < Start {1}%
+189|verfügbar {0}W < {1}W
+190|Startbedingung leeft
+191|PV {0}W < {1}W
+192|Prognose Rescht {0} kWh < {1} kWh
+193|Solar gestoppt
+194|Ausschalt-Timer leeft
+195|Batterie stëtzt
+196|Iwwerschoss ze laang ze kleng
+197|Iwwerschoss {0}W
+198|Ziel {0}% erreecht | Auto: {1}%
+199|Direkt {0}A
+200|Zäitfënster {0}A
+201|ausserhalb vum Zäitfënster
+202|kee Gefier
+203|onbekannt
+204|net ugestach
+205|Handauswiel
+206|Luedstand klëmmt
+207|Stecker
+208|Standuert
+209|eenzegt Gefier
+210|Wallbox AN ({0})
+211|Wallbox AUS ({0})
+212|Limit {0} A ({1})
+213|Verbindung nei
+214|Sollwäert geännert
+215|Limit net iwwerholl, nach eng Kéier
+216|Sécherheets-Widderhuelung no Verbindungsopbau
+217|D'Wallbox gëtt trotz Limit {0} A kee Stroum fräi (gestoppt): e ale Luedprofil hänkt wahrscheinlech, w.e.g. Luedprofiller läschen
+218|Gefier nogräiflech erkannt: {0} (Luedstand eropgaangen)
+219|{0}: {1} (wierkt: {2})
+220|Luedsteierung AKTIV: Limit a Start ginn gesat
+221|Luedsteierung AUS: nëmmen observéieren, et gëtt näischt méi gesat
+222|Ka net reegelen: keng Limit-Entitéit konfiguréiert
+223|Befehl fehlgeschloen ({0}): {1}

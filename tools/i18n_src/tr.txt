@@ -1,0 +1,224 @@
+0|Batarya
+1|Şebeke
+2|şimdi
+3|Henüz plan verisi yok – regülatörün ölçüm değerlerine (PV, şebeke, batarya seviyesi) ihtiyacı var.
+4|Batarya gerçek
+5|Batarya planı
+6|PV
+7|Araç şarj gücü
+8|Taban {0} %
+9|Araç başlangıcı için minimum şarj {0} %
+10|Günlük hedef {0} %
+11|Batarya minimum şarjın üzerinde – {0} W fazla güç 5 dk boyunca mevcut olunca araç başlar.
+12|Araç yakl. {0} itibarıyla
+13|Araç en erken yaklaşık {0} saatinde başlar (batarya plana göre minimum şarja ulaştığında).
+14|Batarya günlük hedefe ulaştı – araç fazla gücü alır.
+15|Zaman aralığı {0}
+16|{0} saatine kadar
+17|Bugünkü şarj planı
+18|(tahmin planı kapalı – klasik kurallar)
+19|Bugün kalan PV tahmini
+20|eksi ev tüketimi {0} kWh = artış {1} kWh
+21|Araç başlangıcı için minimum şarj
+22|Batarya şimdi {0} % · Taban {1} % · Hedef {2} %
+23|Batarya hedef gücü
+24|{1} saatine kadar {0} sa · Kapasite {2} kWh
+25|Şebeke (+ çekiş)
+26|Batarya (+ deşarj)
+27|Batarya seviyesi
+28|Araç şarj seviyesi
+29|{0} şimdi
+30|Şu anki şarj gücü
+31|Dönem
+32|Gerçek değerler
+33|Geçmiş yükleniyor …
+34|EV Home Charging varlığı bulunamadı. Entegrasyon kurulu mu?
+35|Bu sekme çizilemedi.
+36|Menü
+37|Wallbox
+38|gece boyunca
+39|Kapalı
+40|Açık
+41|Şarj oluyor · {0} kW
+42|Araç tanınıyor …
+43|Araç
+44|tanındı: {0}
+45|Doğrudan: güneşten ve zaman çizelgesinden bağımsız olarak hemen {0} A ile %{1} seviyesine kadar şarj eder.
+46|Güneş: PV fazlasıyla şarj eder.
+47|Zaman çizelgesi: {0} zaman aralığında şebekeden {1} A ile şarj eder{2}.
+48|, güneş yetmediğinde
+49|Zaman çizelgesi: henüz zaman aralığı ayarlanmadı (Ayarlar sekmesi).
+50|Hepsi kapalı: şarj edilmez.
+51|Şarj günlüğü
+52|Wallbox açık
+53|Wallbox kapalı
+54|Hedef
+55|Şarj hedefini düşür
+56|Şarj hedefini yükselt
+57|Güç
+58|Akım
+59|Oturum
+60|Güneş {0} W
+61|Batarya {0} W
+62|Şebeke {0} W
+63|Şarj
+64|Doğrudan şarj akımı
+65|Yalnızca izleme: Entegrasyon wallbox üzerinde hiçbir şeyi değiştirmez. Ayarlar → Cihazlar ve hizmetler → EV Home Charging → Yapılandır altında açın («Şarj kontrolü etkin»).
+66|Zaman aralığı
+67|<b>Zaman çizelgesi</b> anahtarı bu aralıkta şebekeden şarj eder. <b>Güneş</b> ile birlikte yalnızca güneşin karşılayamadığı kısım tamamlanır.
+68|Şarj zaman aralığı
+69|Şarj başlangıcı
+70|Şarj bitişi
+71|Başlangıç
+72|Bitiş
+73|Şarj akımı
+74|Araç
+75|Hangi aracın şarj olduğu otomatik olarak tanınır (yükselen şarj seviyesi, fiş, konum). Araçlar Drive Energy Doc'tan gelir. Burada elle belirleyebilirsiniz.
+76|Şimdi: {0}
+77|henüz bilinmiyor
+78|Otomatik
+79|Şarj hedefi
+80|Bu seviyeden sonra şarj edilmez (Doğrudan, zaman aralığı).
+81|Tahmin planı
+82|(plan kapalı – klasik kurallar)
+83|Ev bataryasını ihmal etmeden aracın güneşte ne zaman başlayabileceğini belirler.
+84|Batarya tabanı
+85|Bunun altında yalnızca batarya şarj olur, araç asla başlamaz.
+86|Batarya günlük hedefi
+87|Batarya güneş döneminin sonuna kadar buna ulaşmalıdır.
+88|Değerleri otomatik belirle
+89|Ev tüketimi öğrenilen profilden (araç hariç), güneş dönemi sonu gün batımından. Aşağıdaki sabit değerler yalnızca yedek olarak geçerlidir.
+90|Akşama kadar ev tüketimi (yedek)
+91|Şu an kullanılan: <b>{0} kWh</b> ({1}).
+92|öğrenilmiş
+93|sabit değer
+94|, henüz yeterli veri yok – her gün öğreniyor
+95|Güneş döneminin sonu (yedek)
+96|Şu an kullanılan: <b>{0} saati</b> ({1}).
+97|gün batımından
+98|saat
+99|Tahmin minimumu
+100|Yalnızca klasik kurallar: yalnızca bu kadar kalan tahminle başla.
+101|Varlıklar, fiyatlar, aralık ve öncelikli tüketiciler: Ayarlar → Cihazlar ve hizmetler → EV Home Charging → Yapılandır.
+102|Son şarj oturumları
+103|Güneş {0} · Batarya {1} · Şebeke {2} kWh
+104|Henüz oturum yok.
+105|Günlük
+106|Henüz kayıt yok.
+107|Teknik: regülatör
+108|(izlenen)
+109|Karar {0} A · Fazla güç {1} W
+110|Referans (Node-RED) {0} A
+111|Karışık fiyat {0} €/kWh
+112|Şarj başladı
+113|Neden: {0}
+114|Sayaç değeri {0} kWh
+115|Şarj bitti
+116|içinde
+117|{0} kWh dağılımı bilinmiyor (ölçüm değeri eksikti)
+118|Başlangıçtaki durum:
+119|Regülatör duraklatıldı: bir ölçüm değeri eksik (PV, şebeke, batarya veya SoC)
+120|Ölçüm değerleri geri geldi, regülatör devam ediyor
+121|Referanstan sapma sona erdi
+122|Referanstan sapma: regülatör {0} A ayarlardı, referans {1} A ({2} A)
+123|Zaman aralığında şebekeden {0} A ile şarj ediyor
+124|Doğrudan {0} A ile şarj ediyor{1}
+125|Fazla güçten {0} A ile şarj ediyor (PV {1} W)
+126|Ölçüm değerleri bekleniyor (PV, şebeke veya batarya seviyesi eksik)
+127|Yalnızca izleme – regülatör şarj etmezdi
+128|Takılı araç yok
+129|§14a kilidi – maks. 6 A, başlatma yok
+130|Zaman çizelgesi – zaman aralığı bekleniyor (zaman aralığı ayarlanmamış)
+131|Zaman aralığında şebekeden {0} A ile şarj ediyor ({1} saatine kadar)
+132|Hedef {0} % ulaşıldı – tamamlandı
+133|, araç {0} % → hedef {1} %
+134|Doğrudan – bekliyor{0}
+135|Doğrudan {0} A ile başlıyor – wallbox bekleniyor{1}
+136| · zaman aralığı {0} itibarıyla
+137|Bekliyor – öncelikli tüketici çalışıyor (PV {0} W){1}
+138|Dolu batarya bekleniyor (batarya {0} % → başlangıç {1} %, kalan tahmin {2} kWh){3}
+139|Duraklatma – batarya koruması (batarya {0} %)
+140|Bulutlar köprüleniyor – batarya besliyor (batarya {0} %)
+141|Dolu batarya bekleniyor (batarya {0} % → {1} %){2}
+142|Yalnızca bugün yeterli PV bekleniyorsa şarj eder (kalan tahmin {0} kWh, gereken {1} kWh){2}
+143|Fazla güç bekleniyor (mevcut {0} W, 5 dk için gereken {1} W){2}
+144|Güneş fazlası bekleniyor (PV {0} W, başlangıç {1} W{2}){3}
+145|Başlatma kilidi – kapatmadan hemen sonra
+146|PV çok zayıf ({0} W) – kapatma zamanlayıcısı çalışıyor
+147|Duraklatma (PV {0} W, batarya {1} %)
+148|{0} A ile başlıyor – wallbox bekleniyor (PV {1} W)
+149|Yalnızca izleme – regülatör {0} A ayarlardı
+150|Wallbox kapatıldı
+151|Kapalı – şarj edilmez
+152|Zaman çizelgesi – zaman aralığı bekleniyor ({0}–{1})
+153|, kalan tahmin {0} kWh
+154|Bugün
+155|Plan
+156|Geçmiş
+157|Kayıt
+158|Ayarlar
+159|Güneş
+160|Doğrudan
+161|Zaman çizelgesi
+162|Güneş (fazla güç)
+163|açık
+164|kapalı
+165|Fazla güçle şarj
+166|Şarj, batarya köprülüyor
+167|Duraklatma: batarya koruması
+168|Güneş bekleniyor
+169|Duraklatma: batarya doluyor
+170|Başlatma kilidi
+171|PV çok zayıf
+172|PV çok zayıf, kapatma zamanlayıcısı
+173|§14a kilidi
+174|Bekleme: tahmin çok zayıf
+175|Bekleme: batarya dolduruluyor
+176|Bekleme: öncelikli tüketici
+177|Zaman aralığında şarj
+178|Zaman çizelgesi: zaman aralığı bekleniyor
+179|Wallbox bitiş bildiriyor
+180|Boşta zaman aşımı
+181|Sayaç sıfırlandı
+182|elle sonlandırıldı
+183|Şarj oturumu
+184|Fazla güç regülatörü (izlenen)
+185|Şarj kontrolü
+186|Batarya {0}% < {1}%
+187|Öncelikli tüketici çalışıyor
+188|Batarya {0}% < başlangıç {1}%
+189|mevcut {0}W < {1}W
+190|Başlatma koşulu çalışıyor
+191|PV {0}W < {1}W
+192|Kalan tahmin {0} kWh < {1} kWh
+193|Güneş şarjı durdu
+194|Kapatma zamanlayıcısı çalışıyor
+195|Batarya destekliyor
+196|Fazla güç çok uzun süre çok küçük
+197|Fazla güç {0}W
+198|Hedef {0}% ulaşıldı | Araç: {1}%
+199|Doğrudan {0}A
+200|Zaman aralığı {0}A
+201|zaman aralığı dışında
+202|araç yok
+203|bilinmiyor
+204|takılı değil
+205|elle seçim
+206|şarj seviyesi yükseliyor
+207|fiş
+208|konum
+209|tek araç
+210|Wallbox AÇIK ({0})
+211|Wallbox KAPALI ({0})
+212|Sınır {0} A ({1})
+213|yeni bağlantı
+214|hedef değer değişti
+215|Sınır kabul edilmedi, yeniden deneniyor
+216|Bağlantı kurulduktan sonra güvenlik tekrarı
+217|Wallbox, {0} A sınırına rağmen akım vermiyor (duraklatıldı): muhtemelen eski bir şarj profili takılı kaldı, lütfen şarj profillerini silin
+218|Araç sonradan tanındı: {0} (şarj seviyesi yükseldi)
+219|{0}: {1} (etkili: {2})
+220|Şarj kontrolü AKTİF: sınır ve başlatma ayarlanıyor
+221|Şarj kontrolü KAPALI: yalnızca izleme, artık hiçbir şey ayarlanmıyor
+222|Düzenlenemiyor: yapılandırılmış sınır varlığı yok
+223|Komut başarısız oldu ({0}): {1}

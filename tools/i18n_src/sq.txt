@@ -1,0 +1,224 @@
+0|Bateria
+1|Rrjeti
+2|tani
+3|Ende pa të dhëna plani – rregullatori ka nevojë për vlera matjeje (PV, rrjeti, niveli i baterisë).
+4|Bateria aktuale
+5|Bateria plani
+6|PV
+7|Fuqia e karikimit të makinës
+8|Pragu {0} %
+9|Karikimi minimal për nisjen e makinës {0} %
+10|Synimi ditor {0} %
+11|Bateria është mbi karikimin minimal – makina niset sapo të ketë {0} W tepricë për 5 min.
+12|Makina nga rreth {0}
+13|Makina niset më herët rreth {0} (kur bateria, sipas planit, arrin karikimin minimal).
+14|Bateria ka arritur synimin ditor – makina merr tepricën.
+15|Dritarja kohore {0}
+16|deri në {0}
+17|Planifikimi i karikimit sot
+18|(Plani i parashikimit joaktiv – rregulla klasike)
+19|Parashikimi PV i mbetur sot
+20|minus konsumi i shtëpisë {0} kWh = rritje {1} kWh
+21|Karikimi minimal për nisjen e makinës
+22|Bateria tani {0} % · Pragu {1} % · Synimi {2} %
+23|Fuqia e synuar e baterisë
+24|{0} orë deri në orën {1} · Kapaciteti {2} kWh
+25|Rrjeti (+ marrje)
+26|Bateria (+ shkarkon)
+27|Niveli i baterisë
+28|Niveli i karikimit të makinës
+29|{0} tani
+30|Fuqia e karikimit tani
+31|Periudha
+32|Vlerat aktuale
+33|Po ngarkohet historiku …
+34|Nuk u gjetën entitete të EV Home Charging. A është konfiguruar integrimi?
+35|Kjo skedë nuk mund të shfaqej.
+36|Menuja
+37|Wallbox
+38|gjatë natës
+39|Joaktiv
+40|Aktiv
+41|Po karikon · {0} kW
+42|Po njihet automjeti …
+43|Makina
+44|u njoh: {0}
+45|Direkt: karikon menjëherë me {0} A deri në {1} % – pavarësisht nga dielli dhe orari.
+46|Diell: karikon me tepricën PV.
+47|Orari: karikon në dritaren kohore {0} me {1} A nga rrjeti{2}.
+48|, nëse dielli nuk mjafton
+49|Orari: ende nuk është caktuar dritare kohore (skeda Cilësimet).
+50|Gjithçka joaktive: nuk karikohet.
+51|Regjistri i karikimit
+52|Wallbox aktiv
+53|Wallbox joaktiv
+54|Synimi
+55|Ul synimin e karikimit
+56|Rrit synimin e karikimit
+57|Fuqia
+58|Rryma
+59|Sesioni
+60|Dielli {0} W
+61|Bateria {0} W
+62|Rrjeti {0} W
+63|Karikim
+64|Rryma e karikimit direkt
+65|Vetëm vëzhgim: integrimi nuk ndryshon asgjë te wallbox. Aktivizimi: Cilësimet → Pajisjet dhe shërbimet → EV Home Charging → Konfiguro („Kontrolli i karikimit aktiv”).
+66|Dritarja kohore
+67|Çelësi <b>Orari</b> karikon nga rrjeti në këtë dritare. Së bashku me <b>Diell</b> plotësohet vetëm ajo që dielli nuk e arrin.
+68|Dritarja kohore e karikimit
+69|Fillimi i karikimit
+70|Fundi i karikimit
+71|Nga
+72|Deri
+73|Rryma e karikimit
+74|Automjeti
+75|Cila makinë po karikohet njihet automatikisht (nivel në rritje, spina, vendndodhja). Automjetet vijnë nga Drive Energy Doc. Këtu mund ta caktosh me dorë.
+76|Tani: {0}
+77|ende e panjohur
+78|Automatik
+79|Synimi i karikimit
+80|Nga ky nivel nuk karikohet më (Direkt, dritarja kohore).
+81|Plani i parashikimit
+82|(Plani është joaktiv – rregulla klasike)
+83|Kontrollon kur mund të nisë makina në diell, pa lënë pas dore baterinë e shtëpisë.
+84|Pragu i baterisë
+85|Nën të karikohet vetëm bateria, makina nuk niset kurrë.
+86|Synimi ditor i baterisë
+87|Bateria duhet ta arrijë deri në fund të orëve diellore.
+88|Përcakto vlerat automatikisht
+89|Konsumi i shtëpisë nga ecuria e mësuar (pa makinën), fundi i orëve diellore nga perëndimi i diellit. Vlerat fikse më poshtë vlejnë vetëm si rezervë.
+90|Konsumi i shtëpisë deri në mbrëmje (rezervë)
+91|Përdoret tani: <b>{0} kWh</b> ({1}).
+92|e mësuar
+93|vlerë fikse
+94|, ende shumë pak të dhëna – mëson çdo ditë
+95|Fundi i orëve diellore (rezervë)
+96|Përdoret tani: <b>ora {0}</b> ({1}).
+97|nga perëndimi i diellit
+98|ora
+99|Minimumi i parashikimit
+100|Vetëm rregulla klasike: nisja vetëm nga ky parashikim i mbetur.
+101|Entitetet, çmimet, ritmi dhe konsumatorët me përparësi: Cilësimet → Pajisjet dhe shërbimet → EV Home Charging → Konfiguro.
+102|Sesionet e fundit të karikimit
+103|Dielli {0} · Bateria {1} · Rrjeti {2} kWh
+104|Ende pa sesione.
+105|Regjistri
+106|Ende pa hyrje.
+107|Teknika: rregullatori
+108|(vëzhguar)
+109|Vendimi {0} A · Teprica {1} W
+110|Referenca (Node-RED) {0} A
+111|Çmimi i përzier {0} €/kWh
+112|Karikimi filloi
+113|Arsyeja: {0}
+114|Leximi i matësit {0} kWh
+115|Karikimi mbaroi
+116|në
+117|{0} kWh ndarja e panjohur (mungonte vlera e matjes)
+118|Gjendja në fillim:
+119|Rregullatori në pauzë: mungon një vlerë matjeje (PV, rrjeti, bateria ose SoC)
+120|Vlerat e matjes janë kthyer, rregullatori vazhdon
+121|Ndryshimi nga referenca mbaroi
+122|Ndryshim nga referenca: rregullatori do të vendoste {0} A, referenca {1} A ({2} A)
+123|Karikon në dritaren kohore me {0} A nga rrjeti
+124|Karikon direkt me {0} A{1}
+125|Karikon nga teprica me {0} A (PV {1} W)
+126|Po pret vlerat e matjes (mungon PV, rrjeti ose niveli i baterisë)
+127|Vetëm vëzhgim – rregullatori nuk do të karikonte
+128|Asnjë automjet i lidhur
+129|Bllokimi §14a – maks. 6 A, pa nisje
+130|Orari – pret dritaren kohore (nuk është caktuar dritare kohore)
+131|Karikon në dritaren kohore me {0} A nga rrjeti (deri në {1})
+132|Synimi {0} % u arrit – gati
+133|, makina {0} % → synimi {1} %
+134|Direkt – pret{0}
+135|Niset direkt me {0} A – pret wallbox{1}
+136| · Dritarja kohore nga {0}
+137|Pret – punon një konsumator me përparësi (PV {0} W){1}
+138|Pret baterinë e plotë (bateria {0} % → nisja nga {1} %, parashikimi i mbetur {2} kWh){3}
+139|Pauzë – mbrojtja e baterisë (bateria {0} %)
+140|Kalon retë – bateria furnizon (bateria {0} %)
+141|Pret baterinë e plotë (bateria {0} % → {1} %){2}
+142|Karikon vetëm kur sot pritet PV i mjaftueshëm (parashikimi i mbetur {0} kWh, nevojiten {1} kWh){2}
+143|Pret tepricën (e disponueshme {0} W, nevojiten {1} W për 5 min){2}
+144|Pret tepricën diellore (PV {0} W, nisja nga {1} W{2}){3}
+145|Bllokimi i ndezjes – menjëherë pas fikjes
+146|PV shumë i dobët ({0} W) – kohëmatësi i fikjes po punon
+147|Pauzë (PV {0} W, bateria {1} %)
+148|Niset me {0} A – pret wallbox (PV {1} W)
+149|Vetëm vëzhgim – rregullatori do të vendoste {0} A
+150|Wallbox i fikur
+151|Joaktiv – nuk karikohet
+152|Orari – pret dritaren kohore ({0}–{1})
+153|, parashikimi i mbetur {0} kWh
+154|Sot
+155|Plani
+156|Historiku
+157|Regjistri
+158|Cilësimet
+159|Diell
+160|Direkt
+161|Orari
+162|Diell (teprica)
+163|aktiv
+164|joaktiv
+165|Karikim me tepricë
+166|Karikim, bateria mbulon
+167|Pauzë: mbrojtja e baterisë
+168|Pret diellin
+169|Pauzë: bateria po mbushet
+170|Bllokimi i ndezjes
+171|PV shumë i dobët
+172|PV shumë i dobët, kohëmatësi i fikjes
+173|Bllokimi §14a
+174|Pret: parashikimi shumë i dobët
+175|Pret: mbushja e baterisë
+176|Pret: konsumator me përparësi
+177|Karikim në dritaren kohore
+178|Orari: pret dritaren kohore
+179|Wallbox raporton përfundimin
+180|Kufiri i kohës në boshllëk
+181|Numëruesi u rivendos
+182|përfundoi me dorë
+183|Sesioni i karikimit
+184|Rregullatori i tepricës (vëzhguar)
+185|Kontrolli i karikimit
+186|Bateria {0}% < {1}%
+187|Punon një konsumator me përparësi
+188|Bateria {0}% < nisja {1}%
+189|e disponueshme {0}W < {1}W
+190|Kushti i nisjes po zhvillohet
+191|PV {0}W < {1}W
+192|Parashikimi i mbetur {0} kWh < {1} kWh
+193|Dielli u ndal
+194|Kohëmatësi i fikjes po punon
+195|Bateria mbështet
+196|Teprica shumë e vogël për shumë kohë
+197|Teprica {0}W
+198|Synimi {0}% u arrit | Makina: {1}%
+199|Direkt {0}A
+200|Dritarja kohore {0}A
+201|jashtë dritares kohore
+202|asnjë automjet
+203|e panjohur
+204|nuk është i lidhur
+205|Zgjedhje manuale
+206|Niveli i karikimit po rritet
+207|Spina
+208|Vendndodhja
+209|automjeti i vetëm
+210|Wallbox AKTIV ({0})
+211|Wallbox JOAKTIV ({0})
+212|Kufiri {0} A ({1})
+213|Lidhja përsëri
+214|Vlera e synuar u ndryshua
+215|Kufiri nuk u pranua, përsëri
+216|Përsëritje sigurie pas krijimit të lidhjes
+217|Wallbox nuk jep rrymë (në pauzë) pavarësisht kufirit {0} A: ndoshta një profil i vjetër karikimi është ngecur, të lutem fshi profilet e karikimit
+218|Automjeti u njoh më vonë: {0} (niveli i karikimit u rrit)
+219|{0}: {1} (efekt: {2})
+220|Kontrolli i karikimit AKTIV: kufiri dhe nisja vendosen
+221|Kontrolli i karikimit JOAKTIV: vetëm vëzhgim, asgjë nuk vendoset më
+222|Nuk mund të rregullojë: nuk është konfiguruar entitet kufiri
+223|Komanda dështoi ({0}): {1}

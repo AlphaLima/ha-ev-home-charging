@@ -1,0 +1,224 @@
+0|Bateria
+1|Xarxa
+2|ara
+3|Encara no hi ha dades de planificació – el regulador necessita valors mesurats (PV, xarxa, nivell de càrrega de la bateria).
+4|Bateria real
+5|Bateria pla
+6|PV
+7|Potència de càrrega del cotxe
+8|Base {0} %
+9|Càrrega mínima per arrencar el cotxe {0} %
+10|Objectiu del dia {0} %
+11|La bateria està per sobre de la càrrega mínima – el cotxe arrenca tan bon punt hi hagi {0} W d'excedent durant 5 min.
+12|Cotxe a partir d'aprox. {0}
+13|El cotxe arrenca com a molt aviat cap a les {0} (quan la bateria assoleixi la càrrega mínima segons el pla).
+14|La bateria ha assolit l'objectiu del dia – el cotxe rep l'excedent.
+15|Franja horària {0}
+16|fins a les {0}
+17|Planificació de càrrega d'avui
+18|(Pla de previsió desactivat – regles clàssiques)
+19|Previsió PV restant avui
+20|menys consum de la casa {0} kWh = augment {1} kWh
+21|Càrrega mínima per arrencar el cotxe
+22|Bateria ara {0} % · Base {1} % · Objectiu {2} %
+23|Potència objectiu de la bateria
+24|{0} h fins a les {1} · Capacitat {2} kWh
+25|Xarxa (+ consum)
+26|Bateria (+ descarrega)
+27|Nivell de càrrega de la bateria
+28|Nivell de càrrega del cotxe
+29|{0} ara
+30|Potència de càrrega ara
+31|Període
+32|Valors reals
+33|Carregant l'historial …
+34|No s'han trobat entitats d'EV Home Charging. Està configurada la integració?
+35|No s'ha pogut dibuixar aquesta pestanya.
+36|Menú
+37|Wallbox
+38|durant la nit
+39|Apagat
+40|Encès
+41|Carregant · {0} kW
+42|Reconeixent el vehicle …
+43|Cotxe
+44|reconegut: {0}
+45|Directe: carrega immediatament amb {0} A fins al {1} % – independentment del sol i de l'horari.
+46|Solar: carrega amb l'excedent de PV.
+47|Horari: carrega a la franja horària {0} amb {1} A de la xarxa{2}.
+48|, quan el sol no n'hi ha prou
+49|Horari: encara no hi ha cap franja horària definida (pestanya Configuració).
+50|Tot apagat: no es carrega.
+51|Registre de càrregues
+52|Wallbox encesa
+53|Wallbox apagada
+54|Objectiu
+55|Baixar l'objectiu de càrrega
+56|Pujar l'objectiu de càrrega
+57|Potència
+58|Corrent
+59|Sessió
+60|Sol {0} W
+61|Bateria {0} W
+62|Xarxa {0} W
+63|Càrrega
+64|Corrent de càrrega directa
+65|Només observar: la integració no canvia res a la Wallbox. S'activa a Configuració → Dispositius i serveis → EV Home Charging → Configura («Control de càrrega actiu»).
+66|Franja horària
+67|L'interruptor <b>Horari</b> carrega de la xarxa en aquesta franja. Juntament amb <b>Solar</b>, només es completa el que el sol no aconsegueix.
+68|Franja horària de càrrega
+69|Inici de la càrrega
+70|Final de la càrrega
+71|De
+72|Fins a
+73|Corrent de càrrega
+74|Vehicle
+75|El cotxe que carrega es reconeix automàticament (nivell de càrrega creixent, endoll, ubicació). Els vehicles provenen de Drive Energy Doc. Aquí pots establir-lo manualment.
+76|Ara: {0}
+77|encara desconegut
+78|Automàtic
+79|Objectiu de càrrega
+80|A partir d'aquí ja no es carrega (Directe, franja horària).
+81|Pla de previsió
+82|(El pla està desactivat – regles clàssiques)
+83|Controla quan pot arrencar el cotxe amb sol, sense descuidar la bateria de la casa.
+84|Base de la bateria
+85|Per sota d'aquest nivell només carrega la bateria, el cotxe no arrenca mai.
+86|Objectiu diari de la bateria
+87|La bateria l'ha d'assolir abans del final del període solar.
+88|Determina els valors automàticament
+89|Consum de la casa a partir del perfil après (sense cotxe), final del període solar a partir de la posta de sol. Els valors fixos de sota només serveixen de recurs.
+90|Consum de la casa fins al vespre (recurs)
+91|Utilitzat ara: <b>{0} kWh</b> ({1}).
+92|après
+93|valor fix
+94|, encara poques dades – aprèn cada dia
+95|Final del període solar (recurs)
+96|Utilitzat ara: <b>{0} h</b> ({1}).
+97|a partir de la posta de sol
+98|h
+99|Previsió mínima
+100|Només regles clàssiques: arrencada només a partir d'aquesta previsió restant.
+101|Entitats, preus, cicle i consumidors prioritaris: Configuració → Dispositius i serveis → EV Home Charging → Configura.
+102|Últimes sessions de càrrega
+103|Sol {0} · Bateria {1} · Xarxa {2} kWh
+104|Encara no hi ha cap sessió.
+105|Registre
+106|Encara no hi ha entrades.
+107|Tècnica: regulador
+108|(observat)
+109|Decisió {0} A · Excedent {1} W
+110|Referència (Node-RED) {0} A
+111|Preu mixt {0} €/kWh
+112|Càrrega iniciada
+113|Motiu: {0}
+114|Lectura del comptador {0} kWh
+115|Càrrega finalitzada
+116|en
+117|{0} kWh repartiment desconegut (faltava un valor mesurat)
+118|Estat a l'inici:
+119|Regulador en pausa: falta un valor mesurat (PV, xarxa, bateria o SoC)
+120|Valors mesurats de nou disponibles, el regulador continua
+121|Desviació respecte a la referència finalitzada
+122|Desviació respecte a la referència: el regulador establiria {0} A, referència {1} A ({2} A)
+123|Carrega a la franja horària amb {0} A de la xarxa
+124|Carrega directament amb {0} A{1}
+125|Carrega amb excedent a {0} A (PV {1} W)
+126|Esperant valors mesurats (falta PV, xarxa o nivell de càrrega de la bateria)
+127|Només observar – el regulador no carregaria
+128|Cap vehicle connectat
+129|Bloqueig §14a – màx. 6 A, sense arrencada
+130|Horari – espera la franja horària (cap franja definida)
+131|Carrega a la franja horària amb {0} A de la xarxa (fins a les {1})
+132|Objectiu {0} % assolit – fet
+133|, cotxe {0} % → objectiu {1} %
+134|Directe – esperant{0}
+135|Arrenca directament amb {0} A – espera la Wallbox{1}
+136| · Franja horària a partir de les {0}
+137|Esperant – un consumidor prioritari està en funcionament (PV {0} W){1}
+138|Espera que la bateria estigui plena (bateria {0} % → arrencada a partir del {1} %, previsió restant {2} kWh){3}
+139|Pausa – protecció de la bateria (bateria {0} %)
+140|Supera els núvols – la bateria subministra (bateria {0} %)
+141|Espera que la bateria estigui plena (bateria {0} % → {1} %){2}
+142|Només carrega quan avui s'espera prou PV (previsió restant {0} kWh, necessari {1} kWh){2}
+143|Espera excedent (disponible {0} W, necessari {1} W durant 5 min){2}
+144|Espera excedent solar (PV {0} W, arrencada a partir de {1} W{2}){3}
+145|Bloqueig d'encesa – just després d'apagar
+146|PV massa feble ({0} W) – temporitzador d'apagada en marxa
+147|Pausa (PV {0} W, bateria {1} %)
+148|Arrenca amb {0} A – espera la Wallbox (PV {1} W)
+149|Només observar – el regulador establiria {0} A
+150|Wallbox apagada
+151|Apagat – no es carrega
+152|Horari – espera la franja horària ({0}–{1})
+153|, previsió restant {0} kWh
+154|Avui
+155|Pla
+156|Historial
+157|Registre
+158|Configuració
+159|Solar
+160|Directe
+161|Horari
+162|Solar (excedent)
+163|on
+164|off
+165|Càrrega amb excedent
+166|Càrrega, bateria en suport
+167|Pausa: protecció de la bateria
+168|Esperant el sol
+169|Pausa: la bateria s'omple
+170|Bloqueig d'encesa
+171|PV massa feble
+172|PV massa feble, temporitzador d'apagada
+173|Bloqueig §14a
+174|Espera: previsió massa feble
+175|Espera: omplir la bateria
+176|Espera: consumidor prioritari
+177|Càrrega a la franja horària
+178|Horari: espera la franja horària
+179|La Wallbox indica el final
+180|Temps d'inactivitat esgotat
+181|Comptador reinicialitzat
+182|finalitzat manualment
+183|Sessió de càrrega
+184|Regulador d'excedent (observat)
+185|Control de càrrega
+186|Bateria {0}% < {1}%
+187|Consumidor prioritari en funcionament
+188|Bateria {0}% < arrencada {1}%
+189|disponible {0}W < {1}W
+190|Condició d'arrencada en curs
+191|PV {0}W < {1}W
+192|Previsió restant {0} kWh < {1} kWh
+193|Solar aturat
+194|Temporitzador d'apagada en marxa
+195|La bateria dona suport
+196|Excedent massa petit durant massa temps
+197|Excedent {0}W
+198|Objectiu {0}% assolit | Cotxe: {1}%
+199|Directe {0}A
+200|Franja horària {0}A
+201|fora de la franja horària
+202|cap vehicle
+203|desconegut
+204|no connectat
+205|Selecció manual
+206|Nivell de càrrega creixent
+207|Endoll
+208|Ubicació
+209|únic vehicle
+210|Wallbox ENCESA ({0})
+211|Wallbox APAGADA ({0})
+212|Límit {0} A ({1})
+213|Reconnexió
+214|Valor de consigna canviat
+215|Límit no aplicat, de nou
+216|Repetició de seguretat després de restablir la connexió
+217|La Wallbox no allibera corrent malgrat el límit de {0} A (en pausa): probablement hi ha un perfil de càrrega antic penjat, si us plau esborra els perfils de càrrega
+218|Vehicle reconegut posteriorment: {0} (nivell de càrrega pujat)
+219|{0}: {1} (efecte: {2})
+220|Control de càrrega ACTIU: s'estableixen el límit i l'arrencada
+221|Control de càrrega DESACTIVAT: només observar, ja no s'estableix res
+222|No es pot regular: cap entitat de límit configurada
+223|Ordre fallida ({0}): {1}

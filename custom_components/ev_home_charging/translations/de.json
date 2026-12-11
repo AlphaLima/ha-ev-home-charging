@@ -65,7 +65,8 @@
               "feedin_price_entity": "Einspeisepreis-Entität",
               "feedin_price_fixed": "Einspeisepreis fest (EUR/kWh), falls keine Entität",
               "battery_price_entity": "Akku-Bewertung-Entität (optional, sonst = Einspeisepreis)",
-              "battery_price_fixed": "Akku-Bewertung fest (EUR/kWh, optional)"
+              "battery_price_fixed": "Akku-Bewertung fest (EUR/kWh, optional)",
+              "battery_price_offset": "Akku-Bewertung: Aufschlag auf den Einspeisepreis (EUR/kWh)"
             },
             "data_description": {
               "grid_price_entity": "Entität mit dem Netzbezugspreis (EUR/kWh oder ct/kWh). Hat Vorrang vor dem festen Preis darunter.",
@@ -73,7 +74,8 @@
               "feedin_price_entity": "Entität mit der Einspeisevergütung (EUR/kWh oder ct/kWh). Bewertet den PV-Anteil einer Ladung (entgangene Einspeisung).",
               "feedin_price_fixed": "Feste Einspeisevergütung in EUR/kWh, falls keine Entität gesetzt ist.",
               "battery_price_entity": "Entität mit dem Wert einer kWh aus dem Akku. Optional. Ohne Angabe gilt der Einspeisepreis.",
-              "battery_price_fixed": "Fester Wert einer kWh aus dem Akku in EUR/kWh. Optional. Ohne Angabe gilt der Einspeisepreis."
+              "battery_price_fixed": "Fester Wert einer kWh aus dem Akku in EUR/kWh. Optional. Ohne Angabe gilt der Einspeisepreis.",
+              "battery_price_offset": "Wird auf den Einspeisepreis addiert, wenn weder Entität noch fester Wert für den Akku gesetzt ist, z. B. -0,01 = 1 ct unter Einspeisung (Akku-Verschleiß). Standard 0."
             }
           },
           "car": {
@@ -219,7 +221,8 @@
               "feedin_price_entity": "Einspeisepreis-Entität",
               "feedin_price_fixed": "Einspeisepreis fest (EUR/kWh), falls keine Entität",
               "battery_price_entity": "Akku-Bewertung-Entität (optional, sonst = Einspeisepreis)",
-              "battery_price_fixed": "Akku-Bewertung fest (EUR/kWh, optional)"
+              "battery_price_fixed": "Akku-Bewertung fest (EUR/kWh, optional)",
+              "battery_price_offset": "Akku-Bewertung: Aufschlag auf den Einspeisepreis (EUR/kWh)"
             },
             "data_description": {
               "grid_price_entity": "Entität mit dem Netzbezugspreis (EUR/kWh oder ct/kWh). Hat Vorrang vor dem festen Preis darunter.",
@@ -227,7 +230,8 @@
               "feedin_price_entity": "Entität mit der Einspeisevergütung (EUR/kWh oder ct/kWh). Bewertet den PV-Anteil einer Ladung (entgangene Einspeisung).",
               "feedin_price_fixed": "Feste Einspeisevergütung in EUR/kWh, falls keine Entität gesetzt ist.",
               "battery_price_entity": "Entität mit dem Wert einer kWh aus dem Akku. Optional. Ohne Angabe gilt der Einspeisepreis.",
-              "battery_price_fixed": "Fester Wert einer kWh aus dem Akku in EUR/kWh. Optional. Ohne Angabe gilt der Einspeisepreis."
+              "battery_price_fixed": "Fester Wert einer kWh aus dem Akku in EUR/kWh. Optional. Ohne Angabe gilt der Einspeisepreis.",
+              "battery_price_offset": "Wird auf den Einspeisepreis addiert, wenn weder Entität noch fester Wert für den Akku gesetzt ist, z. B. -0,01 = 1 ct unter Einspeisung (Akku-Verschleiß). Standard 0."
             }
           },
           "car": {

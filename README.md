@@ -21,8 +21,9 @@ Home Assistant integration for a "virtual home fuel station": it evaluates any w
 ## Features
 - **Measure (read-only):** session energy from the wallbox's total meter, charging power split into grid / battery / PV, mixed price, cost per session, session list, lifetime totals.
 - **Control (optional):** surplus controller (port of a proven Node-RED flow) with modes *Off*, *Solar*, *Direct*. Sets the current limit, releases charging, switches an optional power switch. Starts in observe-only mode.
-- **Logbook:** readable German entries with reasons in the Home Assistant logbook plus an own store.
+- **Logbook:** readable entries with reasons in the Home Assistant logbook plus an own store.
 - **Panel:** own sidebar panel "Wallbox" with live data, mode buttons, sessions and logbook.
+- **Languages:** the panel follows the language of the Home Assistant user (35 languages, English fallback); status text and logbook entries follow the system language. The configuration dialog is available in German and English.
 
 ## Installation
 Manual: copy `custom_components/ev_home_charging` into your Home Assistant `config/custom_components/`, restart Home Assistant, then *Settings → Devices & services → Add integration → EV Home Charging*. Via HACS: add `https://github.com/AlphaLima/ha-ev-home-charging` as a custom repository (category *Integration*) and enable *Show beta versions*; the default HACS catalog does not list it yet.)
@@ -192,6 +193,7 @@ Home-Assistant-Integration „virtuelle Heimtankstelle“: wertet jede Wallbox a
 - **Steuern (optional):** Überschussregler (Port eines bewährten Node-RED-Flows) mit den Modi *Aus*, *Solar*, *Direkt*. Setzt Ladestrom, gibt das Laden frei, schaltet einen optionalen Netzschalter. Startet im Nur-beobachten-Modus.
 - **Logbuch:** lesbare Einträge mit Begründung im HA-Logbuch plus eigener Speicher.
 - **Panel:** eigenes Seitenleisten-Panel „Wallbox“ mit Live-Daten, Modus-Tasten, Sitzungen und Logbuch.
+- **Sprachen:** Das Panel folgt der Sprache des Home-Assistant-Benutzers (35 Sprachen, Rückfall Englisch); Statustext und Logbucheinträge folgen der Systemsprache. Der Konfigurationsdialog gibt es auf Deutsch und Englisch.
 
 ## Installation
 Manuell: Ordner `custom_components/ev_home_charging` nach `config/custom_components/` kopieren, Home Assistant neu starten, dann *Einstellungen → Geräte & Dienste → Integration hinzufügen → EV Home Charging*. (Über HACS: `https://github.com/AlphaLima/ha-ev-home-charging` als benutzerdefiniertes Repository (Kategorie *Integration*) hinzufügen und *Beta-Versionen anzeigen* aktivieren; im HACS-Standardkatalog ist sie noch nicht.)

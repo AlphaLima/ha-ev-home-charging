@@ -23,6 +23,7 @@ from .const import (
     CONF_BATT_POWER,
     CONF_BATT_PRICE_ENTITY,
     CONF_BATT_PRICE_FIXED,
+    CONF_BATT_PRICE_OFFSET,
     CONF_BATT_SOC,
     CONF_CAR_CONNECTED_STATES,
     CONF_P14A_ENTITY,
@@ -73,6 +74,7 @@ from .entries import EntryLog
 from .profile import HouseProfile
 from .vehicles import Vehicle, is_plugged, pick
 from .journal import SOURCE_CONTROL, SOURCE_SESSION, ControllerJournal, Entry, MODE_NAMES, session_finished, session_started
+from .i18n import DE, Translator, load as load_dict
 from .status import StatusInput, status_line
 from .tracker import Sample, SessionTracker
 
@@ -133,6 +135,7 @@ class EvHomeChargingCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self._late: list[dict[str, Any]] = []        # beendete Sitzungen ohne erkanntes Fahrzeug, warten auf die Erkennung
         self._learn_ts: float | None = None
         self._warned_not_ready = False
+        self.tr: Translator = DE                     # Sprache der selbst erzeugten Texte (Status, Logbuch), siehe async_load
         self._journal = ControllerJournal()
         self._entries = EntryLog(JOURNAL_MAX_ENTRIES)
         self._journal_store: Store = Store(hass, STORAGE_VERSION, f"{DOMAIN}.{entry.entry_id}.journal")
@@ -140,6 +143,9 @@ class EvHomeChargingCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self._last_save = 0.0
 
     async def async_load(self) -> None:
+        lang = self.hass.config.language
+        self.tr = Translator(lang, await self.hass.async_add_executor_job(load_dict, lang))
+        self._journal.tr = self.tr
         jdata = await self._journal_store.async_load()
         if jdata:
             self._entries.load_dict(jdata)
@@ -172,6 +178,15 @@ class EvHomeChargingCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             unit = str(st.attributes.get("unit_of_measurement", "")).lower()
             value *= factors.get(unit, 1.0)
         return value
+
+    def _batt_price(self) -> float | None:
+        """Wert einer Akku-kWh: eigene Entität/fester Wert, sonst Einspeisepreis plus Aufschlag (z. B. -0,01 für den Verschleiß)."""
+        own = self._price(CONF_BATT_PRICE_ENTITY, CONF_BATT_PRICE_FIXED)
+        if own is not None or self.cfg.get(CONF_BATT_PRICE_ENTITY) or self.cfg.get(CONF_BATT_PRICE_FIXED) is not None:
+            return own
+        feed = self._price(CONF_FEEDIN_PRICE_ENTITY, CONF_FEEDIN_PRICE_FIXED)
+        off = float(self.cfg.get(CONF_BATT_PRICE_OFFSET) or 0)
+        return None if feed is None else feed + off
 
     def _price(self, entity_key: str, fixed_key: str) -> float | None:
         """Preis in EUR/kWh aus Entität (auch ct/kWh) oder festem Wert."""
@@ -213,7 +228,7 @@ class EvHomeChargingCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             status=None if status_state is None or status_state.state in _BAD else status_state.state,
             grid_price=self._price(CONF_GRID_PRICE_ENTITY, CONF_GRID_PRICE_FIXED),
             feedin_price=self._price(CONF_FEEDIN_PRICE_ENTITY, CONF_FEEDIN_PRICE_FIXED),
-            batt_price=self._price(CONF_BATT_PRICE_ENTITY, CONF_BATT_PRICE_FIXED),
+            batt_price=self._batt_price(),
         )
 
     async def _async_update_data(self) -> dict[str, Any]:
@@ -222,16 +237,16 @@ class EvHomeChargingCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         closed = self.tracker.update(sample)
         entries: list[Entry] = []
         if not was_open and self.tracker.current is not None:
-            entries.append(session_started(sample.meter_kwh, sample.power_w))
+            entries.append(session_started(sample.meter_kwh, sample.power_w, self.tr))
         if closed is not None:
             if not closed.vehicle and len(self.vehicles) >= 2:
                 # Fahrzeug noch unbekannt: Ereignis zurückhalten, bis der Ladestand verrät, welches Auto geladen hat
                 self._late.append({"session": closed, "start_soc": dict(self._start_soc), "ts": time.time()})
-                entries.append(session_finished(closed.summary()))
+                entries.append(session_finished(closed.summary(), self.tr))
             else:
                 summary = closed.summary()
                 self.hass.bus.async_fire(EVENT_SESSION_FINISHED, summary)
-                entries.append(session_finished(summary))
+                entries.append(session_finished(summary, self.tr))
         if closed is not None or time.monotonic() - self._last_save >= SAVE_INTERVAL_S:
             await self.async_save()
         status = (sample.status or "").lower()
@@ -266,8 +281,9 @@ class EvHomeChargingCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             "sensor", DOMAIN, f"{self.entry.entry_id}_session_state"
         )
         for e in entries:
-            self._entries.add(time.time(), e.name, e.message, entity_id)
-            data = {"name": e.name, "message": e.message, "domain": DOMAIN}
+            name, message = self.tr(e.name), self.tr.match(e.message)
+            self._entries.add(time.time(), name, message, entity_id)
+            data = {"name": name, "message": message, "domain": DOMAIN}
             if entity_id:
                 data["entity_id"] = entity_id
             try:
@@ -422,7 +438,8 @@ class EvHomeChargingCoordinator(DataUpdateCoordinator[dict[str, Any]]):
     async def async_set_setting(self, key: str, value: Any) -> None:
         """Von Einstell-Entitäten (Zahl, Zeit) aufgerufen."""
         self.settings[key] = value
-        await self.async_request_refresh()
+        self.async_update_listeners()       # Entität sofort neu schreiben, nicht erst nach dem Durchlauf
+        self.hass.async_create_task(self.async_request_refresh())
 
     def _observe(self, sample: Sample) -> dict[str, Any] | None:
         """Überschussregler im Nur-beobachten-Modus: rechnet mit, setzt nichts."""
@@ -574,7 +591,7 @@ class EvHomeChargingCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             min_start_soc=obs.get("min_start_soc") if ok else None,
             window_start=self.settings["window_start"] or None,
             window_end=self.settings["window_end"] or None,
-        ))
+        ), self.tr)
 
     def _snapshot(self, sample: Sample) -> dict[str, Any]:
         t = self.tracker
@@ -633,8 +650,9 @@ class EvHomeChargingCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                                  if active else "Ladesteuerung AUS: nur beobachten, es wird nichts mehr gesetzt"))
         if direct_amps is not None:
             self.direct_amps = float(direct_amps)
+        self.async_update_listeners()       # Schalter/Zahl sofort aktualisieren
         await self._async_log(entries)
-        await self.async_request_refresh()
+        self.hass.async_create_task(self.async_request_refresh())
 
     def _switch_state(self, entity_id: str | None) -> tuple[bool | None, bool]:
         """(an?, verfügbar). Nicht konfiguriert: (None, True)."""

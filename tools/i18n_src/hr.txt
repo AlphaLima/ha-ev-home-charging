@@ -1,0 +1,224 @@
+0|Baterija
+1|Mreža
+2|sada
+3|Još nema podataka plana – regulator treba mjerenja (PV, mreža, razina napunjenosti baterije).
+4|Baterija stvarno
+5|Baterija plan
+6|PV
+7|Snaga punjenja auta
+8|Osnova {0} %
+9|Minimalna napunjenost za pokretanje auta {0} %
+10|Dnevni cilj {0} %
+11|Baterija je iznad minimalne napunjenosti – auto se pokreće čim višak od {0} W potraje 5 min.
+12|Auto od ok. {0}
+13|Auto se pokreće najranije ok. {0} (kada baterija prema planu dosegne minimalnu napunjenost).
+14|Baterija je dosegla dnevni cilj – auto dobiva višak.
+15|Vremenski prozor {0}
+16|do {0}
+17|Plan punjenja danas
+18|(plan s prognozom isključen – klasična pravila)
+19|PV prognoza ostatak dana
+20|minus potrošnja kuće {0} kWh = prirast {1} kWh
+21|Minimalna napunjenost za pokretanje auta
+22|Baterija sada {0} % · osnova {1} % · cilj {2} %
+23|Ciljna snaga baterije
+24|{0} h do {1} sati · kapacitet {2} kWh
+25|Mreža (+ preuzimanje)
+26|Baterija (+ prazni se)
+27|Razina napunjenosti baterije
+28|Razina napunjenosti auta
+29|{0} sada
+30|Snaga punjenja sada
+31|Razdoblje
+32|Stvarne vrijednosti
+33|Učitavam tijek …
+34|Nisu pronađeni entiteti EV Home Charging. Je li integracija postavljena?
+35|Ovu karticu nije bilo moguće iscrtati.
+36|Izbornik
+37|Wallbox
+38|preko noći
+39|Isklj.
+40|Uklj.
+41|Puni · {0} kW
+42|Prepoznavanje vozila …
+43|Auto
+44|prepoznato: {0}
+45|Izravno: puni odmah sa {0} A do {1} % – neovisno o suncu i rasporedu.
+46|Solarno: puni viškom PV-a.
+47|Raspored: puni u vremenskom prozoru {0} sa {1} A iz mreže{2}.
+48|, kada sunce ne dostaje
+49|Raspored: vremenski prozor još nije postavljen (kartica Postavke).
+50|Sve isključeno: ne puni se.
+51|Dnevnik punjenja
+52|Wallbox uklj.
+53|Wallbox isklj.
+54|Cilj
+55|Smanji cilj punjenja
+56|Povećaj cilj punjenja
+57|Snaga
+58|Struja
+59|Sesija
+60|Sunce {0} W
+61|Baterija {0} W
+62|Mreža {0} W
+63|Punjenje
+64|Struja izravnog punjenja
+65|Samo promatranje: integracija ništa ne mijenja na wallboxu. Uključivanje u Postavke → Uređaji i usluge → EV Home Charging → Konfiguriraj („Upravljanje punjenjem aktivno“).
+66|Vremenski prozor
+67|Prekidač <b>Raspored</b> puni u ovom prozoru iz mreže. Zajedno sa <b>Solarno</b> dopunjava se samo ono što sunce ne uspije.
+68|Vremenski prozor punjenja
+69|Početak punjenja
+70|Kraj punjenja
+71|Od
+72|Do
+73|Struja punjenja
+74|Vozilo
+75|Koji se auto puni, prepoznaje se automatski (rastuća razina napunjenosti, utikač, lokacija). Vozila dolaze iz Drive Energy Doc. Ovdje ga možete odrediti ručno.
+76|Sada: {0}
+77|još nepoznato
+78|Automatski
+79|Cilj punjenja
+80|Od te vrijednosti se više ne puni (Izravno, vremenski prozor).
+81|Plan s prognozom
+82|(plan je isključen – klasična pravila)
+83|Određuje kada auto smije krenuti na suncu, bez zanemarivanja kućne baterije.
+84|Osnova baterije
+85|Ispod toga puni samo baterija, auto nikada ne kreće.
+86|Dnevni cilj baterije
+87|Baterija bi ga trebala dosegnuti do kraja solarnog vremena.
+88|Odredi vrijednosti automatski
+89|Potrošnja kuće iz naučenog tijeka (bez auta), kraj sunca iz zalaska sunca. Fiksne vrijednosti ispod vrijede samo kao rezerva.
+90|Potrošnja kuće do večeri (rezerva)
+91|Sada se koristi: <b>{0} kWh</b> ({1}).
+92|naučeno
+93|fiksna vrijednost
+94|, još premalo podataka – uči svaki dan
+95|Kraj solarnog vremena (rezerva)
+96|Sada se koristi: <b>{0} h</b> ({1}).
+97|iz zalaska sunca
+98|h
+99|Minimum prognoze
+100|Samo klasična pravila: pokretanje tek pri toliko prognoze za ostatak dana.
+101|Entiteti, cijene, takt i prioritetni potrošači: Postavke → Uređaji i usluge → EV Home Charging → Konfiguriraj.
+102|Posljednje sesije punjenja
+103|Sunce {0} · baterija {1} · mreža {2} kWh
+104|Još nema sesije.
+105|Dnevnik
+106|Još nema unosa.
+107|Tehnika: regulator
+108|(promatrano)
+109|Odluka {0} A · višak {1} W
+110|Referenca (Node-RED) {0} A
+111|Miješana cijena {0} €/kWh
+112|Punjenje započelo
+113|Razlog: {0}
+114|Stanje brojila {0} kWh
+115|Punjenje završeno
+116|za
+117|{0} kWh raspodjela nepoznata (nedostajala je izmjerena vrijednost)
+118|Stanje na početku: 
+119|Regulator pauziran: nedostaje izmjerena vrijednost (PV, mreža, baterija ili SoC)
+120|Mjerenja ponovno dostupna, regulator nastavlja
+121|Odstupanje od reference završeno
+122|Odstupanje od reference: regulator bi postavio {0} A, referenca {1} A ({2} A)
+123|Puni u vremenskom prozoru sa {0} A iz mreže
+124|Puni izravno sa {0} A{1}
+125|Puni iz viška sa {0} A (PV {1} W)
+126|Čekam mjerenja (nedostaje PV, mreža ili razina napunjenosti baterije)
+127|Samo promatranje – regulator ne bi punio
+128|Vozilo nije priključeno
+129|Blokada §14a – maks. 6 A, bez pokretanja
+130|Raspored – čeka vremenski prozor (vremenski prozor nije postavljen)
+131|Puni u vremenskom prozoru sa {0} A iz mreže (do {1})
+132|Cilj {0} % dosegnut – gotovo
+133|, auto {0} % → cilj {1} %
+134|Izravno – čeka{0}
+135|Pokreće se izravno sa {0} A – čeka wallbox{1}
+136| · vremenski prozor od {0}
+137|Čeka – radi prioritetni potrošač (PV {0} W){1}
+138|Čeka punu bateriju (baterija {0} % → pokretanje od {1} %, prognoza ostatka {2} kWh){3}
+139|Pauza – zaštita baterije (baterija {0} %)
+140|Premošćuje oblake – baterija napaja (baterija {0} %)
+141|Čeka punu bateriju (baterija {0} % → {1} %){2}
+142|Puni tek kada se danas očekuje dovoljno PV-a (prognoza ostatka {0} kWh, potrebno {1} kWh){2}
+143|Čeka višak (dostupno {0} W, potrebno {1} W tijekom 5 min){2}
+144|Čeka solarni višak (PV {0} W, pokretanje od {1} W{2}){3}
+145|Blokada uključivanja – kratko nakon isključivanja
+146|PV preslab ({0} W) – radi mjerač vremena isključivanja
+147|Pauza (PV {0} W, baterija {1} %)
+148|Pokreće se sa {0} A – čeka wallbox (PV {1} W)
+149|Samo promatranje – regulator bi postavio {0} A
+150|Wallbox isključen
+151|Isklj. – ne puni se
+152|Raspored – čeka vremenski prozor ({0}–{1})
+153|, prognoza ostatka {0} kWh
+154|Danas
+155|Plan
+156|Tijek
+157|Zapisnik
+158|Postavke
+159|Solarno
+160|Izravno
+161|Raspored
+162|Solarno (višak)
+163|uklj.
+164|isklj.
+165|Punjenje viškom
+166|Punjenje, baterija premošćuje
+167|Pauza: zaštita baterije
+168|Čekanje sunca
+169|Pauza: baterija se puni
+170|Blokada uključivanja
+171|PV preslab
+172|PV preslab, mjerač vremena isključivanja
+173|Blokada §14a
+174|Čekanje: prognoza preslaba
+175|Čekanje: punjenje baterije
+176|Čekanje: prioritetni potrošač
+177|Punjenje u vremenskom prozoru
+178|Raspored: čeka vremenski prozor
+179|Wallbox javlja kraj
+180|Istek vremena mirovanja
+181|Brojilo vraćeno na nulu
+182|ručno završeno
+183|Sesija punjenja
+184|Regulator viška (promatrano)
+185|Upravljanje punjenjem
+186|Baterija {0}% < {1}%
+187|Radi prioritetni potrošač
+188|Baterija {0}% < pokretanje {1}%
+189|dostupno {0}W < {1}W
+190|Uvjet pokretanja traje
+191|PV {0}W < {1}W
+192|Prognoza ostatka {0} kWh < {1} kWh
+193|Solarno zaustavljeno
+194|Radi mjerač vremena isključivanja
+195|Baterija podupire
+196|Višak predugo premalen
+197|Višak {0}W
+198|Cilj {0}% dosegnut | Auto: {1}%
+199|Izravno {0}A
+200|Vremenski prozor {0}A
+201|izvan vremenskog prozora
+202|nema vozila
+203|nepoznato
+204|nije priključeno
+205|Ručni odabir
+206|Razina napunjenosti raste
+207|Utikač
+208|Lokacija
+209|jedino vozilo
+210|Wallbox UKLJ ({0})
+211|Wallbox ISKLJ ({0})
+212|Ograničenje {0} A ({1})
+213|Ponovno povezivanje
+214|Zadana vrijednost promijenjena
+215|Ograničenje nije preuzeto, ponovno
+216|Sigurnosno ponavljanje nakon uspostave veze
+217|Wallbox unatoč ograničenju od {0} A ne daje struju (pauzirano): vjerojatno je zapeo stari profil punjenja, molimo izbrišite profile punjenja
+218|Vozilo naknadno prepoznato: {0} (razina napunjenosti porasla)
+219|{0}: {1} (učinak: {2})
+220|Upravljanje punjenjem AKTIVNO: ograničenje i pokretanje se postavljaju
+221|Upravljanje punjenjem ISKLJ.: samo promatranje, ništa se više ne postavlja
+222|Regulacija nije moguća: nije konfiguriran entitet ograničenja
+223|Naredba nije uspjela ({0}): {1}

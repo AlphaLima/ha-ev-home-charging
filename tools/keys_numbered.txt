@@ -1,0 +1,224 @@
+0|Akku
+1|Netz
+2|jetzt
+3|Noch keine Plandaten – der Regler braucht Messwerte (PV, Netz, Akku-Ladestand).
+4|Akku Ist
+5|Akku Plan
+6|PV
+7|Ladeleistung Auto
+8|Sockel {0} %
+9|Mindestladung Autostart {0} %
+10|Tagesziel {0} %
+11|Akku ist über der Mindestladung – das Auto startet, sobald {0} W Überschuss 5 min anliegen.
+12|Auto ab ca. {0}
+13|Auto startet frühestens ca. {0} (wenn der Akku nach Plan die Mindestladung erreicht).
+14|Akku hat das Tagesziel – das Auto bekommt den Überschuss.
+15|Zeitfenster {0}
+16|bis {0}
+17|Ladeplanung heute
+18|(Prognose-Plan aus – klassische Regeln)
+19|PV-Prognose Rest heute
+20|minus Hausverbrauch {0} kWh = Zuwachs {1} kWh
+21|Mindestladung Autostart
+22|Akku jetzt {0} % · Sockel {1} % · Ziel {2} %
+23|Akku-Sollleistung
+24|{0} h bis {1} Uhr · Kapazität {2} kWh
+25|Netz (+ Bezug)
+26|Akku (+ entlädt)
+27|Akku-Ladestand
+28|Auto-Ladestand
+29|{0} jetzt
+30|Ladeleistung jetzt
+31|Zeitraum
+32|Ist-Werte
+33|Lade Verlauf …
+34|Keine Entitäten von EV Home Charging gefunden. Ist die Integration eingerichtet?
+35|Dieser Reiter konnte nicht gezeichnet werden.
+36|Menü
+37|Wallbox
+38|über Nacht
+39|Aus
+40|An
+41|Lädt · {0} kW
+42|Fahrzeug wird erkannt …
+43|Auto
+44|erkannt: {0}
+45|Direkt: lädt sofort mit {0} A bis {1} % – unabhängig von Sonne und Zeitplan.
+46|Solar: lädt mit PV-Überschuss.
+47|Zeitplan: lädt im Zeitfenster {0} mit {1} A aus dem Netz{2}.
+48|, wenn die Sonne nicht reicht
+49|Zeitplan: noch kein Zeitfenster eingestellt (Reiter Einstellungen).
+50|Alles aus: es wird nicht geladen.
+51|Ladebuch
+52|Wallbox an
+53|Wallbox aus
+54|Ziel
+55|Ladeziel senken
+56|Ladeziel erhöhen
+57|Leistung
+58|Strom
+59|Sitzung
+60|Sonne {0} W
+61|Akku {0} W
+62|Netz {0} W
+63|Laden
+64|Direkt-Ladestrom
+65|Nur beobachten: Die Integration verändert nichts an der Wallbox. Einschalten unter Einstellungen → Geräte &amp; Dienste → EV Home Charging → Konfigurieren („Ladesteuerung aktiv“).
+66|Zeitfenster
+67|Der Schalter <b>Zeitplan</b> lädt in diesem Fenster aus dem Netz. Zusammen mit <b>Solar</b> wird nur nachgeladen, was die Sonne nicht schafft.
+68|Lade-Zeitfenster
+69|Lade-Start
+70|Lade-Ende
+71|Von
+72|Bis
+73|Ladestrom
+74|Fahrzeug
+75|Welches Auto lädt, wird automatisch erkannt (steigender Ladestand, Stecker, Standort). Die Fahrzeuge kommen aus Drive Energy Doc. Hier kannst du es von Hand festlegen.
+76|Jetzt: {0}
+77|noch unbekannt
+78|Automatisch
+79|Ladeziel
+80|Ab hier wird nicht mehr geladen (Direkt, Zeitfenster).
+81|Prognose-Plan
+82|(Plan ist aus – klassische Regeln)
+83|Steuert, wann das Auto bei Sonne starten darf, ohne den Hausakku zu vernachlässigen.
+84|Akku-Sockel
+85|Darunter lädt nur der Akku, das Auto startet nie.
+86|Akku-Tagesziel
+87|Soll der Akku bis zum Ende der Solarzeit erreichen.
+88|Werte automatisch ermitteln
+89|Hausverbrauch aus dem gelernten Verlauf (ohne Auto), Solar-Ende aus dem Sonnenuntergang. Die festen Werte darunter gelten nur als Rückfall.
+90|Hausverbrauch bis Abend (Rückfall)
+91|Jetzt genutzt: <b>{0} kWh</b> ({1}).
+92|gelernt
+93|fester Wert
+94|, noch zu wenig Daten – es lernt täglich
+95|Ende der Solarzeit (Rückfall)
+96|Jetzt genutzt: <b>{0} Uhr</b> ({1}).
+97|aus dem Sonnenuntergang
+98|Uhr
+99|Prognose-Minimum
+100|Nur klassische Regeln: Start erst ab so viel Rest-Prognose.
+101|Entitäten, Preise, Takt und Vorrang-Verbraucher: Einstellungen → Geräte &amp; Dienste → EV Home Charging → Konfigurieren.
+102|Letzte Ladesitzungen
+103|Sonne {0} · Akku {1} · Netz {2} kWh
+104|Noch keine Sitzung.
+105|Logbuch
+106|Noch keine Einträge.
+107|Technik: Regler
+108|(beobachtet)
+109|Entscheidung {0} A · Überschuss {1} W
+110|Referenz (Node-RED) {0} A
+111|Mischpreis {0} €/kWh
+112|Ladung gestartet
+113|Grund: {0}
+114|Zählerstand {0} kWh
+115|Ladung beendet
+116|in
+117|{0} kWh Aufteilung unbekannt (Messwert fehlte)
+118|Stand beim Start: 
+119|Regler pausiert: ein Messwert fehlt (PV, Netz, Akku oder SoC)
+120|Messwerte wieder da, Regler läuft weiter
+121|Abweichung zur Referenz beendet
+122|Abweichung zur Referenz: Regler würde {0} A setzen, Referenz {1} A ({2} A)
+123|Lädt im Zeitfenster mit {0} A aus dem Netz
+124|Lädt direkt mit {0} A{1}
+125|Lädt aus Überschuss mit {0} A (PV {1} W)
+126|Warte auf Messwerte (PV, Netz oder Akku-Ladestand fehlt)
+127|Nur beobachten – Regler würde nicht laden
+128|Kein Fahrzeug angesteckt
+129|§14a-Sperre – max. 6 A, kein Start
+130|Zeitplan – wartet auf das Zeitfenster (kein Zeitfenster gesetzt)
+131|Lädt im Zeitfenster mit {0} A aus dem Netz (bis {1})
+132|Ziel {0} % erreicht – fertig
+133|, Auto {0} % → Ziel {1} %
+134|Direkt – wartet{0}
+135|Startet direkt mit {0} A – wartet auf Wallbox{1}
+136| · Zeitfenster ab {0}
+137|Wartet – Verbraucher mit Vorrang läuft (PV {0} W){1}
+138|Wartet auf vollen Akku (Akku {0} % → Start ab {1} %, Prognose Rest {2} kWh){3}
+139|Pause – Akku-Schutz (Akku {0} %)
+140|Überbrückt Wolken – Akku speist (Akku {0} %)
+141|Wartet auf vollen Akku (Akku {0} % → {1} %){2}
+142|Lädt erst, wenn heute genug PV zu erwarten ist (Prognose Rest {0} kWh, nötig {1} kWh){2}
+143|Wartet auf Überschuss (verfügbar {0} W, nötig {1} W für 5 min){2}
+144|Wartet auf Solarüberschuss (PV {0} W, Start ab {1} W{2}){3}
+145|Einschaltsperre – kurz nach dem Abschalten
+146|PV zu schwach ({0} W) – Abschalt-Timer läuft
+147|Pause (PV {0} W, Akku {1} %)
+148|Startet mit {0} A – wartet auf Wallbox (PV {1} W)
+149|Nur beobachten – Regler würde {0} A setzen
+150|Wallbox ausgeschaltet
+151|Aus – es wird nicht geladen
+152|Zeitplan – wartet auf das Zeitfenster ({0}–{1})
+153|, Prognose Rest {0} kWh
+154|Heute
+155|Plan
+156|Verlauf
+157|Protokoll
+158|Einstellungen
+159|Solar
+160|Direkt
+161|Zeitplan
+162|Solar (Überschuss)
+163|an
+164|aus
+165|Laden mit Überschuss
+166|Laden, Akku überbrückt
+167|Pause: Akku-Schutz
+168|Warten auf Sonne
+169|Pause: Akku füllt sich
+170|Einschaltsperre
+171|PV zu schwach
+172|PV zu schwach, Abschalt-Timer
+173|§14a-Sperre
+174|Warten: Prognose zu schwach
+175|Warten: Akku füllen
+176|Warten: Verbraucher mit Vorrang
+177|Laden im Zeitfenster
+178|Zeitplan: wartet auf Zeitfenster
+179|Wallbox meldet Ende
+180|Leerlauf-Timeout
+181|Zähler zurückgesetzt
+182|manuell beendet
+183|Ladesitzung
+184|Überschussregler (beobachtet)
+185|Ladesteuerung
+186|Akku {0}% < {1}%
+187|Verbraucher mit Vorrang läuft
+188|Akku {0}% < Start {1}%
+189|verfügbar {0}W < {1}W
+190|Startbedingung läuft
+191|PV {0}W < {1}W
+192|Prognose Rest {0} kWh < {1} kWh
+193|Solar gestoppt
+194|Abschalt-Timer läuft
+195|Akku stützt
+196|Überschuss zu lange zu klein
+197|Überschuss {0}W
+198|Ziel {0}% erreicht | Auto: {1}%
+199|Direkt {0}A
+200|Zeitfenster {0}A
+201|außerhalb des Zeitfensters
+202|kein Fahrzeug
+203|unbekannt
+204|nicht angesteckt
+205|Handauswahl
+206|Ladestand steigt
+207|Stecker
+208|Standort
+209|einziges Fahrzeug
+210|Wallbox EIN ({0})
+211|Wallbox AUS ({0})
+212|Limit {0} A ({1})
+213|Verbindung neu
+214|Sollwert geändert
+215|Limit nicht übernommen, erneut
+216|Sicherheits-Wiederholung nach Verbindungsaufbau
+217|Wallbox gibt trotz Limit {0} A keinen Strom frei (pausiert): ein altes Ladeprofil hängt vermutlich, bitte Ladeprofile löschen
+218|Fahrzeug nachträglich erkannt: {0} (Ladestand gestiegen)
+219|{0}: {1} (wirkt: {2})
+220|Ladesteuerung AKTIV: Limit und Start werden gesetzt
+221|Ladesteuerung AUS: nur beobachten, es wird nichts mehr gesetzt
+222|Kann nicht regeln: keine Limit-Entität konfiguriert
+223|Befehl fehlgeschlagen ({0}): {1}
