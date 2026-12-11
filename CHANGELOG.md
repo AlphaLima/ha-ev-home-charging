@@ -3,11 +3,12 @@
 All notable changes to EV Home Charging are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## Unreleased
+## 0.1.0 (2026-12-11)
+
+First stable release: everything from 0.1.0b1 (below) plus the following.
 
 ### Added
 - Panel in 35 languages (same mechanism as Drive Energy Doc: `www/i18n/<language>.json`, key = German text). Status text and logbook entries follow the Home Assistant system language.
-
 - Price option *Battery valuation: offset to the feed-in price* (`battery_price_offset`, default 0): without a battery price entity or fixed value, battery energy is valued at feed-in price plus offset (e.g. −0.01 €/kWh for wear).
 - The target level can be set on the ring in the panel (drag or tap).
 
