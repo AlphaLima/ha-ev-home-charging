@@ -69,24 +69,24 @@ Everything is selected from existing entities. Nothing is bound to a brand. The 
 | **Advanced: interval** | no | slider | Measurement and control interval in seconds, 2–300 (default 10). The controller's confirmations ("two identical steps in a row", startup cycles) count in ticks, so a longer interval makes it slower. |
 
 ## Entities
-Device "EV Home Charging". Entity IDs depend on your language (examples are German).
+Device "EV Home Charging". Names and entity IDs follow the language Home Assistant was set to when the entities were created (names shown here are English).
 
 | Entity | Type | Content |
 |---|---|---|
-| Ladeleistung / Charging power | sensor, W | Wallbox power |
-| Ladeleistung aus Netz / Akku / PV | sensor, W | Live split |
-| Mischpreis / Mixed price | sensor, EUR/kWh | Price of the current tick |
-| Sitzung Energie / Kosten / Sonnenanteil / Ø-Preis | sensor | Running session, otherwise the last one |
-| Sitzung / Session | sensor, enum | `idle` / `charging`, attribute `session` |
-| Sitzungen / Sessions | sensor | Count, attribute `sessions` (last 20) |
-| Energie aus PV / Akku / Netz gesamt | sensor, kWh | `total_increasing`, for the Energy dashboard |
-| Letzter Logbuch-Eintrag / Logbook entries | sensor | Last text, attribute `entries` (last 30), and count |
-| Regler-Strom (nur beobachten) | sensor, A | Decision of the controller, attributes with mode, reason, surplus |
-| Regler-Modus, Berechneter Überschuss, Regler-Abweichung | sensor | Controller details (disabled by default) |
+| Charging power | sensor, W | Wallbox power |
+| Charging power from grid / battery / PV | sensor, W | Live split |
+| Mixed price | sensor, EUR/kWh | Price of the current tick |
+| Session energy / cost / solar share / average price | sensor | Running session, otherwise the last one |
+| Session | sensor, enum | `idle` / `charging`, attribute `session` |
+| Sessions | sensor | Count, attribute `sessions` (last 20) |
+| Total energy from PV / battery / grid | sensor, kWh | `total_increasing`, for the Energy dashboard |
+| Last logbook entry / Logbook entries | sensor | Last text, attribute `entries` (last 30), and count |
+| Controller current (observe only) | sensor, A | Decision of the controller, attributes with mode, reason, surplus |
+| Controller mode, Calculated surplus, Controller deviation from reference | sensor | Controller details (disabled by default) |
 | Status | sensor, text | Plain-language status with current values, e.g. *Charging from surplus with 10 A (PV 5200 W)*, *Waiting for solar surplus (PV 800 W, start from 1500 W)*, *Bridging clouds – battery supplies (battery 84 %)*. Attributes `mode`, `control_active`. |
-| **Ladesteuerung aktiv / Charge control active** | switch | **Off = observe only (default).** On = the integration sets limit and start. The start value comes from the setting in *Configure* (default off). |
+| **Charge control active** | switch | **Off = observe only (default).** On = the integration sets limit and start. The start value comes from the setting in *Configure* (default off). |
 | **Solar / Direct / Schedule** | 3 × switch | Independent switches. *Direct* wins over *Solar*, *Solar* over *Schedule*. All off = no charging. *Schedule* together with *Solar* only tops up from the grid what the sun does not deliver. |
-| Direkt-Ladestrom / Direct charging current | number, A | 6–20, used in mode `direct` |
+| Direct charging current | number, A | 6–20, used in mode `direct` |
 
 Event: `ev_home_charging_session_finished` after every session (id, start/end as Unix time, energy, shares, cost).
 
