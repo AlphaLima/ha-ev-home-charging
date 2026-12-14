@@ -39,6 +39,7 @@ class StatusInput:
     min_start_soc: float | None = None     # Plan: Mindest-Akkustand für den Autostart
     window_start: str | None = None        # Zeitfenster "HH:MM"
     window_end: str | None = None
+    car_paused: bool = False               # Wallbox meldet „SuspendedEV“: das Auto hat die Ladung selbst angehalten
 
 
 def _n(v: float | None) -> str:
@@ -62,6 +63,11 @@ def status_line(i: StatusInput, tr: Translator = DE) -> str:
         return tr("Kein Fahrzeug angesteckt")
     if i.dmode == "p14a":
         return tr("§14a-Sperre – max. 6 A, kein Start")
+    if i.car_paused and i.action == CHARGE and i.charge_w < i.min_charge_w:
+        car = ""
+        if i.car_soc is not None and i.target_soc is not None:
+            car = tr(", Auto {0} % → Ziel {1} %", _n(i.car_soc), _n(i.target_soc))
+        return tr("Auto pausiert die Ladung (Ladegrenze im Auto erreicht?){0}", car)
     if i.mode == "direct":
         return _direct(i, tr)
     if i.mode == "timed":

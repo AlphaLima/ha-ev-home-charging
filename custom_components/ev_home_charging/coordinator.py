@@ -580,6 +580,7 @@ class EvHomeChargingCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             pv_w=inp.get("pv_w"),
             batt_soc=inp.get("batt_soc"),
             charge_w=sample.power_w or 0.0,
+            car_paused=(sample.status or "").lower() == "suspendedev",
             car_connected=obs.get("car_connected", True) if ok else True,
             target_soc=self._target_soc(),
             car_soc=self._number(self._car_soc_entity()),

@@ -381,7 +381,8 @@ class EvHomeChargingPanel extends HTMLElement {
     }));
     sr.querySelectorAll('[data-tsoc]').forEach((b2) => b2.addEventListener('click', () => {
       const tv = sr.querySelector('.tv');
-      const v = Math.min(100, Math.max(10, (Number(tv.textContent) || 80) + Number(b2.dataset.tsoc)));
+      const cur = Number(tv.textContent) || 80;   // immer auf die nächste 5er-Stufe (Auto-Limit hat 5-%-Schritte)
+      const v = Math.min(100, Math.max(10, Number(b2.dataset.tsoc) > 0 ? (Math.floor(cur / 5) + 1) * 5 : (Math.ceil(cur / 5) - 1) * 5));
       tv.textContent = v;   // sofort sichtbar
       this._setNum('target_soc', v);
       this._lastRender = 0; this._lastHtml = null;
@@ -391,7 +392,7 @@ class EvHomeChargingPanel extends HTMLElement {
       const pctAt = (e) => {
         const b = ring.getBoundingClientRect();
         const a = Math.atan2(e.clientY - (b.top + b.height / 2), e.clientX - (b.left + b.width / 2)) * 180 / Math.PI + 90;
-        return Math.min(100, Math.max(10, Math.round((((a % 360) + 360) % 360) / 3.6)));
+        return Math.min(100, Math.max(10, Math.round((((a % 360) + 360) % 360) / 18) * 5));   // 5-%-Stufen wie die Tasten und das Auto
       };
       const show = (v) => {
         ring.querySelector('.rg').setAttribute('transform', `rotate(${v * 3.6 - 90} 70 70)`);

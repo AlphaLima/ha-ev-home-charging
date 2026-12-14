@@ -98,3 +98,8 @@ def test_plan_status_texts():
     t = status_line(s(dmode="solar_wait", plan=True, surplus_w=1200, window_start="22:00", window_end="06:00"))
     assert t == "Wartet auf Überschuss (verfügbar 1200 W, nötig 2800 W für 5 min) · Zeitfenster ab 22:00"
     assert "Vorrang" in status_line(s(dmode="priority_wait", pv_w=3000))
+
+def test_car_pauses_itself():
+    t = status_line(s(mode="direct", dmode="direkt", action=CHARGE, amps=16, charge_w=0, car_soc=50, target_soc=62, car_paused=True))
+    assert t == "Auto pausiert die Ladung (Ladegrenze im Auto erreicht?), Auto 50 % → Ziel 62 %"
+    assert "Lädt direkt" in status_line(s(mode="direct", dmode="direkt", action=CHARGE, amps=16, charge_w=7000, car_paused=True))
