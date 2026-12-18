@@ -83,6 +83,7 @@
             "data": {
               "car_name": "Name des Fahrzeugs (nur ohne Drive Energy Doc; sonst gelten dessen Fahrzeuge)",
               "car_soc_entity": "Ladestand des Autos (%) – für Direkt bis Ziel",
+              "car_range_entity": "Reichweite des Autos (km) – nur Anzeige im Status",
               "car_image_entity": "Bild des Autos (optional, für das Panel)",
               "image_upload": "Fahrzeugbild hochladen (hat Vorrang vor der Bild-Entität)",
               "image_remove": "Hochgeladenes Bild entfernen"
@@ -90,6 +91,7 @@
             "data_description": {
               "car_name": "Name deines Fahrzeugs. Wird nur gefragt, wenn Drive Energy Doc kein Elektrofahrzeug hat. Sonst gelten dessen Fahrzeuge.",
               "car_soc_entity": "Ladestand des Autos in %. Für den Modus „Direkt“ bis zum Ziel und für „Auto voll“. Nur ohne Drive Energy Doc.",
+              "car_range_entity": "Optional: Restreichweite des Autos in km. Wird im Status hinter dem Ladestand angezeigt (für das gerade ladende Fahrzeug).",
               "car_image_entity": "Bild-Entität des Autos für das Panel. Optional, nur ohne Drive Energy Doc. Ein hochgeladenes Bild hat Vorrang.",
               "image_upload": "Eigenes Fahrzeugbild hochladen (wird verkleinert gespeichert). Hat Vorrang vor der Bild-Entität.",
               "image_remove": "Entfernt das hochgeladene Bild beim Speichern."
@@ -239,6 +241,7 @@
             "data": {
               "car_name": "Name des Fahrzeugs (nur ohne Drive Energy Doc; sonst gelten dessen Fahrzeuge)",
               "car_soc_entity": "Ladestand des Autos (%) – für Direkt bis Ziel",
+              "car_range_entity": "Reichweite des Autos (km) – nur Anzeige im Status",
               "car_image_entity": "Bild des Autos (optional, für das Panel)",
               "image_upload": "Fahrzeugbild hochladen (hat Vorrang vor der Bild-Entität)",
               "image_remove": "Hochgeladenes Bild entfernen"
@@ -246,6 +249,7 @@
             "data_description": {
               "car_name": "Name deines Fahrzeugs. Wird nur gefragt, wenn Drive Energy Doc kein Elektrofahrzeug hat. Sonst gelten dessen Fahrzeuge.",
               "car_soc_entity": "Ladestand des Autos in %. Für den Modus „Direkt“ bis zum Ziel und für „Auto voll“. Nur ohne Drive Energy Doc.",
+              "car_range_entity": "Optional: Restreichweite des Autos in km. Wird im Status hinter dem Ladestand angezeigt (für das gerade ladende Fahrzeug).",
               "car_image_entity": "Bild-Entität des Autos für das Panel. Optional, nur ohne Drive Energy Doc. Ein hochgeladenes Bild hat Vorrang.",
               "image_upload": "Eigenes Fahrzeugbild hochladen (wird verkleinert gespeichert). Hat Vorrang vor der Bild-Entität.",
               "image_remove": "Entfernt das hochgeladene Bild beim Speichern."

@@ -83,6 +83,7 @@
             "data": {
               "car_name": "Name of the vehicle (only without Drive Energy Doc; its vehicles are used otherwise)",
               "car_soc_entity": "Car state of charge (%) – for Direct up to target",
+              "car_range_entity": "Car range (km) – shown in the status only",
               "car_image_entity": "Car picture (optional, for the panel)",
               "image_upload": "Upload car image",
               "image_remove": "Remove uploaded image"
@@ -90,6 +91,7 @@
             "data_description": {
               "car_name": "Name of your vehicle. Only asked if Drive Energy Doc has no electric vehicle. Otherwise its vehicles are used.",
               "car_soc_entity": "State of charge of the car in %. For mode “Direct” up to the target and for “car full”. Only without Drive Energy Doc.",
+              "car_range_entity": "Optional: remaining range of the car in km. Shown in the status after the state of charge (for the vehicle that is charging).",
               "car_image_entity": "Image entity of the car for the panel. Optional, only without Drive Energy Doc. An uploaded picture takes priority.",
               "image_upload": "Upload your own vehicle picture (stored resized). Takes priority over the image entity.",
               "image_remove": "Removes the uploaded picture on save."
@@ -239,6 +241,7 @@
             "data": {
               "car_name": "Name of the vehicle (only without Drive Energy Doc; its vehicles are used otherwise)",
               "car_soc_entity": "Car state of charge (%) – for Direct up to target",
+              "car_range_entity": "Car range (km) – shown in the status only",
               "car_image_entity": "Car picture (optional, for the panel)",
               "image_upload": "Upload car image",
               "image_remove": "Remove uploaded image"
@@ -246,6 +249,7 @@
             "data_description": {
               "car_name": "Name of your vehicle. Only asked if Drive Energy Doc has no electric vehicle. Otherwise its vehicles are used.",
               "car_soc_entity": "State of charge of the car in %. For mode “Direct” up to the target and for “car full”. Only without Drive Energy Doc.",
+              "car_range_entity": "Optional: remaining range of the car in km. Shown in the status after the state of charge (for the vehicle that is charging).",
               "car_image_entity": "Image entity of the car for the panel. Optional, only without Drive Energy Doc. An uploaded picture takes priority.",
               "image_upload": "Upload your own vehicle picture (stored resized). Takes priority over the image entity.",
               "image_remove": "Removes the uploaded picture on save."

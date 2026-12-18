@@ -397,6 +397,19 @@ class EvHomeChargingPanel extends HTMLElement {
       const show = (v) => {
         ring.querySelector('.rg').setAttribute('transform', `rotate(${v * 3.6 - 90} 70 70)`);
         const tv = sr.querySelector('.tv'); if (tv) tv.textContent = v;
+        // beim Ziehen den Zielwert groß in der Ringmitte zeigen (statt des Ladestands)
+        const rv = ring.querySelector('.rv');
+        if (rv) {
+          if (!rv.dataset.car) rv.dataset.car = rv.innerHTML;
+          rv.innerHTML = `${v}<tspan class="ru">%</tspan>`;
+          let lb = ring.querySelector('.rl');
+          if (!lb) {
+            lb = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+            lb.setAttribute('class', 'rl'); lb.setAttribute('x', '70'); lb.setAttribute('y', '50'); lb.setAttribute('text-anchor', 'middle');
+            lb.setAttribute('font-size', '13'); lb.setAttribute('fill', 'currentColor'); lb.setAttribute('opacity', '.7');
+            lb.textContent = T('Ziel'); ring.appendChild(lb);
+          }
+        }
       };
       let drag = false, cur = null;
       ring.addEventListener('pointerdown', (e) => {
@@ -407,7 +420,7 @@ class EvHomeChargingPanel extends HTMLElement {
       const end = () => {
         if (!drag) return;
         drag = false; this._setNum('target_soc', cur);
-        this._lastRender = 0; this._lastHtml = null;
+        this._lastRender = 0; this._lastHtml = null; this._render(true);   // Ladestand wieder in die Mitte
       };
       ring.addEventListener('pointerup', end);
       ring.addEventListener('pointercancel', end);

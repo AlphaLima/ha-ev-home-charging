@@ -79,8 +79,8 @@ class AutoValuesSwitch(ControlEntity, SwitchEntity):
 
     async def async_turn_on(self, **kwargs) -> None:
         self.coordinator.auto_values = True
-        await self.coordinator.async_request_refresh()
+        await self.coordinator.async_refresh()
 
     async def async_turn_off(self, **kwargs) -> None:
         self.coordinator.auto_values = False
-        await self.coordinator.async_request_refresh()
+        await self.coordinator.async_refresh()

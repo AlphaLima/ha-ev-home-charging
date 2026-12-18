@@ -41,7 +41,7 @@ from .const import (
     CONF_LIMIT_ENTITY,
     CONF_CHARGE_SWITCH,
     CONF_POWER_SWITCH,
-    CONF_CAR_SOC, CONF_CAR_NAME,
+    CONF_CAR_SOC, CONF_CAR_RANGE, CONF_CAR_NAME,
     CONF_PV_FORECAST,
     CONF_CAR_IMAGE,
     CONF_FORECAST_MIN_KWH,
@@ -97,7 +97,7 @@ _SECTIONS = (
                CONF_P14A_ENTITY, CONF_PRIORITY_ENTITIES), True),
     ("prices", (CONF_GRID_PRICE_ENTITY, CONF_GRID_PRICE_FIXED, CONF_FEEDIN_PRICE_ENTITY, CONF_FEEDIN_PRICE_FIXED,
                 CONF_BATT_PRICE_ENTITY, CONF_BATT_PRICE_FIXED, CONF_BATT_PRICE_OFFSET), True),
-    ("car", (CONF_CAR_NAME, CONF_CAR_SOC, CONF_CAR_IMAGE), True),
+    ("car", (CONF_CAR_NAME, CONF_CAR_SOC, CONF_CAR_RANGE, CONF_CAR_IMAGE), True),
     ("control", (CONF_CONTROL_ACTIVE, CONF_TARGET_SOC, CONF_WINDOW_START, CONF_WINDOW_END, CONF_WINDOW_AMPS), True),
     ("plan", (CONF_PLAN, CONF_PV_FORECAST, CONF_FORECAST_MIN_KWH, CONF_BASE_SOC, CONF_DAY_TARGET_SOC, CONF_HOUSE_KWH,
               CONF_BATT_KWH, CONF_SOLAR_END_HOUR), True),
@@ -167,6 +167,7 @@ def _schema(d: dict[str, Any], cars: bool = True) -> vol.Schema:
         opt(CONF_LIMIT_ENTITY, selector.EntitySelector(selector.EntitySelectorConfig(domain=["number", "input_number"]))),
         opt(CONF_CHARGE_SWITCH, selector.EntitySelector(selector.EntitySelectorConfig(domain=["switch", "input_boolean"]))),
         opt(CONF_POWER_SWITCH, selector.EntitySelector(selector.EntitySelectorConfig(domain=["switch", "input_boolean"]))),
+        opt(CONF_CAR_RANGE, _SENSOR),     # auch mit Drive Energy Doc: es hat keine Reichweite
         *([
             opt(CONF_CAR_NAME, selector.TextSelector()),
             opt(CONF_CAR_SOC, _SENSOR),

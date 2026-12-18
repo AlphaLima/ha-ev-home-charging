@@ -103,3 +103,10 @@ def test_car_pauses_itself():
     t = status_line(s(mode="direct", dmode="direkt", action=CHARGE, amps=16, charge_w=0, car_soc=50, target_soc=62, car_paused=True))
     assert t == "Auto pausiert die Ladung (Ladegrenze im Auto erreicht?), Auto 50 % → Ziel 62 %"
     assert "Lädt direkt" in status_line(s(mode="direct", dmode="direkt", action=CHARGE, amps=16, charge_w=7000, car_paused=True))
+
+
+def test_car_range_in_status():
+    base = dict(control_active=True, mode="direct", available=True, action="charge", amps=16, charge_w=6900.0,
+                car_soc=15.0, target_soc=60.0)
+    assert status_line(StatusInput(**base, car_range_km=45.0)) == "Lädt direkt mit 16 A, Auto 15 % → Ziel 60 % · Reichweite 45 km"
+    assert status_line(StatusInput(**base)) == "Lädt direkt mit 16 A, Auto 15 % → Ziel 60 %"

@@ -47,6 +47,7 @@ from .const import (
     CONF_LIMIT_ENTITY,
     CONF_CHARGE_SWITCH,
     CONF_POWER_SWITCH,
+    CONF_CAR_RANGE,
     CONF_CAR_SOC,
     SETTING_NUMBERS,
     SETTING_TIMES,
@@ -439,7 +440,7 @@ class EvHomeChargingCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         """Von Einstell-Entitäten (Zahl, Zeit) aufgerufen."""
         self.settings[key] = value
         self.async_update_listeners()       # Entität sofort neu schreiben, nicht erst nach dem Durchlauf
-        self.hass.async_create_task(self.async_request_refresh())
+        self.hass.async_create_task(self.async_refresh())
 
     def _observe(self, sample: Sample) -> dict[str, Any] | None:
         """Überschussregler im Nur-beobachten-Modus: rechnet mit, setzt nichts."""
@@ -584,6 +585,7 @@ class EvHomeChargingCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             car_connected=obs.get("car_connected", True) if ok else True,
             target_soc=self._target_soc(),
             car_soc=self._number(self._car_soc_entity()),
+            car_range_km=self._number(self.cfg.get(CONF_CAR_RANGE)) if self.cfg.get(CONF_CAR_RANGE) else None,
             forecast_kwh=inp.get("forecast_kwh"),
             forecast_min_kwh=self._ctl_cfg.forecast_min_kwh,
             plan=self._ctl_cfg.plan,
@@ -632,7 +634,7 @@ class EvHomeChargingCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         label = {"solar_on": "Solar", "direct_on": "Direkt", "timed_on": "Zeitplan"}[name]
         await self._async_log([Entry(SOURCE_CONTROL, f"{label}: {'an' if value else 'aus'} (wirkt: {MODE_NAMES.get(self.mode, self.mode)})")])
         self.async_update_listeners()
-        await self.async_request_refresh()
+        await self.async_refresh()
 
     # ── Aktive Ladesteuerung ──
     @property
@@ -653,7 +655,7 @@ class EvHomeChargingCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             self.direct_amps = float(direct_amps)
         self.async_update_listeners()       # Schalter/Zahl sofort aktualisieren
         await self._async_log(entries)
-        self.hass.async_create_task(self.async_request_refresh())
+        self.hass.async_create_task(self.async_refresh())
 
     def _switch_state(self, entity_id: str | None) -> tuple[bool | None, bool]:
         """(an?, verfügbar). Nicht konfiguriert: (None, True)."""
@@ -680,8 +682,13 @@ class EvHomeChargingCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         d = obs_block["decision"]
         p_on, p_ok = self._switch_state(c.get(CONF_POWER_SWITCH))
         c_on, c_ok = self._switch_state(c.get(CONF_CHARGE_SWITCH))
-        if not (p_ok and c_ok):
-            return []        # Schalter nicht erreichbar: nichts raten
+        if not p_ok:
+            return []        # Netzschalter nicht erreichbar: nichts raten
+        if not c_ok:
+            # Der Freigabeschalter der Wallbox ist bei ausgeschalteter Wallbox (OCPP offline) nicht
+            # verfügbar. Das darf das Einschalten des Netzschalters nicht blockieren, sonst schaltet
+            # sich die Wallbox nie von selbst ein. Ohne Istzustand wird kein Startbefehl gesendet.
+            c_on = None
         p14a = d.mode == "p14a"
         plan = Plan(amps=d.amps if (d.action == CHARGE or p14a) else 0, wallbox_on=d.wallbox_on,
                     wallbox_off=d.wallbox_off, mode=d.mode, allow_start=not p14a)

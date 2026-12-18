@@ -28,6 +28,7 @@ class StatusInput:
     car_connected: bool = True
     target_soc: float | None = None
     car_soc: float | None = None
+    car_range_km: float | None = None      # Reichweite des Autos, nur Anzeige
     start_pv_w: float = 1500.0  # Einschaltschwelle PV
     min_charge_w: float = 50.0  # ab hier gilt die Wallbox als „lädt“
     bridge_soc_resume: float = 95.0
@@ -64,9 +65,7 @@ def status_line(i: StatusInput, tr: Translator = DE) -> str:
     if i.dmode == "p14a":
         return tr("§14a-Sperre – max. 6 A, kein Start")
     if i.car_paused and i.action == CHARGE and i.charge_w < i.min_charge_w:
-        car = ""
-        if i.car_soc is not None and i.target_soc is not None:
-            car = tr(", Auto {0} % → Ziel {1} %", _n(i.car_soc), _n(i.target_soc))
+        car = _car(i, tr)
         return tr("Auto pausiert die Ladung (Ladegrenze im Auto erreicht?){0}", car)
     if i.mode == "direct":
         return _direct(i, tr)
@@ -79,6 +78,16 @@ def status_line(i: StatusInput, tr: Translator = DE) -> str:
     return _solar(i, tr, f)
 
 
+def _car(i: StatusInput, tr: Translator) -> str:
+    """„, Auto 15 % → Ziel 60 % · Reichweite 45 km“ (Teile fehlen, wenn der Wert unbekannt ist)."""
+    car = ""
+    if i.car_soc is not None and i.target_soc is not None:
+        car = tr(", Auto {0} % → Ziel {1} %", _n(i.car_soc), _n(i.target_soc))
+    if car and i.car_range_km is not None:
+        car += tr(" · Reichweite {0} km", _n(i.car_range_km))
+    return car
+
+
 def _timed(i: StatusInput, tr: Translator) -> str:
     if i.window_end:
         return tr("Lädt im Zeitfenster mit {0} A aus dem Netz (bis {1})", i.amps, i.window_end)
@@ -88,9 +97,7 @@ def _timed(i: StatusInput, tr: Translator) -> str:
 def _direct(i: StatusInput, tr: Translator) -> str:
     if i.dmode == "off":
         return tr("Ziel {0} % erreicht – fertig", _n(i.target_soc))
-    car = ""
-    if i.car_soc is not None and i.target_soc is not None:
-        car = tr(", Auto {0} % → Ziel {1} %", _n(i.car_soc), _n(i.target_soc))
+    car = _car(i, tr)
     if i.action != CHARGE:
         return tr("Direkt – wartet{0}", car)
     if i.charge_w < i.min_charge_w:

@@ -3,6 +3,20 @@
 All notable changes to EV Home Charging are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## Unreleased
+
+### Added
+- Optional setting *Car range (km)*: the status line shows the range after the state of charge, e.g. "Auto 43 % → Ziel 50 % · Reichweite 124 km".
+- Status says "Auto pausiert die Ladung" when the wallbox reports `SuspendedEV` (the car ended charging itself).
+- Live value in the ring centre while dragging the target.
+
+### Changed
+- Target level moves in steps of 5 % (ring, +/- buttons and the number entity), matching the car's own limit.
+- Changing a setting or mode refreshes the status line immediately (no 10 s debounce).
+
+### Fixed
+- The wallbox switch was never turned on when the charge-enable switch was unavailable while the wallbox was off (OCPP offline), so charging never started by itself.
+
 ## 0.1.0 (2026-12-11)
 
 First stable release: everything from 0.1.0b1 (below) plus the following.

@@ -37,4 +37,4 @@ class VehicleSelect(ControlEntity, SelectEntity):
 
     async def async_select_option(self, option: str) -> None:
         self.coordinator.vehicle_override = None if option == AUTO else option
-        await self.coordinator.async_request_refresh()
+        await self.coordinator.async_refresh()

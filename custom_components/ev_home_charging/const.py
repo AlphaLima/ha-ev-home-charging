@@ -51,6 +51,7 @@ CONF_REFERENCE_AMPS = "reference_amps_entity"    # optional: Ladelimit, das ein 
 CONF_LIMIT_ENTITY = "limit_entity"               # number: Ladestrom in A (z. B. OCPP „Maximum current“)
 CONF_CHARGE_SWITCH = "charge_switch_entity"      # switch: Ladevorgang freigeben (OCPP „Charge control“)
 CONF_POWER_SWITCH = "power_switch_entity"        # switch: Netzschalter der Wallbox (z. B. Shelly), optional
+CONF_CAR_RANGE = "car_range_entity"              # Reichweite des Autos in km, nur zur Anzeige im Status
 CONF_CAR_SOC = "car_soc_entity"                  # Ladestand des Autos in %, für „Direkt“ bis Ziel
 CONF_TARGET_SOC = "target_soc"                   # Ziel in %
 CONF_CAR_IMAGE = "car_image_entity"             # Bild des Autos (image-Entität) für das Panel
@@ -67,7 +68,7 @@ DEFAULT_TARGET_SOC = 80
 DEFAULT_FORECAST_MIN_KWH = 8.0
 # Zur Laufzeit einstellbar (Entitäten); Vorgabe aus der Konfiguration. key -> (Konfig-Schlüssel, Vorgabe, min, max, Schritt, Einheit)
 SETTING_NUMBERS = {
-    "target_soc": ("target_soc", 80, 10, 100, 1, "%"),
+    "target_soc": ("target_soc", 80, 10, 100, 5, "%"),   # 5-%-Stufen wie das Auto-Limit; −/+ auf Displays passen dazu
     "window_amps": ("window_amps", 10, 6, 20, 1, "A"),
     "base_soc": ("base_soc", 35, 0, 90, 1, "%"),
     "day_target_soc": ("day_target_soc", 95, 50, 100, 1, "%"),
